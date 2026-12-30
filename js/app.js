@@ -7,7 +7,7 @@ let test = null;                 // testmodus: door de tekeningen bladeren zonde
 const bewaar = () => Opslag.bewaar(staat);
 // Het spel is afgelopen: geen kansen meer, of de laatste hint is gebruikt en opgevolgd.
 const op = () => staat.credits <= 0 || (staat.hintsGebruikt >= CONFIG.hintsPerSpel &&
-  !(staat.ronde && staat.ronde.hint) && !(staat.luister && staat.luister.hint) && !(staat.som && staat.som.hint));
+  !(staat.ronde && staat.ronde.hint) && !(staat.luister && staat.luister.hint) && !(staat.som && staat.som.hint) && !(staat.vorm && staat.vorm.hint));
 const vandaag = () => new Date().toLocaleDateString('nl-NL');
 
 function toon(scherm) {
@@ -262,6 +262,7 @@ function einde() {
   staat.ronde = null;
   staat.luister = null;
   staat.som = null;
+  staat.vorm = null;
   let nieuw = null;
   if (staat.score > 0) {
     nieuw = { score: staat.score, datum: vandaag() };
@@ -288,7 +289,8 @@ $('versie').onclick = () => {
   if (versieTikken.length < 3) return;
   versieTikken = [];
   $('test-knop').hidden = !$('test-knop').hidden;
-  $('test-niveau').hidden = $('test-somniveau').hidden = $('test-knop').hidden;
+  $('test-niveau').hidden = $('test-somniveau').hidden = $('test-vormniveau').hidden = $('test-knop').hidden;
+  toonVormNiveau();
   toonNiveau();
   toonSomNiveau();
 };
@@ -414,6 +416,6 @@ for (let i = 0; i < 28; i++) {
 
 addEventListener('DOMContentLoaded', () => fetch('illustraties/manifest.json?v=' + CONFIG.versie).then(r => r.json()).then(m => {
   illustraties = m.illustraties;   // volgorde van toevoegen: nieuwe komen achteraan
-  return Promise.all([Luisteren.laad(), Sommen.laad()]).then(start).then(meldBijgewerkt);
+  return Promise.all([Luisteren.laad(), Sommen.laad(), Vormen.laad()]).then(start).then(meldBijgewerkt);
 }));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

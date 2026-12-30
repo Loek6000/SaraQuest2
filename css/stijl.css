@@ -36,9 +36,9 @@ button:disabled { opacity: .4; }
 #spelscherm { padding-left: 2px; padding-right: 2px; padding-top: max(2px, env(safe-area-inset-top)); }
 #strook { padding-left: 6px; padding-right: 6px; }
 .cijfers { display: flex; gap: 10px; margin: 0 8px; }
-.cijfers div { flex: 1; background: rgba(60, 0, 22, .55); border-radius: 16px; padding: 12px; text-align: center; }
+.cijfers div { flex: 1; min-width: 0; background: rgba(60, 0, 22, .55); border-radius: 16px; padding: 12px 4px; text-align: center; }
 .cijfers span { display: block; font-size: 17px; opacity: .8; }
-.cijfers strong { font-size: 32px; color: #ffe08a; }
+.cijfers strong { font-size: min(32px, 8.5vw); white-space: nowrap; color: #ffe08a; }
 .ranglijst { list-style: none; margin: 14px 8px; overflow: hidden; flex: 1; min-height: 0; font-size: 20px; }
 .ranglijst li { display: flex; justify-content: space-between; padding: 6px 12px; border-bottom: 1px solid rgba(255, 255, 255, .25); }
 .ranglijst li.nieuw { background: #ffe3ec; color: #5a0020; border-radius: 10px; animation: feest .6s ease 4 alternate; }
@@ -81,7 +81,7 @@ canvas { display: block; border-radius: 8px; touch-action: none; }
 #teststrook button { font-size: 24px; min-height: 60px; padding: 0 16px; }
 #test-info { font-size: 17px; line-height: 1.3; min-height: 44px; }
 #test-uitleg { font-size: 16px; text-align: center; margin-top: 4px; }
-#test-knop, #test-niveau, #test-somniveau { font-size: 22px; min-height: 60px; padding: 0 18px; margin-top: 8px; }
+#test-knop, #test-niveau, #test-somniveau, #test-vormniveau { font-size: 22px; min-height: 60px; padding: 0 18px; margin-top: 8px; }
 .regel { display: flex; justify-content: space-between; align-items: center; min-height: 34px; margin-bottom: 4px; }
 #score { font-size: 36px; font-weight: bold; color: #ffe08a; transform-origin: left bottom; }
 .sprankel { position: fixed; pointer-events: none; z-index: 9; font-size: 28px; color: #fff3b0; text-shadow: 0 0 8px #ffb700; }
@@ -116,7 +116,7 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 
 /* Spelkeuze op het beginscherm. */
 .spellen { display: flex; flex-direction: column; gap: 14px; margin-top: auto; padding: 0 0 4px; }
-.spellen button { text-align: left; }
+.spellen button { text-align: left; min-height: 66px; font-size: 25px; }
 .knoppen.geen { margin-top: 14px; }
 .knoppen.geen:not(:has(button:not([hidden]))) { display: none; }
 
@@ -169,3 +169,8 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 .antwoord { flex: 1; font-size: 48px; font-weight: bold; min-height: 92px; min-width: 0; border: 5px solid transparent; touch-action: none; }
 .antwoord.goed { border-color: #3ddc62; animation: feest .3s ease 3 alternate; }
 .antwoord.mis { opacity: .35; }
+
+/* Vormen: het voorbeeld waar ze dezelfde bij zoekt. */
+#voorbeeld { flex: none; align-self: center; width: min(34vw, 17vh); aspect-ratio: 1; margin: 2px; padding: 8px;
+  background: #fff1b8; border: 4px solid #c99a2e; border-radius: 18px; }
+#voorbeeld img { display: block; width: 100%; height: 100%; }

@@ -1,5 +1,8 @@
 // Luisteren en aanwijzen: de stem noemt een ding, zij tikt het plaatje aan.
+let actief = null;          // welk spel nu het luisterscherm gebruikt
 const Luisteren = {
+  sleutels: { ronde: 'luister', niveau: 'niveau', reeks: 'reeks' },
+  niveaus: () => CONFIG.luisterNiveaus,
   dingen: [],            // uit plaatjes/lijst.json; nieuwe komen achteraan
   kleuren: {}, kleurdingen: {},
   begonnen: 0,           // wanneer de vraag gesteld werd, voor de snelheidsbonus
@@ -17,7 +20,7 @@ const Luisteren = {
   schud(a) { return a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]); },
   ding(id) { return this.dingen.find(d => d.id === id); },
   lid(id) { return this.ding(id).lid + ' ' + id; },
-  niveau() { return Math.min(staat.niveau, CONFIG.luisterNiveaus.length - 1); },
+  niveau() { return Math.min(staat[this.sleutels.niveau], this.niveaus().length - 1); },
 
   // Wat ze nog niet gehoord heeft komt eerst (nieuwste vooraan), daarna willekeurig.
   volgorde(ids) {
@@ -28,11 +31,12 @@ const Luisteren = {
   speel() {
     if (op()) return einde();
     zoekUpdate();
-    if (!staat.luister || staat.luister.stand !== this.niveau()) {
+    if (!staat[this.sleutels.ronde] || staat[this.sleutels.ronde].stand !== this.niveau()) {
       const stand = this.niveau();
-      const [soort, aantal] = CONFIG.luisterNiveaus[stand];
-      staat.luister = { stand, soort, aantal, beurt: 0, nu: null, fouten: 0, hints: 0, hint: false, gehad: [] };
+      const [soort, aantal] = this.niveaus()[stand];
+      staat[this.sleutels.ronde] = { stand, soort, aantal, beurt: 0, nu: null, fouten: 0, hints: 0, hint: false, gehad: [] };
     }
+    actief = this;
     toon('luisterscherm');
     this.beurt();
   },
@@ -82,7 +86,7 @@ const Luisteren = {
   },
 
   beurt() {
-    const r = staat.luister;
+    const r = staat[this.sleutels.ronde];
     if (!r.nu) r.nu = Object.assign(this.maakBeurt(r), { stap: 0 });
     bewaar();
     this.wacht = false;
@@ -99,6 +103,8 @@ const Luisteren = {
       return knop;
     }));
     $('kaarten').style.gridTemplateRows = `repeat(${Math.ceil(nu.kaarten.length / 2)}, 1fr)`;
+    $('voorbeeld').hidden = !nu.voorbeeld;
+    if (nu.voorbeeld) $('voorbeeld').firstElementChild.src = this.adres(nu.voorbeeld);
     $('luister-melding').textContent = '';
     this.wijs();
     this.ververs();
@@ -107,21 +113,21 @@ const Luisteren = {
 
   // Na een hint licht de kaart op die nu aan de beurt is.
   wijs() {
-    const r = staat.luister;
+    const r = staat[this.sleutels.ronde];
     for (const knop of $('kaarten').children) knop.classList.toggle('wijs', r.hint && knop.dataset.naam === r.nu.doelen[r.nu.stap]);
   },
 
   // De vraag hardop; staat de stem uit, dan staat hij geschreven bovenaan.
   noem() {
-    const r = staat.luister;
+    const r = staat[this.sleutels.ronde];
     if (!r || !r.nu || $('luisterscherm').hidden) return;
     r.nu.zinnen.forEach((z, i) => Spraak.zeg(z, i === 0));
     this.begonnen = this.begonnen || performance.now();
   },
 
   ververs() {
-    const r = staat.luister;
-    const vraag = { volgorde: 'Eerst, en dan', gebruik: 'Welke is het?' }[r.soort] || 'Waar is het?';
+    const r = staat[this.sleutels.ronde];
+    const vraag = { volgorde: 'Eerst, en dan', gebruik: 'Welke is het?', zelfde: 'Zoek dezelfde', 'zelfde-kleur': 'Zoek dezelfde' }[r.soort] || 'Waar is het?';
     $('woord').textContent = staat.stem || !r.nu ? vraag : r.nu.tekst;
     $('luister-score').textContent = 'Score ' + staat.score;
     $('luister-beurten').textContent = '✔'.repeat(r.beurt) + '○'.repeat(Math.max(CONFIG.beurtenPerRonde - r.beurt, 0));
@@ -131,7 +137,7 @@ const Luisteren = {
 
   tik(e, knop) {
     e.preventDefault();
-    const r = staat.luister;
+    const r = staat[this.sleutels.ronde];
     if (!r || !r.nu || this.wacht || !e.isPrimary || op() || knop.classList.contains('mis') || knop.classList.contains('goed')) return;
     const nu = r.nu, doel = nu.doelen[nu.stap];
     if (knop.dataset.naam !== doel) {
@@ -172,34 +178,34 @@ const Luisteren = {
     if (r.beurt >= CONFIG.beurtenPerRonde) return this.klaar();
     this.ververs();
     setTimeout(() => {
-      if (staat.luister !== r || $('luisterscherm').hidden) return;
+      if (staat[this.sleutels.ronde] !== r || $('luisterscherm').hidden) return;
       if (op()) return einde();
       this.beurt();
     }, 1200);
   },
 
   klaar() {
-    const r = staat.luister;
+    const r = staat[this.sleutels.ronde];
     staat.sterren += 1 + (r.fouten === 0) + (r.hints === 0);
     // Twee keer achter elkaar (bijna) zonder fouten: een plaatje erbij. Veel fouten: eentje minder.
-    staat.reeks = r.fouten <= 1 ? staat.reeks + 1 : 0;
+    staat[this.sleutels.reeks] = r.fouten <= 1 ? staat[this.sleutels.reeks] + 1 : 0;
     let meer = '';
-    if (staat.reeks >= 2 && this.niveau() < CONFIG.luisterNiveaus.length - 1) { staat.niveau++; staat.reeks = 0; meer = ' Nu iets moeilijker.'; }
-    else if (r.fouten >= 4 && staat.niveau > 0) staat.niveau--;
-    staat.luister = null;
+    if (staat[this.sleutels.reeks] >= 2 && this.niveau() < this.niveaus().length - 1) { staat[this.sleutels.niveau]++; staat[this.sleutels.reeks] = 0; meer = ' Nu iets moeilijker.'; }
+    else if (r.fouten >= 4 && staat[this.sleutels.niveau] > 0) staat[this.sleutels.niveau]--;
+    staat[this.sleutels.ronde] = null;
     bewaar();
     $('luister-beurten').textContent = '✔'.repeat(CONFIG.beurtenPerRonde);
     $('luister-melding').textContent = 'Allemaal gevonden!' + meer;
     toontje([523, 659, 784, 1047]);
     Hartje.toon(CONFIG.doorNaMs, Spraak.compliment().replace('{naam}', staat.naam), $('kaarten'));
     setTimeout(() => {
-      if ($('luisterscherm').hidden || op()) { if (op()) einde(); return; }
+      if ($('luisterscherm').hidden || actief !== this || op()) { if (op()) einde(); return; }
       this.speel();
     }, CONFIG.doorNaMs);
   },
 
   hint() {
-    const r = staat.luister;
+    const r = staat[this.sleutels.ronde];
     if (!r || !r.nu || this.wacht || r.hint || staat.hintsGebruikt >= CONFIG.hintsPerSpel) return;
     r.hint = true;
     r.hints++;
@@ -211,8 +217,8 @@ const Luisteren = {
   }
 };
 $('luisteren').onclick = () => Luisteren.speel();
-$('nog-eens').onclick = () => Luisteren.noem();
-$('luister-hint').onclick = () => Luisteren.hint();
+$('nog-eens').onclick = () => actief.noem();
+$('luister-hint').onclick = () => actief.hint();
 $('luister-stoppen').onclick = () => { Hartje.weg(); start(); };
 // In de testmodus: het niveau kiezen zonder het te hoeven halen.
 function toonNiveau() { $('test-niveau').textContent = 'Luisterniveau ' + (Luisteren.niveau() + 1); }

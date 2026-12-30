@@ -7,7 +7,7 @@
 <title>SaraQuest</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-192.png">
-<link rel="stylesheet" href="css/stijl.css?v=3.2">
+<link rel="stylesheet" href="css/stijl.css?v=3.3">
 </head>
 <body>
 
@@ -32,6 +32,7 @@
     <button id="spelen" class="groot">🔍 Zoek de verschillen</button>
     <button id="luisteren" class="groot">👂 Luisteren</button>
     <button id="sommen" class="groot">🔢 Sommen</button>
+    <button id="vormen" class="groot">🔷 Vormen</button>
   </div>
   <div class="knoppen geen"><button id="nieuwe-versie" class="groot stil nieuwe-versie" hidden>Nieuwe versie</button></div>
   <div id="voet"><button id="stem" class="stil"></button><button id="andere-speler" class="stil">Andere speler</button></div>
@@ -39,6 +40,7 @@
   <button id="test-knop" class="stil" hidden>Plaatjes bekijken (test)</button>
   <button id="test-niveau" class="stil" hidden></button>
   <button id="test-somniveau" class="stil" hidden></button>
+  <button id="test-vormniveau" class="stil" hidden></button>
 </section>
 
 <section id="spelscherm" class="scherm" hidden>
@@ -76,6 +78,7 @@
   <div class="golven" aria-hidden="true"><i></i><i></i><i></i></div>
   <div id="woord" aria-live="polite"></div>
   <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <div id="voorbeeld" hidden><img alt=""></div>
   <div id="kaarten"></div>
   <div class="regel"><span id="luister-score"></span><span id="luister-beurten"></span></div>
   <div class="regel"><span id="luister-credits" aria-label="credits"></span><span id="luister-melding" aria-live="polite"></span></div>
@@ -126,14 +129,15 @@
   </div>
 </div>
 
-<script src="js/config.js?v=3.2"></script>
-<script src="js/opslag.js?v=3.2"></script>
-<script src="js/naam.js?v=3.2"></script>
-<script src="js/spellen/verschillen.js?v=3.2"></script>
-<script src="js/spraak.js?v=3.2"></script>
-<script src="js/hartje.js?v=3.2"></script>
-<script src="js/app.js?v=3.2"></script>
-<script src="js/spellen/luisteren.js?v=3.2"></script>
-<script src="js/spellen/sommen.js?v=3.2"></script>
+<script src="js/config.js?v=3.3"></script>
+<script src="js/opslag.js?v=3.3"></script>
+<script src="js/naam.js?v=3.3"></script>
+<script src="js/spellen/verschillen.js?v=3.3"></script>
+<script src="js/spraak.js?v=3.3"></script>
+<script src="js/hartje.js?v=3.3"></script>
+<script src="js/app.js?v=3.3"></script>
+<script src="js/spellen/luisteren.js?v=3.3"></script>
+<script src="js/spellen/sommen.js?v=3.3"></script>
+<script src="js/spellen/vormen.js?v=3.3"></script>
 </body>
 </html>

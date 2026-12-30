@@ -1,0 +1,9 @@
+{
+  "vormen": [["cirkel", "de"], ["vierkant", "het"], ["driehoek", "de"], ["rechthoek", "de"], ["ster", "de"],
+             ["hart", "het"], ["ovaal", "het"], ["ruit", "de"], ["kruis", "het"], ["maan", "de"]],
+  "kleuren": {"rood": "rode", "blauw": "blauwe", "groen": "groene", "geel": "gele"},
+  "zelfde": ["Zoek dezelfde!", "Welke is hetzelfde?", "Vind er nog zo een.", "Kijk goed. Welke past erbij?", "Waar zie je deze nog een keer?"],
+  "naam": ["Waar is {x}?", "Tik op {x}.", "Zoek {x}.", "Zie je {x}?"],
+  "kleur": ["Waar is {x}?", "Tik op {x}."],
+  "maat": ["Zoek {x}."]
+}

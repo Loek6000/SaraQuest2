@@ -13,6 +13,7 @@ const Opslag = {
       niveau: 0, reeks: 0, // luisterspel: moeilijkheid, en goede rondes op rij
       gehoord: [],        // luisterspel: wat al eens gevraagd is; nieuw gaat voor
       som: null, somNiveau: 0, somReeks: 0,
+      vorm: null, vormNiveau: 0, vormReeks: 0,
       gebruikt: {},       // per illustratie: eerder gekozen combinaties
       records: {},        // per illustratie: beste tijd in seconden
       hintsGebruikt: 0
