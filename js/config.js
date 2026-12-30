@@ -1,8 +1,9 @@
 // Instelbare waarden.
 const CONFIG = {
-  versie: '1.5',            // bij elke update ophogen, ook in versie.json
+  compliment: 'Goed gedaan, Yvonne!',
+  versie: '1.6',            // bij elke update ophogen, ook in versie.json
   credits: 10,
-  doorNaMs: 2600,           // zo lang duurt het hartje na een opgeloste puzzel
+  doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)
   dubbelTikMs: 400,         // nog eens op dezelfde plek binnen deze tijd telt niet
   verschillenPerRonde: 4,
