@@ -3,7 +3,7 @@ const Spraak = {
   zak: [], laatste: '', rij: [], klaar: {}, bezig: false,
   audio: new Audio(),
 
-  bestand(tekst) { return tekst.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') + '.mp3'; },
+  bestand(tekst) { return tekst.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') + '.mp3'; },
 
   // Alles vooraf ophalen: dan klinkt het meteen, ook zonder internet.
   laad() {

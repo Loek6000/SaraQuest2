@@ -63,7 +63,7 @@ canvas { display: block; border-radius: 8px; touch-action: none; }
 #nog { flex: none; align-self: flex-start; font-size: 28px; font-weight: bold; color: #ffe08a; padding: 2px 8px 4px; }
 
 /* Rustig golvend rood achter het spel; alleen verschuiven, dat is licht voor een oude tablet. */
-#spelscherm, #luisterscherm { isolation: isolate; }
+#spelscherm, .oefen { isolation: isolate; }
 /* Rechtsboven, over de rand heen: de tekeningen worden er niet kleiner van. */
 .nieuwe-versie-spel { position: absolute; z-index: 2; right: 6px; top: max(2px, env(safe-area-inset-top));
   font-size: 18px; min-height: 40px; padding: 0 14px; border-radius: 12px; }
@@ -81,7 +81,7 @@ canvas { display: block; border-radius: 8px; touch-action: none; }
 #teststrook button { font-size: 24px; min-height: 60px; padding: 0 16px; }
 #test-info { font-size: 17px; line-height: 1.3; min-height: 44px; }
 #test-uitleg { font-size: 16px; text-align: center; margin-top: 4px; }
-#test-knop, #test-niveau { font-size: 22px; min-height: 60px; padding: 0 18px; margin-top: 8px; }
+#test-knop, #test-niveau, #test-somniveau { font-size: 22px; min-height: 60px; padding: 0 18px; margin-top: 8px; }
 .regel { display: flex; justify-content: space-between; align-items: center; min-height: 34px; margin-bottom: 4px; }
 #score { font-size: 36px; font-weight: bold; color: #ffe08a; transform-origin: left bottom; }
 .sprankel { position: fixed; pointer-events: none; z-index: 9; font-size: 28px; color: #fff3b0; text-shadow: 0 0 8px #ffb700; }
@@ -90,7 +90,7 @@ canvas { display: block; border-radius: 8px; touch-action: none; }
 #credits { font-size: 26px; letter-spacing: 1px; color: #ffe08a; }
 #melding { font-size: 20px; text-align: right; white-space: nowrap; overflow: hidden; }
 
-#spelscherm, #luisterscherm { background: linear-gradient(170deg, #7a0f3a 0%, #5e0626 55%, #3c0014 100%); }
+#spelscherm, .oefen { background: linear-gradient(170deg, #7a0f3a 0%, #5e0626 55%, #3c0014 100%); }
 #naamscherm, #startscherm, #eindscherm { text-shadow: 0 2px 8px rgba(60, 0, 20, .8); }
 button, input, .ranglijst li.nieuw { text-shadow: none; }
 
@@ -129,18 +129,18 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 .kaart.mis { opacity: .35; }
 .kaart.wijs { border-color: #ffcc33; animation: wijs .6s ease-in-out infinite alternate; }
 @keyframes wijs { from { box-shadow: 0 0 4px 2px #ffcc33; } to { box-shadow: 0 0 22px 10px #ffcc33; transform: scale(1.03); } }
-#luisterscherm .regel { padding: 0 6px; }
-#luisterscherm .knoppen { padding: 0 6px; justify-content: space-between; }
+.oefen .regel { padding: 0 6px; }
+.oefen .knoppen { padding: 0 6px; justify-content: space-between; }
 /* De knoppen delen de breedte; de letters schalen mee, zodat er op geen telefoon iets buiten beeld valt. */
-#luisterscherm .knoppen { gap: 8px; }
-#luisterscherm button.groot { flex: 1 1 auto; min-width: 0; font-size: min(23px, 5.4vw); padding: 0 6px; line-height: 1.25; }
-#luisterscherm #nog-eens span { display: block; font-size: 1.2em; }
-#luister-hint { flex: none; }
+.oefen .knoppen { gap: 8px; }
+.oefen button.groot { flex: 1 1 auto; min-width: 0; font-size: min(23px, 5.4vw); padding: 0 6px; line-height: 1.25; }
+.oefen .nog span { display: block; font-size: 1.2em; }
+.oefen button.rond { flex: none; }
 
-#luister-score { font-size: 32px; font-weight: bold; color: #ffe08a; transform-origin: left bottom; }
-#luister-beurten { font-size: 28px; letter-spacing: 2px; color: #8fd18a; }
-#luister-credits { font-size: 24px; color: #ffe08a; }
-#luister-melding { font-size: 18px; text-align: right; }
+#luister-score, #som-score { font-size: 32px; font-weight: bold; color: #ffe08a; transform-origin: left bottom; }
+#luister-beurten, #som-beurten { font-size: 28px; letter-spacing: 2px; color: #8fd18a; }
+#luister-credits, #som-credits { font-size: 24px; color: #ffe08a; }
+#luister-melding, #som-melding { font-size: 18px; text-align: right; }
 
 /* Melding van een update: over alles heen, ook over het spel. */
 #update-melding { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
@@ -150,3 +150,21 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 #update-melding h2 { font-size: 30px; }
 #update-nu { background: #a3134a; color: #fff6f8; }
 #update-later { font-size: 20px; min-height: 56px; background: transparent; color: #8a0030; box-shadow: inset 0 0 0 2px #c99a2e; }
+
+/* Sommen. */
+#som-vraag { flex: none; text-align: center; font-size: min(64px, 15vw); font-weight: bold; color: #ffe08a; padding: 30px 8px 6px; }
+#som-plaatjes { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; }
+#som-plaatjes b { font-size: 44px; line-height: 1; color: #ffe08a; }
+.groep { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 100%; }
+.groep figure { position: relative; width: min(29vw, 13vh, 140px); aspect-ratio: 1; background: #fff6f8; border-radius: 12px; padding: 3px; }
+.veel .groep figure { width: min(16.5vw, 9vh, 96px); }
+.groep img { display: block; width: 100%; height: 100%; }
+.groep figure.eraf img { opacity: .25; }
+.groep figure.eraf::after { content: '✕'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: min(14vw, 7vh, 70px); color: #c0182f; }
+.groep figure[data-nr]::before { content: attr(data-nr); position: absolute; left: -4px; top: -6px; z-index: 1; min-width: 28px; height: 28px;
+  border-radius: 14px; background: #a3134a; color: #fff6f8; font: bold 18px/28px Georgia, serif; text-align: center; }
+#som-antwoorden { flex: none; display: flex; gap: 10px; padding: 8px 6px; }
+.antwoord { flex: 1; font-size: 48px; font-weight: bold; min-height: 92px; min-width: 0; border: 5px solid transparent; touch-action: none; }
+.antwoord.goed { border-color: #3ddc62; animation: feest .3s ease 3 alternate; }
+.antwoord.mis { opacity: .35; }

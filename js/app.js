@@ -7,12 +7,12 @@ let test = null;                 // testmodus: door de tekeningen bladeren zonde
 const bewaar = () => Opslag.bewaar(staat);
 // Het spel is afgelopen: geen kansen meer, of de laatste hint is gebruikt en opgevolgd.
 const op = () => staat.credits <= 0 || (staat.hintsGebruikt >= CONFIG.hintsPerSpel &&
-  !(staat.ronde && staat.ronde.hint) && !(staat.luister && staat.luister.hint));
+  !(staat.ronde && staat.ronde.hint) && !(staat.luister && staat.luister.hint) && !(staat.som && staat.som.hint));
 const vandaag = () => new Date().toLocaleDateString('nl-NL');
 
 function toon(scherm) {
   for (const s of document.querySelectorAll('.scherm')) s.hidden = s.id !== scherm;
-  $('lava').hidden = scherm === 'spelscherm' || scherm === 'luisterscherm'; // tijdens het spelen een rustige achtergrond
+  $('lava').hidden = ['spelscherm', 'luisterscherm', 'somscherm'].includes(scherm); // tijdens het spelen een rustige achtergrond
 }
 
 /* ---------- tijd telt alleen zolang het spel in beeld is ---------- */
@@ -261,6 +261,7 @@ function einde() {
   if (staat.ronde) staat.volgende++;
   staat.ronde = null;
   staat.luister = null;
+  staat.som = null;
   let nieuw = null;
   if (staat.score > 0) {
     nieuw = { score: staat.score, datum: vandaag() };
@@ -287,8 +288,9 @@ $('versie').onclick = () => {
   if (versieTikken.length < 3) return;
   versieTikken = [];
   $('test-knop').hidden = !$('test-knop').hidden;
-  $('test-niveau').hidden = $('test-knop').hidden;
+  $('test-niveau').hidden = $('test-somniveau').hidden = $('test-knop').hidden;
   toonNiveau();
+  toonSomNiveau();
 };
 async function toonTest(nr, alles) {
   const id = illustraties[(nr + illustraties.length) % illustraties.length];
