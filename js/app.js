@@ -125,7 +125,13 @@ new ResizeObserver(pasMaat).observe($('tekeningen'));
 
 async function speel() {
   if (op()) return einde();
-  const id = staat.ronde ? staat.ronde.id : illustraties[staat.volgende % illustraties.length];
+  // Regel voor alle spellen: wat er nieuw bij is gekomen, ziet ze als eerste.
+  const rij = illustraties.slice().reverse();                  // nieuwste vooraan
+  if (staat.ronde && !staat.gezien.includes(staat.ronde.id)) staat.gezien.push(staat.ronde.id);
+  const nieuw = rij.find(i => !staat.gezien.includes(i));
+  if (nieuw) staat.ronde = null;                               // ook een halve puzzel wijkt
+  const id = staat.ronde ? staat.ronde.id : nieuw || rij[staat.volgende % rij.length];
+  if (!staat.gezien.includes(id)) staat.gezien.push(id);
   if (!plaat || plaat.id !== id) plaat = await Verschillen.laad(id);
   // Een bewaarde ronde met een onderdeel dat niet meer bestaat, begint opnieuw.
   if (staat.ronde && (staat.ronde.weg.length > CONFIG.verschillenPerRonde + 1 ||
@@ -306,7 +312,7 @@ for (let i = 0; i < 28; i++) {
 }
 
 fetch('illustraties/manifest.json?v=' + CONFIG.versie).then(r => r.json()).then(m => {
-  illustraties = m.illustraties.slice().sort();
+  illustraties = m.illustraties;   // volgorde van toevoegen: nieuwe komen achteraan
   start();
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
