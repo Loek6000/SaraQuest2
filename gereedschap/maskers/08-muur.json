@@ -6,6 +6,6 @@
   {"naam": "vogel", "woord": "vogel", "soort": "weg", "groot": true, "groei": 18, "veelhoek": [[965, 180], [995, 165], [1005, 150], [1040, 135], [1100, 130], [1080, 165], [1060, 190], [1055, 215], [1090, 270], [1082, 285], [1055, 260], [1040, 240], [1015, 250], [1000, 245], [1020, 230], [1000, 200], [990, 185]], "zijde": 640},
   {"naam": "radio", "woord": "radio", "soort": "weg", "groot": true, "groei": 18, "veelhoek": [[40, 475], [60, 460], [75, 462], [130, 440], [150, 450], [138, 465], [132, 475], [135, 530], [60, 548], [42, 535]], "zijde": 640},
   {"naam": "sloffen", "woord": "sloffen", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[592, 690], [620, 668], [650, 672], [665, 682], [705, 678], [722, 692], [715, 712], [685, 732], [650, 735], [640, 718], [600, 712]]},
-  {"naam": "ballon-erbij", "woord": "ballon", "soort": "erbij", "ontwerp": "ballon", "groot": true, "veelhoek": [[560, 20], [660, 20], [660, 230], [560, 230]]},
-  {"naam": "vlinder-erbij", "woord": "vlinder", "soort": "erbij", "ontwerp": "vlinder", "groot": true, "veelhoek": [[820, 720], [950, 720], [950, 810], [820, 810]]}
+  {"naam": "paraplu-erbij", "woord": "paraplu", "soort": "sticker", "sticker": "paraplu", "plek": [550, 20, 180]},
+  {"naam": "hond-erbij", "woord": "hond", "soort": "sticker", "sticker": "hond", "plek": [850, 725, 210]}
 ]

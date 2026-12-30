@@ -1,0 +1,10 @@
+[
+  {"naam": "houten-bord", "woord": "bordje", "soort": "naam", "ontwerp": "houten-bord", "groot": true, "veelhoek": [[470, 15], [690, 15], [690, 100], [470, 100]]},
+  {"naam": "lamp", "woord": "lamp", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[962, 45], [1000, 5], [1030, 0], [1078, 40], [1065, 50], [1050, 125], [1040, 140], [1070, 140], [1072, 195], [1050, 205], [1040, 170], [1005, 160], [995, 130], [980, 50]]},
+  {"naam": "vogel", "woord": "vogel", "soort": "weg", "groot": true, "ellips": [878, 200, 950, 275], "groei": 8},
+  {"naam": "bloemen-links", "woord": "bloemen", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[0, 180], [40, 175], [90, 200], [125, 210], [170, 255], [175, 290], [140, 300], [180, 335], [150, 345], [135, 345], [120, 430], [85, 430], [100, 520], [110, 575], [85, 610], [60, 520], [30, 540], [20, 500], [40, 430], [0, 430]], "zijde": 640},
+  {"naam": "bloemen-rechts", "woord": "bloemen", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[935, 315], [960, 295], [990, 265], [1040, 270], [1070, 235], [1110, 240], [1152, 280], [1152, 440], [1040, 442], [1035, 500], [1010, 520], [1005, 610], [985, 615], [975, 520], [940, 540], [915, 470], [925, 430], [905, 420], [935, 380]], "zijde": 640},
+  {"naam": "vliegtuig-erbij", "woord": "vliegtuig", "soort": "sticker", "sticker": "vliegtuig", "plek": [100, 20, 260]},
+  {"naam": "paraplu-erbij", "woord": "paraplu", "soort": "sticker", "sticker": "paraplu", "plek": [5, 660, 185]},
+  {"naam": "beer-erbij", "woord": "beer", "soort": "sticker", "sticker": "beer", "plek": [950, 640, 185]}
+]

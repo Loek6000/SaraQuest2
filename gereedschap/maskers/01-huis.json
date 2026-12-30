@@ -9,6 +9,6 @@
   {"naam": "boom-rechts", "woord": "boom", "soort": "boom-rechts", "groot": true, "vlak": true, "punt": [1060, 330], "niet_samen": ["maan"], "veelhoek": [[925, 130], [1152, 130], [1152, 675], [1030, 675], [1045, 600], [1045, 490], [980, 478], [895, 440], [895, 290], [925, 200]]},
   {"naam": "dak", "woord": "dak", "soort": "dak", "groot": true, "vlak": true, "punt": [520, 300], "niet_samen": ["schoorsteen"], "veelhoek": [[283, 168], [655, 238], [655, 262], [695, 273], [737, 273], [740, 253], [835, 275], [893, 380], [990, 440], [985, 447], [878, 438], [805, 270], [712, 420], [655, 408], [470, 400], [437, 397], [300, 200]]},
   {"naam": "lucht", "woord": "lucht", "soort": "lucht", "groot": true, "vlak": true, "punt": [470, 70], "niet_samen": ["maan", "schoorsteen", "boom-links", "boom-rechts", "dak"], "veelhoek": [[0, 0], [1152, 0], [1152, 460], [990, 440], [810, 262], [740, 245], [660, 232], [278, 158], [120, 420], [0, 450]]},
-  {"naam": "luchtballon", "woord": "luchtballon", "soort": "erbij", "ontwerp": "luchtballon", "groot": true, "niet_samen": ["lucht"], "veelhoek": [[90, 20], [250, 20], [250, 235], [90, 235]]},
-  {"naam": "strandbal", "woord": "bal", "soort": "erbij", "ontwerp": "strandbal", "groot": true, "veelhoek": [[925, 700], [1065, 700], [1065, 840], [925, 840]]}
+  {"naam": "beer-erbij", "woord": "beer", "soort": "sticker", "sticker": "beer", "plek": [30, 600, 190]},
+  {"naam": "vliegtuig-erbij", "woord": "vliegtuig", "soort": "sticker", "sticker": "vliegtuig", "plek": [80, 30, 280], "niet_samen": ["lucht"]}
 ]

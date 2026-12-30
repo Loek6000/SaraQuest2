@@ -6,6 +6,5 @@
   {"naam": "vlieger", "woord": "vlieger", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[562, 115], [600, 100], [632, 75], [630, 58], [645, 52], [655, 62], [690, 45], [690, 75], [672, 100], [690, 155], [682, 157], [668, 102], [645, 95], [620, 120], [605, 135], [580, 128], [565, 125]], "zijde": 768},
   {"naam": "papiervliegtuig", "woord": "vliegtuig", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[888, 128], [940, 112], [990, 100], [975, 130], [955, 165], [930, 170], [915, 148]]},
   {"naam": "vlinder", "woord": "vlinder", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[52, 325], [65, 300], [80, 305], [90, 325], [115, 318], [112, 345], [95, 352], [75, 370], [55, 362], [62, 345]]},
-  {"naam": "ballon-erbij", "woord": "ballon", "soort": "erbij", "ontwerp": "ballon", "groot": true, "veelhoek": [[20, 395], [95, 395], [95, 540], [20, 540]]},
-  {"naam": "strandbal-erbij", "woord": "bal", "soort": "erbij", "ontwerp": "strandbal", "groot": true, "veelhoek": [[880, 740], [990, 740], [990, 850], [880, 850]]}
+  {"naam": "hond-erbij", "woord": "hond", "soort": "sticker", "sticker": "hond", "plek": [880, 755, 230]}
 ]

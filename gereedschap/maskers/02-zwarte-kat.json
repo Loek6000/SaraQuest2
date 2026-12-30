@@ -9,6 +9,6 @@
   {"naam": "muis", "woord": "muis", "soort": "weg", "groot": true, "veelhoek": [[135, 818], [142, 782], [170, 772], [205, 772], [208, 742], [245, 722], [297, 732], [322, 725], [342, 738], [350, 762], [368, 795], [355, 815], [325, 835], [270, 838], [230, 835], [190, 812], [165, 800], [155, 815], [180, 828], [170, 840], [145, 835]], "groei": 14},
   {"naam": "vis", "woord": "vis", "soort": "weg", "groot": true, "veelhoek": [[818, 635], [840, 612], [870, 606], [912, 600], [940, 618], [960, 636], [1003, 635], [995, 660], [1000, 690], [965, 695], [930, 682], [870, 682], [840, 668], [822, 652]], "groei": 14},
   {"naam": "waterbak", "woord": "water", "soort": "weg", "groot": true, "veelhoek": [[915, 735], [930, 712], [970, 700], [1040, 700], [1088, 716], [1100, 742], [1125, 765], [1120, 790], [1085, 810], [1030, 822], [960, 815], [925, 785]], "groei": 14},
-  {"naam": "ballon", "woord": "ballon", "soort": "erbij", "ontwerp": "ballon", "groot": true, "veelhoek": [[268, 40], [388, 40], [388, 270], [268, 270]]},
-  {"naam": "vlinder", "woord": "vlinder", "soort": "erbij", "ontwerp": "vlinder", "groot": true, "veelhoek": [[868, 285], [1018, 285], [1018, 400], [868, 400]]}
+  {"naam": "paraplu-erbij", "woord": "paraplu", "soort": "sticker", "sticker": "paraplu", "plek": [250, 30, 190]},
+  {"naam": "hond-erbij", "woord": "hond", "soort": "sticker", "sticker": "hond", "plek": [430, 735, 200]}
 ]

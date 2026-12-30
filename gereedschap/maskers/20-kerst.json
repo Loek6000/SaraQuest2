@@ -1,0 +1,11 @@
+[
+  {"naam": "houten-bord", "woord": "bordje", "soort": "naam", "ontwerp": "houten-bord", "groot": true, "veelhoek": [[300, 35], [475, 35], [475, 115], [300, 115]]},
+  {"naam": "wandlamp", "woord": "lamp", "soort": "weg", "groot": true, "groei": 20, "veelhoek": [[865, 105], [1030, 105], [1022, 140], [990, 175], [955, 185], [955, 400], [932, 400], [938, 185], [905, 175], [872, 140]], "keer": 2, "zijde": 640},
+  {"naam": "kopje", "woord": "thee", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[952, 530], [960, 480], [975, 470], [1000, 450], [1015, 480], [1035, 540], [1038, 560], [1015, 575], [1000, 592], [965, 590]]},
+  {"naam": "koekjes", "woord": "koekjes", "soort": "weg", "groot": true, "ellips": [872, 528, 946, 594], "groei": 6},
+  {"naam": "poes", "woord": "poes", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[1090, 640], [1095, 590], [1105, 560], [1122, 562], [1140, 590], [1152, 590], [1152, 735], [1135, 730], [1112, 690], [1092, 670]]},
+  {"naam": "plant", "woord": "plant", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[15, 95], [35, 65], [70, 55], [100, 75], [140, 85], [165, 135], [155, 175], [115, 160], [118, 190], [45, 190], [45, 135], [20, 125]]},
+  {"naam": "rood-potje", "woord": "plant", "soort": "weg", "groot": true, "ellips": [0, 315, 72, 412], "groei": 6},
+  {"naam": "paraplu-erbij", "woord": "paraplu", "soort": "sticker", "sticker": "paraplu", "plek": [975, 270, 160]},
+  {"naam": "beer-erbij", "woord": "beer", "soort": "sticker", "sticker": "beer", "plek": [5, 660, 175]}
+]

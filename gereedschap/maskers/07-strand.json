@@ -5,6 +5,6 @@
   {"naam": "luchtbed", "woord": "meisje", "soort": "weg", "groot": true, "groei": 12, "veelhoek": [[345, 215], [385, 205], [420, 208], [428, 185], [440, 160], [468, 160], [488, 185], [495, 210], [525, 215], [522, 245], [450, 255], [445, 272], [408, 272], [405, 252], [350, 245]], "keer": 2},
   {"naam": "jongen", "woord": "jongen", "soort": "weg", "groot": true, "groei": 12, "veelhoek": [[195, 128], [232, 125], [242, 148], [240, 165], [265, 185], [265, 220], [240, 222], [232, 262], [180, 262], [190, 230], [188, 195], [195, 160]]},
   {"naam": "parasol", "woord": "parasol", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[745, 95], [765, 72], [795, 58], [825, 52], [860, 62], [888, 80], [898, 92], [870, 100], [828, 104], [824, 150], [818, 150], [815, 104], [780, 100]]},
-  {"naam": "vlinder-erbij", "woord": "vlinder", "soort": "erbij", "ontwerp": "vlinder", "groot": true, "veelhoek": [[930, 520], [1080, 520], [1080, 620], [930, 620]]},
-  {"naam": "luchtballon-erbij", "woord": "luchtballon", "soort": "erbij", "ontwerp": "luchtballon", "groot": true, "veelhoek": [[250, 10], [370, 10], [370, 170], [250, 170]]}
+  {"naam": "beer-erbij", "woord": "beer", "soort": "sticker", "sticker": "beer", "plek": [940, 540, 190]},
+  {"naam": "paraplu-erbij", "woord": "paraplu", "soort": "sticker", "sticker": "paraplu", "plek": [260, 10, 180]}
 ]

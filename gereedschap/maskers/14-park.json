@@ -6,5 +6,7 @@
   {"naam": "thermos", "woord": "fles", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[370, 698], [415, 698], [415, 806], [370, 806]]},
   {"naam": "duiven", "woord": "vogel", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[915, 790], [945, 765], [975, 768], [990, 795], [1000, 770], [1020, 758], [1060, 762], [1100, 795], [1095, 805], [1050, 805], [1030, 815], [995, 812], [980, 818], [950, 815]]},
   {"naam": "jongen", "woord": "jongen", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[110, 400], [140, 395], [155, 420], [150, 445], [165, 470], [185, 490], [215, 510], [210, 560], [160, 565], [140, 555], [120, 558], [115, 530], [75, 540], [65, 515], [100, 490], [90, 465], [115, 440]]},
-  {"naam": "vlieger", "woord": "vlieger", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[268, 238], [305, 228], [310, 250], [285, 280], [265, 282], [260, 300], [240, 315], [228, 310], [250, 290], [265, 265]]}
+  {"naam": "vlieger", "woord": "vlieger", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[268, 238], [305, 228], [310, 250], [285, 280], [265, 282], [260, 300], [240, 315], [228, 310], [250, 290], [265, 265]]},
+  {"naam": "vliegtuig-erbij", "woord": "vliegtuig", "soort": "sticker", "sticker": "vliegtuig", "plek": [420, 60, 250]},
+  {"naam": "brievenbus-erbij", "woord": "brievenbus", "soort": "sticker", "sticker": "brievenbus", "plek": [1050, 620, 90]}
 ]

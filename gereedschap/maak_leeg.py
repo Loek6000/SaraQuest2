@@ -161,6 +161,9 @@ for deel in [d for d in delen if d["soort"] == "wis"]:
     leeg = origineel.copy()
 delen = [d for d in delen if d["soort"] != "wis"]
 
+stickers = [d for d in delen if d["soort"] == "sticker"]
+delen = [d for d in delen if d["soort"] != "sticker"]
+
 for deel in delen:
     if "ellips" in deel:
         x0, y0, x1, y1 = deel.pop("ellips")
@@ -216,12 +219,33 @@ for deel in delen:
     punten.append(punt)
     print("klaar:", deel["naam"], flush=True)
 
+# Stickers komen als laatste in de bovenste plaat; in de lege plaat staan ze niet.
+if stickers:
+    origineel = origineel.copy()
+    for deel in stickers:
+        x, y, breed = deel["plek"]
+        s = Image.open(ROOT / "gereedschap" / "stickers" / f"{deel['sticker']}.png").convert("RGBA")
+        s = s.resize((breed, round(s.height * breed / s.width)), Image.LANCZOS)
+        origineel.paste(s, (x, y), s)
+        vorm = [[x, y], [x + s.width, y], [x + s.width, y + s.height], [x, y + s.height]]
+        punt = {"naam": deel["sticker"] + "-erbij", "woord": deel["woord"], "x": x, "y": y, "b": s.width, "h": s.height,
+                "veelhoek": vorm, "bron": "leeg.webp", "groot": True}
+        if "niet_samen" in deel:
+            punt["niet_samen"] = deel["niet_samen"]
+        punten.append(punt)
 platen = {"origineel.webp": origineel, "leeg.webp": leeg, **extra_platen}
 # Het bonte hekje (01-huis); op leeg.webp is het juist weg.
 if NAAM == "01-huis":
     platen = {bestand: plaat if bestand == "leeg.webp" else bont_hekje(plaat) for bestand, plaat in platen.items()}
 for bestand, plaat in platen.items():
     plaat.save(MAP / bestand, quality=95, method=6)
+for punt in punten:
+    if "bron" not in punt or punt["naam"].endswith("-erbij"):   # door het spel getekend of opgeplakt: valt altijd op
+        punt["zicht"] = round((punt["b"] * punt["h"] * (.6 if "bron" not in punt else 1)) ** .5)
+        continue
+    m = np.asarray(masker_van(punt["veelhoek"], origineel.size, punt.get("rand", 3) + 4)) > 0
+    anders = np.abs(np.asarray(platen["origineel.webp"], np.int16) - np.asarray(platen[punt["bron"]], np.int16)).max(axis=2)
+    punt["zicht"] = round(float((m & (anders > 30)).sum()) ** .5)
 (MAP / "punten.json").write_text(json.dumps(
     {"breedte": origineel.width, "hoogte": origineel.height, "onderdelen": punten},
     ensure_ascii=False, separators=(",", ":")), "utf-8")

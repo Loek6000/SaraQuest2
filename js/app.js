@@ -151,7 +151,7 @@ async function speel() {
   if (!staat.ronde) {
     const eerder = staat.gebruikt[id] || [];
     const aantal = staat.verschillen + (Math.random() < CONFIG.kansOpEenExtra ? 1 : 0);
-    const weg = Verschillen.kies(plaat.punten.onderdelen, eerder, aantal);
+    const weg = Verschillen.kies(plaat.punten.onderdelen, eerder, aantal, plaat.punten.breedte);
     staat.gebruikt[id] = eerder.concat([weg]).slice(-30);
     staat.ronde = { id, aantal: illustraties.length, weg, gevonden: [], tijd: 0, sinds: 0, fouten: 0, hints: 0, klaar: false };
     bewaar();

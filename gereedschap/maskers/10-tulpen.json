@@ -6,6 +6,6 @@
   {"naam": "boot", "woord": "boot", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[655, 455], [690, 440], [690, 422], [712, 420], [722, 445], [830, 440], [860, 455], [865, 490], [850, 525], [835, 550], [780, 550], [690, 510], [660, 480]], "zijde": 640},
   {"naam": "eenden", "woord": "eenden", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[1025, 568], [1045, 560], [1055, 562], [1072, 538], [1092, 540], [1095, 550], [1122, 552], [1118, 565], [1095, 568], [1075, 570], [1070, 588], [1035, 588], [1025, 575]]},
   {"naam": "fietser", "woord": "fiets", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[1008, 430], [1015, 415], [1045, 405], [1055, 390], [1055, 362], [1062, 340], [1075, 340], [1085, 362], [1090, 400], [1110, 425], [1112, 445], [1095, 458], [1070, 450], [1060, 430], [1045, 450], [1020, 452]]},
-  {"naam": "luchtballon-erbij", "woord": "luchtballon", "soort": "erbij", "ontwerp": "luchtballon", "groot": true, "veelhoek": [[880, 20], [1010, 20], [1010, 200], [880, 200]]},
-  {"naam": "vlinder-erbij", "woord": "vlinder", "soort": "erbij", "ontwerp": "vlinder", "groot": true, "veelhoek": [[130, 240], [250, 240], [250, 330], [130, 330]]}
+  {"naam": "vliegtuig-erbij", "woord": "vliegtuig", "soort": "sticker", "sticker": "vliegtuig", "plek": [860, 30, 260]},
+  {"naam": "paraplu-erbij", "woord": "paraplu", "soort": "sticker", "sticker": "paraplu", "plek": [370, 20, 160]}
 ]

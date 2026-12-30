@@ -17,7 +17,13 @@ const Verschillen = {
 
   // Zoveel mogelijk onderdelen die de vorige keer niet weg waren, minstens 3 grote,
   // hooguit 2 ramen, en niets dat elkaar in de weg zit.
-  kies(onderdelen, eerder, aantal) {
+  // breed = de maat van een tekening; de schaal is die waarop ze op dit scherm staat.
+  // Wat hier te klein of te vaag zou zijn, doet niet mee (op een tablet dus meer dan op een telefoon).
+  kies(alle, eerder, aantal, breed) {
+    const schaal = Math.min(innerWidth - 16, innerHeight * .35 * 4 / 3) / (breed || 1152);
+    const op_zicht = alle.slice().sort((a, b) => (b.zicht || 0) - (a.zicht || 0));
+    const goed = op_zicht.filter(o => (o.zicht || 999) * schaal >= CONFIG.kleinsteVerschil);
+    const onderdelen = goed.length >= aantal + 1 ? goed : op_zicht.slice(0, aantal + 2);
     const vorige = eerder[eerder.length - 1] || [];
     const gehad = new Set(eerder.map(c => c.join()));
     const schud = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);

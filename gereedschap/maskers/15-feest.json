@@ -8,5 +8,7 @@
   {"naam": "lantaarn", "woord": "lantaarn", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[222, 712], [232, 695], [245, 695], [258, 712], [256, 748], [222, 748]]},
   {"naam": "krijtbord", "woord": "bord", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[1070, 470], [1142, 470], [1142, 556], [1070, 556]]},
   {"naam": "platenstapel", "woord": "muziek", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[695, 432], [722, 426], [748, 432], [750, 480], [696, 482]]},
-  {"naam": "platendoos", "woord": "muziek", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[412, 425], [430, 408], [470, 408], [478, 425], [468, 482], [414, 482]]}
+  {"naam": "platendoos", "woord": "muziek", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[412, 425], [430, 408], [470, 408], [478, 425], [468, 482], [414, 482]]},
+  {"naam": "vliegtuig-erbij", "woord": "vliegtuig", "soort": "sticker", "sticker": "vliegtuig", "plek": [470, 40, 270]},
+  {"naam": "paraplu-erbij", "woord": "paraplu", "soort": "sticker", "sticker": "paraplu", "plek": [900, 50, 160]}
 ]

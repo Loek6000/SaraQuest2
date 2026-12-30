@@ -7,6 +7,6 @@
   {"naam": "veerboot", "woord": "boot", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[988, 520], [1015, 485], [1035, 480], [1040, 465], [1070, 465], [1095, 475], [1108, 478], [1110, 500], [1120, 525], [1085, 545], [1040, 558], [995, 550]]},
   {"naam": "meeuw", "woord": "vogel", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[880, 122], [915, 128], [940, 140], [975, 112], [1018, 90], [1010, 120], [985, 150], [990, 160], [955, 165], [945, 180], [930, 160], [915, 152]]},
   {"naam": "boei", "woord": "boei", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[1085, 615], [1095, 625], [1095, 645], [1105, 680], [1098, 708], [1055, 705], [1048, 690], [1065, 660], [1078, 635]]},
-  {"naam": "strandbal-erbij", "woord": "bal", "soort": "erbij", "ontwerp": "strandbal", "groot": true, "veelhoek": [[435, 585], [545, 585], [545, 700], [435, 700]]},
-  {"naam": "ballon-erbij", "woord": "ballon", "soort": "erbij", "ontwerp": "ballon", "groot": true, "veelhoek": [[620, 40], [730, 40], [730, 260], [620, 260]]}
+  {"naam": "paraplu-erbij", "woord": "paraplu", "soort": "sticker", "sticker": "paraplu", "plek": [630, 50, 180]},
+  {"naam": "beer-erbij", "woord": "beer", "soort": "sticker", "sticker": "beer", "plek": [440, 590, 150]}
 ]
