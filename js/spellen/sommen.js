@@ -4,6 +4,20 @@ const Sommen = {
   DINGEN: ['appel', 'banaan', 'bal', 'tomaat', 'beker', 'sleutel', 'boek'],
   begonnen: 0,
   wacht: false,
+  zinnen: null,          // uit plaatjes/telzinnen.json
+  zak: [],               // vraagvormen die nog niet geweest zijn
+
+  laad() {
+    return fetch('plaatjes/telzinnen.json?v=' + CONFIG.versie).then(r => r.json()).then(z => { this.zinnen = z; });
+  },
+
+  // Telkens anders vragen: pas als alle vormen geweest zijn, beginnen ze opnieuw.
+  telvraag(ding) {
+    if (!this.zak.length) {
+      this.zak = this.zinnen.met.concat(this.zinnen.los).map(z => [Math.random(), z]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
+    }
+    return this.zak.pop().replace('{x}', this.zinnen.meervoud[ding]);
+  },
 
   niveau() { return Math.min(staat.somNiveau, CONFIG.somNiveaus.length - 1); },
   kies(a) { return a[Math.floor(Math.random() * a.length)]; },
@@ -36,10 +50,12 @@ const Sommen = {
       const x = this.tussen(Math.max(uit - 3, 1), Math.max(uit + 3, keuzes + 1));
       if (x <= 10 && !antwoorden.includes(x)) antwoorden.push(x);
     }
-    return { teken, a, b, uit, antwoorden: antwoorden.sort((x, y) => x - y), ding: this.kies(this.DINGEN), metPlaatjes, mis: [] };
+    const ding = this.kies(this.DINGEN);
+    return { teken, a, b, uit, antwoorden: antwoorden.sort((x, y) => x - y), ding, metPlaatjes, mis: [],
+      vraag: teken === 'tel' ? this.telvraag(ding) : null };
   },
 
-  zin(s) { return s.teken === 'tel' ? 'Hoeveel zijn het?' : `${this.WOORD[s.a]} ${s.teken} ${this.WOORD[s.b]}`; },
+  zin(s) { return s.teken === 'tel' ? s.vraag || 'Tel ze eens.' : `${this.WOORD[s.a]} ${s.teken} ${this.WOORD[s.b]}`; },
 
   beurt() {
     const r = staat.som;
@@ -99,7 +115,7 @@ const Sommen = {
 
   ververs() {
     const r = staat.som, s = r.nu;
-    $('som-vraag').textContent = !s ? '' : s.teken === 'tel' ? 'Hoeveel zijn het?' : `${s.a} ${s.teken === 'plus' ? '+' : '−'} ${s.b} =`;
+    $('som-vraag').textContent = !s ? '' : s.teken === 'tel' ? s.vraag || 'Tel ze eens.' : `${s.a} ${s.teken === 'plus' ? '+' : '−'} ${s.b} =`;
     $('som-score').textContent = 'Score ' + staat.score;
     $('som-beurten').textContent = '✔'.repeat(r.beurt) + '○'.repeat(Math.max(CONFIG.beurtenPerRonde - r.beurt, 0));
     $('som-credits').textContent = '●'.repeat(staat.credits) + '○'.repeat(Math.max(CONFIG.credits - staat.credits, 0));
