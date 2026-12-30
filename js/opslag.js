@@ -17,6 +17,7 @@ const Opslag = {
       vier: null, vierNiveau: 0, vierReeks: 0,
       dam: null, damNiveau: 0, damReeks: 0,
       bingo: null, bingoNiveau: 0, bingoReeks: 0,
+      boter: null, boterNiveau: 0, boterReeks: 0, boterBegin: 1,
       verschillen: 4, vanzelf: true,
       gebruikt: {},       // per illustratie: eerder gekozen combinaties
       records: {},        // per illustratie: beste tijd in seconden

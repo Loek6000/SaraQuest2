@@ -13,7 +13,8 @@ const Instellingen = {
       ['Aantal vormen', this.AANTALLEN, v => v ? v + ' figuren' : 'volgt niveau', 'vormAantal', 'vorm'],
       ['4 op een rij', stappen(CONFIG.vierNiveaus), v => 'niveau ' + (v + 1), 'vierNiveau', 'vier'],
       ['Dammen', stappen(CONFIG.damNiveaus), v => 'niveau ' + (v + 1), 'damNiveau', 'dam'],
-      ['Bingo', stappen(CONFIG.bingoNiveaus), v => 'niveau ' + (v + 1), 'bingoNiveau', 'bingo']
+      ['Bingo', stappen(CONFIG.bingoNiveaus), v => 'niveau ' + (v + 1), 'bingoNiveau', 'bingo'],
+      ['Boter, kaas en eieren', stappen(CONFIG.boterNiveaus), v => 'niveau ' + (v + 1), 'boterNiveau', 'boter']
     ];
   },
 

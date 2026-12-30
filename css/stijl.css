@@ -236,7 +236,7 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 #dam-bord b.verdwijnt { opacity: 0; z-index: 0; animation: verdwijn .3s ease-out backwards; }
 @keyframes verdwijn { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.3); } }
 #dam-score { font-size: 28px; font-weight: bold; color: #ffe08a; }
-#bingo-niveau, #vier-niveau, #dam-niveau { font-size: 20px; color: #8fd18a; }
+#boter-niveau, #bingo-niveau, #vier-niveau, #dam-niveau { font-size: 20px; color: #8fd18a; }
 
 /* Bingo. */
 #bingo-melding { flex: none; font-size: min(28px, 7vw); font-weight: bold; color: #ffe08a; padding: 34px 8px 4px; text-align: center; }
@@ -264,3 +264,20 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 #bingo-kaart button.wijs { box-shadow: inset 0 0 0 5px #2fcf5c; }
 #bingo-ander { flex: none; min-height: 24px; text-align: center; font-size: 19px; color: #ffd0e0; }
 #bingo-score { font-size: 28px; font-weight: bold; color: #ffe08a; }
+
+/* Boter, kaas en eieren. */
+#boter-melding { flex: none; font-size: min(32px, 8vw); font-weight: bold; color: #ffe08a; padding: 34px 8px 2px; text-align: center; }
+#boter-uitleg { flex: none; text-align: center; font-size: 19px; color: #ffd0e0; }
+#boter-midden { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+#boter-bord { display: grid; grid-template-columns: repeat(var(--maat), 1fr); grid-template-rows: repeat(var(--maat), 1fr); gap: 8px;
+  width: min(96cqw, 100cqh); aspect-ratio: 1; padding: 10px; background: #c99a2e; border-radius: 20px; }
+#boter-bord button { position: relative; min-width: 0; min-height: 0; padding: 0; border-radius: 14px; background: #fff1b8; touch-action: none; }
+#boter-bord button.wint { background: #c8ffd2; animation: feest .35s ease 5 alternate; }
+#boter-bord b { position: absolute; inset: 14%; }
+#boter-bord b.kruis::before, #boter-bord b.kruis::after { content: ''; position: absolute; left: -6%; top: 41%; width: 112%; height: 18%;
+  border-radius: 99px; background: linear-gradient(#ff6a72, #d1121f); transform: rotate(45deg); }
+#boter-bord b.kruis::after { transform: rotate(-45deg); }
+#boter-bord b.rond { border-radius: 50%; border: calc(min(96cqw, 100cqh) / var(--maat) * .13) solid #1f6fd6; }
+#boter-bord b.nieuw { animation: plof .3s ease-out; }
+@keyframes plof { from { transform: scale(.2) rotate(-90deg); opacity: 0; } }
+#boter-score { font-size: 28px; font-weight: bold; color: #ffe08a; }

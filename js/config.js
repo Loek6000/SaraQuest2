@@ -3,10 +3,10 @@ const CONFIG = {
   complimenten: ['Goed gedaan, {naam}!', 'Super, {naam}!', 'Heel goed, {naam}!', 'Knap hoor, {naam}!',
     'Geweldig, {naam}!', 'Fantastisch, {naam}!', 'Top, {naam}!', 'Wat goed van jou, {naam}!',
     'Prachtig, {naam}!', 'Bravo, {naam}!', 'Je bent een kei, {naam}!', 'Mooi zo, {naam}!'],
-  versie: '4.7',
+  versie: '4.8',
   naamInTekeningen: 'Yvonne',   // staat vast in de plaatjes; de speler heeft een eigen naam voor de score
   kleinsteVerschil: 22,           // zo groot moet een verschil op het scherm minstens zijn (in schermpunten)
-  bijgewerkt: '30 december 2026 om 19:40',            // bij elke update ophogen, ook in versie.json
+  bijgewerkt: '30 december 2026 om 21:16',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)
@@ -29,6 +29,13 @@ const CONFIG = {
     [4, 60, true, true, false], [5, 40, true, true, false], [5, 50, true, false, false], [5, 60, true, false, false],
     [5, 75, true, false, false], [3, 40, true, false, true], [4, 40, true, false, true], [4, 50, true, false, true],
     [4, 60, true, false, true], [5, 50, true, false, true], [5, 60, true, false, true], [5, 75, true, false, true]],
+  // Boter, kaas en eieren, twintig niveaus: [bordmaat, kans dat de telefoon een winnende zet ziet, kans dat hij
+  // jou tegenhoudt, kans dat hij verder zomaar wat doet, hoeveel zetten hij vooruit kijkt].
+  boterNiveaus: [[3, .2, 0, 1, 1], [3, .4, .15, 1, 1], [3, .6, .3, 1, 1], [3, .8, .45, 1, 1], [3, 1, .6, .9, 1],
+    [3, 1, .7, .7, 2], [3, 1, .75, .6, 2], [4, .5, .1, 1, 1], [4, .7, .2, 1, 1], [4, .9, .3, .9, 1], [4, 1, .4, .8, 1],
+    [5, .8, .4, .7, 1], [5, 1, .55, .55, 1], [5, 1, .7, .45, 1], [5, 1, .8, .35, 1], [5, 1, .85, .25, 2], [5, 1, .95, .15, 2],
+    [5, 1, 1, .08, 3], [5, 1, 1, .03, 3], [5, 1, 1, 0, 4]],
+  puntenBoter: 100,         // winnen; per niveau komt er 25 bij
   puntenBingo: 200,         // winnen; per niveau komt er 50 bij
   puntenDammen: 500,        // winnen; per niveau komt er 100 bij
   margeTabletCm: 1.5,      // tikmarge rond een verschil
