@@ -6,12 +6,13 @@ let test = null;                 // testmodus: door de tekeningen bladeren zonde
 
 const bewaar = () => Opslag.bewaar(staat);
 // Het spel is afgelopen: geen kansen meer, of de laatste hint is gebruikt en opgevolgd.
-const op = () => staat.credits <= 0 || (staat.hintsGebruikt >= CONFIG.hintsPerSpel && !(staat.ronde && staat.ronde.hint));
+const op = () => staat.credits <= 0 || (staat.hintsGebruikt >= CONFIG.hintsPerSpel &&
+  !(staat.ronde && staat.ronde.hint) && !(staat.luister && staat.luister.hint));
 const vandaag = () => new Date().toLocaleDateString('nl-NL');
 
 function toon(scherm) {
   for (const s of document.querySelectorAll('.scherm')) s.hidden = s.id !== scherm;
-  $('lava').hidden = scherm === 'spelscherm'; // tijdens het spelen een rustige achtergrond
+  $('lava').hidden = scherm === 'spelscherm' || scherm === 'luisterscherm'; // tijdens het spelen een rustige achtergrond
 }
 
 /* ---------- tijd telt alleen zolang het spel in beeld is ---------- */
@@ -62,8 +63,7 @@ function uitbarsting(x, y) {
 }
 
 // De score springt groter; bij een snelheidsbonus sprankelt het, hoe sneller hoe meer.
-function vierScore(bonus) {
-  const el = $('score');
+function vierScore(bonus, el = $('score')) {
   el.animate([{ transform: 'scale(1)' }, { transform: `scale(${bonus ? 1.45 : 1.15})` }, { transform: 'scale(1)' }],
     { duration: bonus ? 1100 : 400, easing: 'ease-out' });
   if (!bonus) return;
@@ -254,6 +254,7 @@ function einde() {
   hint = null;
   if (staat.ronde) staat.volgende++;
   staat.ronde = null;
+  staat.luister = null;
   let nieuw = null;
   if (staat.score > 0) {
     nieuw = { score: staat.score, datum: vandaag() };
@@ -353,7 +354,7 @@ $('stem').onclick = () => {
 for (const knop of document.querySelectorAll('.nieuwe-versie')) knop.onclick = () => { klok(); bewaar(); location.reload(); };
 // Ook als ze lang doorspeelt of het spel open laat staan.
 setInterval(() => { if (!document.hidden) zoekUpdate(); }, 60000);
-$('opnieuw').onclick = speel;
+$('opnieuw').onclick = start;
 $('stoppen').onclick = () => {
   Hartje.weg();
   klok();
@@ -387,6 +388,6 @@ for (let i = 0; i < 28; i++) {
 
 fetch('illustraties/manifest.json?v=' + CONFIG.versie).then(r => r.json()).then(m => {
   illustraties = m.illustraties;   // volgorde van toevoegen: nieuwe komen achteraan
-  start();
+  return Luisteren.laad().then(start);
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

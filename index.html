@@ -7,7 +7,7 @@
 <title>SaraQuest</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-192.png">
-<link rel="stylesheet" href="css/stijl.css?v=2.5">
+<link rel="stylesheet" href="css/stijl.css?v=2.6">
 </head>
 <body>
 
@@ -28,16 +28,20 @@
     <div><span>Sterren</span><strong id="start-sterren"></strong></div>
   </div>
   <ol class="ranglijst"></ol>
-  <div class="knoppen"><button id="spelen" class="groot">▶ Spelen</button><button id="nieuwe-versie" class="groot stil nieuwe-versie" hidden>Nieuwe versie</button></div>
+  <div class="spellen">
+    <button id="spelen" class="groot">🔍 Zoek de verschillen</button>
+    <button id="luisteren" class="groot">👂 Luisteren</button>
+  </div>
+  <div class="knoppen geen"><button id="nieuwe-versie" class="groot stil nieuwe-versie" hidden>Nieuwe versie</button></div>
   <div id="voet"><button id="stem" class="stil"></button><button id="andere-speler" class="stil">Andere speler</button></div>
   <p id="versie"></p>
   <button id="test-knop" class="stil" hidden>Plaatjes bekijken (test)</button>
 </section>
 
 <section id="spelscherm" class="scherm" hidden>
-  <div id="golven" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="golven" aria-hidden="true"><i></i><i></i><i></i></div>
   <div id="nog" aria-live="polite"></div>
-  <button id="nieuwe-versie-spel" class="stil nieuwe-versie" hidden>Nieuwe versie</button>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
   <div id="tekeningen">
     <canvas id="boven" width="1152" height="864"></canvas>
     <canvas id="onder" width="1152" height="864"></canvas>
@@ -65,6 +69,20 @@
   </div>
 </section>
 
+<section id="luisterscherm" class="scherm" hidden>
+  <div class="golven" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="woord" aria-live="polite"></div>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <div id="kaarten"></div>
+  <div class="regel"><span id="luister-score"></span><span id="luister-beurten"></span></div>
+  <div class="regel"><span id="luister-credits" aria-label="credits"></span><span id="luister-melding" aria-live="polite"></span></div>
+  <div class="knoppen">
+    <button id="luister-hint" class="rond">?<small id="luister-hints-over"></small></button>
+    <button id="nog-eens" class="groot">🔊 Nog eens</button>
+    <button id="luister-stoppen" class="groot stil">Stoppen</button>
+  </div>
+</section>
+
 <section id="eindscherm" class="scherm" hidden>
   <h1>Het spel is afgelopen</h1>
   <p id="eind-reden">Al je kansen zijn op.<br>Probeer het nog een keer!</p>
@@ -74,12 +92,13 @@
   <div class="knoppen"><button id="opnieuw" class="groot">↻ Opnieuw</button></div>
 </section>
 
-<script src="js/config.js?v=2.5"></script>
-<script src="js/opslag.js?v=2.5"></script>
-<script src="js/naam.js?v=2.5"></script>
-<script src="js/spellen/verschillen.js?v=2.5"></script>
-<script src="js/spraak.js?v=2.5"></script>
-<script src="js/hartje.js?v=2.5"></script>
-<script src="js/app.js?v=2.5"></script>
+<script src="js/config.js?v=2.6"></script>
+<script src="js/opslag.js?v=2.6"></script>
+<script src="js/naam.js?v=2.6"></script>
+<script src="js/spellen/verschillen.js?v=2.6"></script>
+<script src="js/spraak.js?v=2.6"></script>
+<script src="js/hartje.js?v=2.6"></script>
+<script src="js/app.js?v=2.6"></script>
+<script src="js/spellen/luisteren.js?v=2.6"></script>
 </body>
 </html>

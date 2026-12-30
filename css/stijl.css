@@ -63,16 +63,16 @@ canvas { display: block; border-radius: 8px; touch-action: none; }
 #nog { flex: none; align-self: flex-start; font-size: 28px; font-weight: bold; color: #ffe08a; padding: 2px 8px 4px; }
 
 /* Rustig golvend rood achter het spel; alleen verschuiven, dat is licht voor een oude tablet. */
-#spelscherm { isolation: isolate; }
+#spelscherm, #luisterscherm { isolation: isolate; }
 /* Rechtsboven, over de rand heen: de tekeningen worden er niet kleiner van. */
-#nieuwe-versie-spel { position: absolute; z-index: 2; right: 6px; top: max(2px, env(safe-area-inset-top));
+.nieuwe-versie-spel { position: absolute; z-index: 2; right: 6px; top: max(2px, env(safe-area-inset-top));
   font-size: 18px; min-height: 40px; padding: 0 14px; border-radius: 12px; }
-#golven { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
-#golven i { position: absolute; left: 0; width: calc(100% + 600px); height: 100%;
+.golven { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+.golven i { position: absolute; left: 0; width: calc(100% + 600px); height: 100%;
   background-repeat: repeat-x; background-size: 600px 100%; animation: golf 16s linear infinite; }
-#golven i:nth-child(1) { top: 8%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 8 Q150 0 300 8 T600 8 V100 H0 Z' fill='%23c0184f' fill-opacity='.45'/%3E%3C/svg%3E"); }
-#golven i:nth-child(2) { top: 45%; animation-duration: 11s; animation-direction: reverse; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q150 14 300 7 T600 7 V100 H0 Z' fill='%23e0245e' fill-opacity='.38'/%3E%3C/svg%3E"); }
-#golven i:nth-child(3) { top: 76%; animation-duration: 8s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 9 Q150 -1 300 9 T600 9 V100 H0 Z' fill='%23ff4f8b' fill-opacity='.32'/%3E%3C/svg%3E"); }
+.golven i:nth-child(1) { top: 8%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 8 Q150 0 300 8 T600 8 V100 H0 Z' fill='%23c0184f' fill-opacity='.45'/%3E%3C/svg%3E"); }
+.golven i:nth-child(2) { top: 45%; animation-duration: 11s; animation-direction: reverse; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q150 14 300 7 T600 7 V100 H0 Z' fill='%23e0245e' fill-opacity='.38'/%3E%3C/svg%3E"); }
+.golven i:nth-child(3) { top: 76%; animation-duration: 8s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 9 Q150 -1 300 9 T600 9 V100 H0 Z' fill='%23ff4f8b' fill-opacity='.32'/%3E%3C/svg%3E"); }
 @keyframes golf { from { transform: translateX(-600px); } to { transform: translateX(0); } }
 
 #strook { flex: none; padding-top: 4px; }
@@ -90,7 +90,7 @@ canvas { display: block; border-radius: 8px; touch-action: none; }
 #credits { font-size: 26px; letter-spacing: 1px; color: #ffe08a; }
 #melding { font-size: 20px; text-align: right; white-space: nowrap; overflow: hidden; }
 
-#spelscherm { background: linear-gradient(170deg, #7a0f3a 0%, #5e0626 55%, #3c0014 100%); }
+#spelscherm, #luisterscherm { background: linear-gradient(170deg, #7a0f3a 0%, #5e0626 55%, #3c0014 100%); }
 #naamscherm, #startscherm, #eindscherm { text-shadow: 0 2px 8px rgba(60, 0, 20, .8); }
 button, input, .ranglijst li.nieuw { text-shadow: none; }
 
@@ -113,3 +113,27 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 #lava b { position: absolute; color: #fff; text-shadow: 0 0 6px #fff, 0 0 14px #ff2d6f;
   animation: fonkel 3s ease-in-out infinite; }
 @keyframes fonkel { 0%, 100% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
+
+/* Spelkeuze op het beginscherm. */
+.spellen { display: flex; flex-direction: column; gap: 14px; margin-top: auto; padding: 0 0 4px; }
+.spellen button { text-align: left; }
+.knoppen.geen { margin-top: 14px; }
+.knoppen.geen:not(:has(button:not([hidden]))) { display: none; }
+
+/* Luisterspel: vier tot acht plaatjes in twee kolommen. */
+#woord { flex: none; align-self: flex-start; font-size: 28px; font-weight: bold; color: #ffe08a; padding: 2px 8px 4px; }
+#kaarten { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 6px 8px; }
+.kaart { min-height: 0; min-width: 0; padding: 6px; background: #fff6f8; border: 5px solid transparent; touch-action: none; }
+.kaart img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.kaart.goed { border-color: #3ddc62; animation: feest .3s ease 3 alternate; }
+.kaart.mis { opacity: .35; }
+.kaart.wijs { border-color: #ffcc33; animation: wijs .6s ease-in-out infinite alternate; }
+@keyframes wijs { from { box-shadow: 0 0 4px 2px #ffcc33; } to { box-shadow: 0 0 22px 10px #ffcc33; transform: scale(1.03); } }
+#luisterscherm .regel { padding: 0 6px; }
+#luisterscherm .knoppen { padding: 0 6px; justify-content: space-between; }
+#luisterscherm button.groot { font-size: 23px; white-space: nowrap; padding: 0 14px; }
+
+#luister-score { font-size: 32px; font-weight: bold; color: #ffe08a; transform-origin: left bottom; }
+#luister-beurten { font-size: 28px; letter-spacing: 2px; color: #8fd18a; }
+#luister-credits { font-size: 24px; color: #ffe08a; }
+#luister-melding { font-size: 18px; text-align: right; }

@@ -1,6 +1,6 @@
 // Beloning na een opgeloste puzzel: een toverstokje tekent een hart met straaltjes en lichtjes.
 const Hartje = {
-  toon(duur, tekst) {
+  toon(duur, tekst, veld = $('tekeningen')) {
     this.weg();
     const c = document.createElement('canvas');
     c.id = 'hartje';
@@ -11,7 +11,7 @@ const Hartje = {
     const g = c.getContext('2d');
     g.scale(d, d);
 
-    const vak = $('tekeningen').getBoundingClientRect();
+    const vak = veld.getBoundingClientRect();
     const mx = vak.left + vak.width / 2, my = vak.top + vak.height / 2;
     const s = Math.min(vak.width, vak.height) * .8 / 32;
     const punt = t => [mx + s * 16 * Math.sin(t) ** 3,

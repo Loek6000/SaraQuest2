@@ -9,6 +9,8 @@ const Opslag = {
       stem: true,         // woorden en complimenten hardop
       gezien: [],         // wat al eens voorgeschoteld is; nieuw gaat voor
       ronde: null,        // lopende puzzel
+      luister: null,      // lopende ronde van het luisterspel
+      niveau: 0, reeks: 0, // luisterspel: hoeveel plaatjes, en goede rondes op rij
       gebruikt: {},       // per illustratie: eerder gekozen combinaties
       records: {},        // per illustratie: beste tijd in seconden
       hintsGebruikt: 0
