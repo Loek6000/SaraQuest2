@@ -118,7 +118,9 @@ const Yahtzee = {
     this.terugNaar = null;
     const record = totaal > staat.yahtzeeBeste;
     staat.yahtzeeBeste = Math.max(staat.yahtzeeBeste, totaal);
-    staat.score += totaal;
+    staat.score = totaal;
+    inRanglijst();                               // elk vol scorebriefje telt apart
+    this.gedeeld = Scorebord.zetKlaar(totaal);
     staat.sterren++;
     bewaar();
     this.teken();
@@ -163,17 +165,15 @@ const Yahtzee = {
   teken() {
     const spel = staat.yahtzee;
     const gegooid = spel.worp > 0 && !this.rolt;
-    $('yz-naam').textContent = staat.naam;
-    $('yz-beurt').textContent = 'Beurt ' + Math.min(spel.vakken.filter(v => v !== null).length + 1, 13) + ' van 13';
-    $('yz-beste').textContent = '🏆 ' + staat.yahtzeeBeste;
     $('yz-stenen').classList.toggle('wacht', !spel.worp && !spel.klaar);
     $('yz-stenen').classList.toggle('rolt', this.rolt);
     this.tekenStenen(spel.stenen);
     $('yz-stenen').querySelectorAll('button').forEach((knop, i) => knop.classList.toggle('vast', spel.vast[i]));
 
     const over = 3 - spel.worp;
+    const beurt = Math.min(spel.vakken.filter(v => v !== null).length + 1, 13);
     $('yz-knop-tekst').textContent = 'Dobbelen';
-    $('yz-worp').textContent = over === 3 ? 'Gooi maar!' : over ? 'Nog ' + over + ' keer' : 'Kies nu een regel';
+    $('yz-worp').textContent = (over === 3 ? 'Gooi maar!' : over ? 'Nog ' + over + ' keer' : 'Kies nu een regel') + ' · beurt ' + beurt + ' van 13';
     $('yz-gooi').disabled = !spel.klaar && (this.rolt || !over || spel.vast.every(Boolean));
 
     // De regel met de meeste punten licht op.

@@ -3,10 +3,10 @@ const CONFIG = {
   complimenten: ['Goed gedaan, {naam}!', 'Super, {naam}!', 'Heel goed, {naam}!', 'Knap hoor, {naam}!',
     'Geweldig, {naam}!', 'Fantastisch, {naam}!', 'Top, {naam}!', 'Wat goed van jou, {naam}!',
     'Prachtig, {naam}!', 'Bravo, {naam}!', 'Je bent een kei, {naam}!', 'Mooi zo, {naam}!'],
-  versie: '4.9',
+  versie: '5.0',
   naamInTekeningen: 'Yvonne',   // staat vast in de plaatjes; de speler heeft een eigen naam voor de score
   kleinsteVerschil: 22,           // zo groot moet een verschil op het scherm minstens zijn (in schermpunten)
-  bijgewerkt: '30 december 2026 om 21:34',            // bij elke update ophogen, ook in versie.json
+  bijgewerkt: '31 december 2026 om 00:34',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)
@@ -18,6 +18,13 @@ const CONFIG = {
   vierNiveaus: [[.3, .1, 1, 1], [.4, .2, 1, 1], [.5, .3, 1, 1], [.6, .4, 1, 1], [.7, .5, .9, 1], [.8, .6, .8, 1],
     [.9, .7, .7, 1], [1, .75, .6, 1], [1, .85, .5, 1], [1, .9, .4, 1], [1, 1, .4, 2], [1, 1, .3, 2], [1, 1, .22, 3],
     [1, 1, .15, 3], [1, 1, .1, 4], [1, 1, .06, 4], [1, 1, .03, 5], [1, 1, 0, 5], [1, 1, 0, 6], [1, 1, 0, 7]],
+  // Kamertje verhuren, per niveau: [kamers in de breedte, kans dat de telefoon een volle kamer pakt,
+  // kans dat hij niets weggeeft, kans dat hij de kleinste rij weggeeft als het moet].
+  kamerNiveaus: [[2, .3, 0, 0], [2, .6, .2, 0], [2, .8, .4, .3], [3, .4, .1, 0], [3, .6, .3, 0], [3, .7, .4, .2],
+    [3, .85, .6, .3], [3, 1, .7, .5], [3, 1, .85, .7], [4, .7, .4, .2], [4, .85, .6, .3], [4, 1, .7, .5], [4, 1, .85, .7],
+    [4, 1, .95, .85], [4, 1, 1, 1], [5, .85, .7, .4], [5, 1, .85, .6], [5, 1, .95, .8], [5, 1, 1, .9], [5, 1, 1, 1]],
+  puntenKamer: 200,         // winnen; per niveau komt er 50 bij
+  scorebord: 'https://spelscores-default-rtdb.europe-west1.firebasedatabase.app',   // gedeelde Yahtzee-scores
   puntenVierOp: 200,        // winnen; per niveau komt er 50 bij
   // Dammen, per niveau: [kans dat de telefoon zomaar wat doet, hoeveel zetten hij vooruit kijkt].
   // Twintig kleine stapjes: eerst steeds minder vaak zomaar wat, dan steeds een zet verder kijken.

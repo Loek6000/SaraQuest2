@@ -4,8 +4,13 @@ const Opslag = {
   standaard() {
     return {
       spelers: {},        // de gegevens van de andere spelers, per naam
-      naam: '', score: 0, credits: CONFIG.credits, sterren: 0, ranglijst: [],
+      naam: '', score: 0, credits: CONFIG.credits, sterren: 0,
+      spel: '',           // het spel dat open is (of het laatst open was); score, credits en hints horen daarbij
+      kansen: {},         // per ander spel: [credits, gebruikte hints]
+      ranglijsten: {},    // per spel de beste keren
+      ranglijst: [],      // de oude gezamenlijke lijst; niet meer in beeld
       volgende: 0,        // plek in de reeks illustraties
+      teVersturen: [],    // Yahtzee-scores die nog naar het gedeelde bord moeten
       stem: true,         // woorden en complimenten hardop
       gezien: [],         // wat al eens voorgeschoteld is; nieuw gaat voor
       ronde: null,        // lopende puzzel
@@ -19,6 +24,7 @@ const Opslag = {
       bingo: null, bingoNiveau: 0, bingoReeks: 0,
       boter: null, boterNiveau: 0, boterReeks: 0, boterBegin: 1,
       yahtzee: null, yahtzeeBeste: 0,
+      kamer: null, kamerNiveau: 0, kamerReeks: 0, kamerBegin: 1,
       verschillen: 4, vanzelf: true,
       gebruikt: {},       // per illustratie: eerder gekozen combinaties
       records: {},        // per illustratie: beste tijd in seconden
@@ -26,7 +32,7 @@ const Opslag = {
     };
   },
   // Wat van één speler is; de stem geldt voor iedereen.
-  eigen() { return Object.keys(this.standaard()).filter(k => !['naam', 'spelers', 'stem'].includes(k)); },
+  eigen() { return Object.keys(this.standaard()).filter(k => !['naam', 'spelers', 'stem', 'teVersturen'].includes(k)); },
   spelers(staat) { return [staat.naam, ...Object.keys(staat.spelers)].filter(Boolean); },
   wissel(staat, naam) {
     const gelijk = n => n.toLowerCase() === naam.toLowerCase();

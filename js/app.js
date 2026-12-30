@@ -6,13 +6,15 @@ let test = null;                 // testmodus: door de tekeningen bladeren zonde
 
 const bewaar = () => Opslag.bewaar(staat);
 // Het spel is afgelopen: geen kansen meer, of de laatste hint is gebruikt en opgevolgd.
-const op = () => staat.credits <= 0 || (staat.hintsGebruikt >= CONFIG.hintsPerSpel &&
-  !(staat.ronde && staat.ronde.hint) && !(staat.luister && staat.luister.hint) && !(staat.som && staat.som.hint) && !(staat.vorm && staat.vorm.hint));
+// Alleen de spellen met kansen en hints kennen dit; elk heeft zijn eigen voorraad.
+const RONDE = { spelen: 'ronde', luisteren: 'luister', sommen: 'som', vormen: 'vorm' };
+const op = () => !!RONDE[staat.spel] && (staat.credits <= 0 ||
+  (staat.hintsGebruikt >= CONFIG.hintsPerSpel && !(staat[RONDE[staat.spel]] && staat[RONDE[staat.spel]].hint)));
 const vandaag = () => new Date().toLocaleDateString('nl-NL');
 
 function toon(scherm) {
   for (const s of document.querySelectorAll('.scherm')) s.hidden = s.id !== scherm;
-  $('lava').hidden = ['spelscherm', 'luisterscherm', 'somscherm', 'vierscherm', 'damscherm', 'bingoscherm', 'boterscherm', 'yahtzeescherm'].includes(scherm); // tijdens het spelen een rustige achtergrond
+  $('lava').hidden = ['spelscherm', 'luisterscherm', 'somscherm', 'vierscherm', 'damscherm', 'bingoscherm', 'boterscherm', 'kamerscherm', 'yahtzeescherm'].includes(scherm); // tijdens het spelen een rustige achtergrond
 }
 
 /* ---------- tijd telt alleen zolang het spel in beeld is ---------- */
@@ -83,35 +85,29 @@ function vierScore(bonus, el = $('score')) {
 }
 
 /* ---------- schermen ---------- */
-// Nooit een regel van de scorelijst die half achter de knoppen valt; op het startscherm hooguit vijf.
+// Nooit een regel van de scorelijst die half achter de knoppen valt.
 function pasLijst(scherm, hooguit) {
   const lijst = $(scherm).querySelector('.ranglijst');
   while (lijst.lastElementChild && (lijst.children.length > hooguit || lijst.scrollHeight > lijst.clientHeight + 1)) lijst.lastElementChild.remove();
 }
 
-function ranglijst(nieuw) {
-  for (const lijst of document.querySelectorAll('.ranglijst')) {
-    lijst.innerHTML = '';
-    staat.ranglijst.forEach((r, i) => {
-      const li = document.createElement('li');
-      if (r === nieuw) li.className = 'nieuw';
-      li.innerHTML = `<span>${i + 1}.</span><span>${r.score}</span><span>${r.datum}</span>`;
-      lijst.appendChild(li);
-    });
-  }
+function ranglijst(regels, nieuw) {
+  const lijst = document.querySelector('.ranglijst');
+  lijst.innerHTML = '';
+  regels.forEach((r, i) => {
+    const li = document.createElement('li');
+    if (r === nieuw) li.className = 'nieuw';
+    li.innerHTML = `<span>${i + 1}.</span><span>${r.score}</span><span>${r.datum}</span>`;
+    lijst.appendChild(li);
+  });
 }
 
 function start() {
   klok();
   if (!staat.naam) { naamscherm(); return; }
   $('groet').textContent = 'Dag ' + staat.naam + '!';
-  $('start-score').textContent = staat.score;
-  $('start-beste').textContent = Math.max(staat.score, ...staat.ranglijst.map(r => r.score));
-  $('start-sterren').textContent = '★ ' + staat.sterren;
-  ranglijst();
   toonStem();
   toon('startscherm');
-  pasLijst('startscherm', 5);
   zoekUpdate();
 }
 
@@ -263,32 +259,18 @@ function straksVerder() {
   }, CONFIG.doorNaMs);
 }
 
+// Geen kansen of hints meer in dit spel: de score gaat in de ranglijst en de voorraad is weer vol.
 function einde() {
-  $('eind-reden').innerHTML = (staat.credits <= 0 ? 'Al je kansen zijn op.' : 'Al je hints zijn op.') +
-    '<br>Probeer het nog een keer!';
+  const reden = (staat.credits <= 0 ? 'Al je kansen zijn op.' : 'Al je hints zijn op.') + ' Probeer het nog een keer!';
+  const ronde = RONDE[staat.spel];
   hint = null;
-  if (staat.ronde) staat.volgende++;
-  staat.ronde = null;
-  staat.luister = null;
-  staat.som = null;
-  staat.vorm = null;
-  let nieuw = null;
-  if (staat.score > 0) {
-    nieuw = { score: staat.score, datum: vandaag() };
-    staat.ranglijst.push(nieuw);
-    staat.ranglijst.sort((a, b) => b.score - a.score);
-    staat.ranglijst.length = Math.min(staat.ranglijst.length, CONFIG.ranglijstLengte);
-  }
-  const plek = staat.ranglijst.indexOf(nieuw);
-  $('eind-score').textContent = staat.score;
-  $('eind-plek').textContent = plek >= 0 ? `Plek ${plek + 1} in de ranglijst!` : '';
-  staat.score = 0;
+  if (ronde === 'ronde' && staat.ronde) staat.volgende++;
+  staat[ronde] = null;
+  inRanglijst();
   staat.credits = CONFIG.credits;
   staat.hintsGebruikt = 0;
   bewaar();
-  ranglijst(nieuw);
-  toon('eindscherm');
-  pasLijst('eindscherm', 10);
+  uitslag('Het spel is afgelopen', reden, dezeKeer);
 }
 
 /* ---------- testmodus ---------- */
@@ -388,7 +370,6 @@ $('update-nu').onclick = vernieuw;
 $('update-later').onclick = () => { uitgesteldTot = Date.now() + 300000; $('update-melding').hidden = true; };
 // Ook als ze lang doorspeelt of het spel open laat staan.
 setInterval(() => { if (!document.hidden) zoekUpdate(); }, 20000);
-$('opnieuw').onclick = start;
 $('stoppen').onclick = () => {
   Hartje.weg();
   klok();

@@ -7,7 +7,7 @@
 <title>SaraQuest</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-192.png">
-<link rel="stylesheet" href="css/stijl.css?v=4.9">
+<link rel="stylesheet" href="css/stijl.css?v=5.0">
 </head>
 <body>
 
@@ -22,12 +22,6 @@
 
 <section id="startscherm" class="scherm" hidden>
   <h1 id="groet"></h1>
-  <div class="cijfers">
-    <div><span>Score</span><strong id="start-score"></strong></div>
-    <div><span>Beste</span><strong id="start-beste"></strong></div>
-    <div><span>Sterren</span><strong id="start-sterren"></strong></div>
-  </div>
-  <ol class="ranglijst"></ol>
   <div class="spellen">
     <button id="spelen" class="groot">🔍 Zoek de verschillen</button>
     <button id="luisteren" class="groot">👂 Luisteren</button>
@@ -37,7 +31,8 @@
     <button id="dammen" class="groot">⚫ Dammen</button>
     <button id="bingo" class="groot">🎱 Bingo</button>
     <button id="boter" class="groot">❌ Boter, kaas en eieren</button>
-    <button id="yahtzee" class="groot breed">🎲 Yahtzee</button>
+    <button id="yahtzee" class="groot">🎲 Yahtzee</button>
+    <button id="kamertje" class="groot">🏨 Kamertje verhuren</button>
   </div>
   <div class="knoppen geen"><button id="nieuwe-versie" class="groot stil nieuwe-versie" hidden>Nieuwe versie</button></div>
   <div id="voet"><button id="stem" class="stil"></button><button id="opties" class="stil">⚙ Instellingen</button></div>
@@ -108,21 +103,17 @@
 
 <section id="vierscherm" class="scherm kleurig" hidden>
   <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
-  <header>
-    <h1 aria-label="4 op een rij"><b>4</b> <b>OP</b> <b>&rsquo;N</b> <b>RIJ</b><i class="vlag"></i></h1>
-    <p>Klassiek vier op een rij</p>
-  </header>
+  <h1 aria-label="4 op een rij"><b>4</b> <b>OP</b> <b>&rsquo;N</b> <b>RIJ</b><i class="vlag"></i></h1>
+  <div id="vier-midden"><div id="vier-veld"><div id="vier-bord"></div><p id="vier-winst" hidden>4 op een rij!<small>Gewonnen!</small></p></div></div>
   <div id="vier-kaart">
     <div class="wie"><i class="steen1"></i><span><strong id="vier-naam"></strong><small>Rood</small></span></div>
-    <strong id="vier-stand" aria-label="gewonnen partijen"></strong>
+    <div id="vier-midden-stand"><strong id="vier-stand" aria-label="gewonnen partijen"></strong><small id="vier-niveau"></small></div>
     <div class="wie rechts"><span><strong>Telefoon</strong><small>Geel</small></span><i class="steen2"></i></div>
     <div id="vier-melding" aria-live="polite"></div>
   </div>
-  <div id="vier-midden"><div id="vier-veld"><div id="vier-bord"></div><p id="vier-winst" hidden>4 op een rij!<small>Gewonnen!</small></p></div></div>
-  <button id="vier-opnieuw" class="feestknop">↻ Speel opnieuw</button>
   <div id="vier-voet">
     <button id="vier-stoppen">☰ Menu</button>
-    <span id="vier-niveau"></span>
+    <button id="vier-opnieuw">↻ Opnieuw</button>
     <span id="vier-score"></span>
   </div>
 </section>
@@ -167,11 +158,22 @@
   </div>
 </section>
 
+<section id="kamerscherm" class="scherm oefen" hidden>
+  <div class="golven" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <div id="kamer-melding" aria-live="polite"></div>
+  <div id="kamer-stand"></div>
+  <div id="kamer-midden"><div id="kamer-bord"><div id="kamer-veld"></div></div></div>
+  <div class="regel"><span id="kamer-score"></span><span id="kamer-niveau"></span></div>
+  <div class="knoppen">
+    <button id="kamer-opnieuw" class="groot">↻ Opnieuw</button>
+    <button id="kamer-stoppen" class="groot stil">Stoppen</button>
+  </div>
+</section>
+
 <section id="yahtzeescherm" class="scherm kleurig" hidden>
   <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
   <h1 aria-label="Yahtzee"><b>Y</b><b>A</b><b>H</b><b>T</b><b>Z</b><b>E</b><b>E</b><i class="vlag"></i></h1>
-  <p class="onder-titel">Het klassieke dobbelspel</p>
-  <div id="yz-speler"><strong id="yz-naam"></strong><span id="yz-beurt"></span><span id="yz-beste" aria-label="beste score"></span></div>
   <div id="yz-stenen"></div>
   <button id="yz-gooi"><strong id="yz-knop-tekst"></strong><span id="yz-worp" aria-live="polite"></span></button>
   <div id="yz-kaart"><div id="yz-boven"></div><div id="yz-onder"></div></div>
@@ -186,6 +188,7 @@
   <h1>Instellingen</h1>
   <div id="instellingen"></div>
   <button id="vanzelf" class="stil"></button>
+  <button id="alles-opnieuw" class="stil">⏮ Helemaal opnieuw</button>
   <div class="knoppen">
     <button id="instel-klaar" class="groot">Klaar</button>
     <button id="andere-speler" class="stil">Andere speler</button>
@@ -193,13 +196,24 @@
 </section>
 
 <section id="eindscherm" class="scherm" hidden>
-  <h1>Het spel is afgelopen</h1>
-  <p id="eind-reden">Al je kansen zijn op.<br>Probeer het nog een keer!</p>
+  <h1 id="eind-titel"></h1>
+  <p id="eind-spel"></p>
+  <p id="eind-reden"></p>
   <p id="eind-score" class="reus"></p>
   <p id="eind-plek"></p>
   <ol class="ranglijst"></ol>
-  <div class="knoppen"><button id="opnieuw" class="groot">↻ Opnieuw</button></div>
+  <div class="knoppen"><button id="opnieuw" class="groot">↻ Nog een keer</button><button id="naar-spellen" class="groot stil">Spellen</button></div>
+  <button id="eind-begin" class="stil">⏮ Helemaal opnieuw</button>
 </section>
+
+<div id="van-voren-melding" class="melding-venster" role="dialog" aria-label="Helemaal opnieuw" hidden>
+  <div>
+    <h2 id="van-voren-titel"></h2>
+    <p id="van-voren-uitleg"></p>
+    <button id="van-voren-nee" class="groot">Nee, niet doen</button>
+    <button id="van-voren-ja">Ja, opnieuw</button>
+  </div>
+</div>
 
 <div id="update-melding" class="melding-venster" role="dialog" aria-label="Nieuwe versie" hidden>
   <div>
@@ -217,21 +231,24 @@
   </div>
 </div>
 
-<script src="js/config.js?v=4.9"></script>
-<script src="js/opslag.js?v=4.9"></script>
-<script src="js/naam.js?v=4.9"></script>
-<script src="js/spellen/verschillen.js?v=4.9"></script>
-<script src="js/spraak.js?v=4.9"></script>
-<script src="js/hartje.js?v=4.9"></script>
-<script src="js/app.js?v=4.9"></script>
-<script src="js/spellen/luisteren.js?v=4.9"></script>
-<script src="js/spellen/sommen.js?v=4.9"></script>
-<script src="js/spellen/vormen.js?v=4.9"></script>
-<script src="js/spellen/vierop.js?v=4.9"></script>
-<script src="js/spellen/dammen.js?v=4.9"></script>
-<script src="js/spellen/bingo.js?v=4.9"></script>
-<script src="js/spellen/boter.js?v=4.9"></script>
-<script src="js/spellen/yahtzee.js?v=4.9"></script>
-<script src="js/instellingen.js?v=4.9"></script>
+<script src="js/config.js?v=5.0"></script>
+<script src="js/opslag.js?v=5.0"></script>
+<script src="js/naam.js?v=5.0"></script>
+<script src="js/spellen/verschillen.js?v=5.0"></script>
+<script src="js/spraak.js?v=5.0"></script>
+<script src="js/hartje.js?v=5.0"></script>
+<script src="js/app.js?v=5.0"></script>
+<script src="js/spellen/luisteren.js?v=5.0"></script>
+<script src="js/spellen/sommen.js?v=5.0"></script>
+<script src="js/spellen/vormen.js?v=5.0"></script>
+<script src="js/spellen/vierop.js?v=5.0"></script>
+<script src="js/spellen/dammen.js?v=5.0"></script>
+<script src="js/spellen/bingo.js?v=5.0"></script>
+<script src="js/spellen/boter.js?v=5.0"></script>
+<script src="js/spellen/yahtzee.js?v=5.0"></script>
+<script src="js/spellen/kamertje.js?v=5.0"></script>
+<script src="js/scorebord.js?v=5.0"></script>
+<script src="js/instellingen.js?v=5.0"></script>
+<script src="js/menu.js?v=5.0"></script>
 </body>
 </html>

@@ -133,7 +133,7 @@ const VierOp = {
     $('vier-naam').textContent = staat.naam;
     $('vier-stand').textContent = staat.vierGewonnen + ' - ' + staat.vierVerloren;
     $('vier-score').textContent = '🏆 ' + staat.score;
-    $('vier-niveau').textContent = 'Niveau ' + (staat.vierNiveau + 1) + ' van ' + CONFIG.vierNiveaus.length;
+    $('vier-niveau').textContent = 'Niveau ' + (staat.vierNiveau + 1);
   },
 
   tik(e, kolom) {
