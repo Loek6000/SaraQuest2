@@ -7,7 +7,7 @@
 <title>SaraQuest</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-192.png">
-<link rel="stylesheet" href="css/stijl.css?v=4.6">
+<link rel="stylesheet" href="css/stijl.css?v=4.7">
 </head>
 <body>
 
@@ -29,12 +29,13 @@
   </div>
   <ol class="ranglijst"></ol>
   <div class="spellen">
-    <button id="spelen" class="groot">🔍 Zoek de verschillen</button>
+    <button id="spelen" class="groot breed">🔍 Zoek de verschillen</button>
     <button id="luisteren" class="groot">👂 Luisteren</button>
     <button id="sommen" class="groot">🔢 Sommen</button>
     <button id="vormen" class="groot">🔷 Vormen</button>
     <button id="vierop" class="groot">🔴 4 op een rij</button>
     <button id="dammen" class="groot">⚫ Dammen</button>
+    <button id="bingo" class="groot">🎱 Bingo</button>
   </div>
   <div class="knoppen geen"><button id="nieuwe-versie" class="groot stil nieuwe-versie" hidden>Nieuwe versie</button></div>
   <div id="voet"><button id="stem" class="stil"></button><button id="opties" class="stil">⚙ Instellingen</button></div>
@@ -128,6 +129,20 @@
   </div>
 </section>
 
+<section id="bingoscherm" class="scherm oefen" hidden>
+  <div class="golven" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <div id="bingo-melding" aria-live="polite"></div>
+  <div id="bingo-boven"><button id="bingo-bal" aria-label="nog eens horen"></button><div id="bingo-vorige"></div></div>
+  <div id="bingo-midden"><div id="bingo-kaart"></div></div>
+  <div id="bingo-ander"></div>
+  <div class="regel"><span id="bingo-score"></span><span id="bingo-niveau"></span></div>
+  <div class="knoppen">
+    <button id="bingo-volgende" class="groot"></button>
+    <button id="bingo-stoppen" class="groot stil">Stoppen</button>
+  </div>
+</section>
+
 <section id="instelscherm" class="scherm" hidden>
   <h1>Instellingen</h1>
   <div id="instellingen"></div>
@@ -163,18 +178,19 @@
   </div>
 </div>
 
-<script src="js/config.js?v=4.6"></script>
-<script src="js/opslag.js?v=4.6"></script>
-<script src="js/naam.js?v=4.6"></script>
-<script src="js/spellen/verschillen.js?v=4.6"></script>
-<script src="js/spraak.js?v=4.6"></script>
-<script src="js/hartje.js?v=4.6"></script>
-<script src="js/app.js?v=4.6"></script>
-<script src="js/spellen/luisteren.js?v=4.6"></script>
-<script src="js/spellen/sommen.js?v=4.6"></script>
-<script src="js/spellen/vormen.js?v=4.6"></script>
-<script src="js/spellen/vierop.js?v=4.6"></script>
-<script src="js/spellen/dammen.js?v=4.6"></script>
-<script src="js/instellingen.js?v=4.6"></script>
+<script src="js/config.js?v=4.7"></script>
+<script src="js/opslag.js?v=4.7"></script>
+<script src="js/naam.js?v=4.7"></script>
+<script src="js/spellen/verschillen.js?v=4.7"></script>
+<script src="js/spraak.js?v=4.7"></script>
+<script src="js/hartje.js?v=4.7"></script>
+<script src="js/app.js?v=4.7"></script>
+<script src="js/spellen/luisteren.js?v=4.7"></script>
+<script src="js/spellen/sommen.js?v=4.7"></script>
+<script src="js/spellen/vormen.js?v=4.7"></script>
+<script src="js/spellen/vierop.js?v=4.7"></script>
+<script src="js/spellen/dammen.js?v=4.7"></script>
+<script src="js/spellen/bingo.js?v=4.7"></script>
+<script src="js/instellingen.js?v=4.7"></script>
 </body>
 </html>

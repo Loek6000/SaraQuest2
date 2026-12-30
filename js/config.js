@@ -3,10 +3,10 @@ const CONFIG = {
   complimenten: ['Goed gedaan, {naam}!', 'Super, {naam}!', 'Heel goed, {naam}!', 'Knap hoor, {naam}!',
     'Geweldig, {naam}!', 'Fantastisch, {naam}!', 'Top, {naam}!', 'Wat goed van jou, {naam}!',
     'Prachtig, {naam}!', 'Bravo, {naam}!', 'Je bent een kei, {naam}!', 'Mooi zo, {naam}!'],
-  versie: '4.6',
+  versie: '4.7',
   naamInTekeningen: 'Yvonne',   // staat vast in de plaatjes; de speler heeft een eigen naam voor de score
   kleinsteVerschil: 22,           // zo groot moet een verschil op het scherm minstens zijn (in schermpunten)
-  bijgewerkt: '30 december 2026 om 19:38',            // bij elke update ophogen, ook in versie.json
+  bijgewerkt: '30 december 2026 om 19:40',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)
@@ -23,6 +23,13 @@ const CONFIG = {
   // Twintig kleine stapjes: eerst steeds minder vaak zomaar wat, dan steeds een zet verder kijken.
   damNiveaus: [[1, 1], [.85, 1], [.72, 1], [.6, 1], [.5, 1], [.4, 1], [.45, 2], [.35, 2], [.27, 2], [.2, 2],
     [.25, 3], [.18, 3], [.12, 3], [.12, 4], [.07, 4], [.05, 5], [0, 5], [0, 6], [0, 7], [0, 8]],
+  // Bingo, twintig niveaus: [vakjes breed, hoogste getal, speelt de telefoon mee, getrokken vakjes wijzen, volle kaart].
+  bingoNiveaus: [[3, 10, false, true, false], [3, 15, false, true, false], [3, 20, false, true, false], [3, 30, false, true, false],
+    [4, 30, false, true, false], [4, 40, false, true, false], [4, 50, false, true, false], [4, 50, true, true, false],
+    [4, 60, true, true, false], [5, 40, true, true, false], [5, 50, true, false, false], [5, 60, true, false, false],
+    [5, 75, true, false, false], [3, 40, true, false, true], [4, 40, true, false, true], [4, 50, true, false, true],
+    [4, 60, true, false, true], [5, 50, true, false, true], [5, 60, true, false, true], [5, 75, true, false, true]],
+  puntenBingo: 200,         // winnen; per niveau komt er 50 bij
   puntenDammen: 500,        // winnen; per niveau komt er 100 bij
   margeTabletCm: 1.5,      // tikmarge rond een verschil
   margeTelefoonCm: 0.8,
