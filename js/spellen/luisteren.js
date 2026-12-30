@@ -3,6 +3,7 @@ let actief = null;          // welk spel nu het luisterscherm gebruikt
 const Luisteren = {
   sleutels: { ronde: 'luister', niveau: 'niveau', reeks: 'reeks' },
   niveaus: () => CONFIG.luisterNiveaus,
+  aantal: n => n,
   dingen: [],            // uit plaatjes/lijst.json; nieuwe komen achteraan
   kleuren: {}, kleurdingen: {},
   begonnen: 0,           // wanneer de vraag gesteld werd, voor de snelheidsbonus
@@ -33,7 +34,8 @@ const Luisteren = {
     zoekUpdate();
     if (!staat[this.sleutels.ronde] || staat[this.sleutels.ronde].stand !== this.niveau()) {
       const stand = this.niveau();
-      const [soort, aantal] = this.niveaus()[stand];
+      let [soort, aantal] = this.niveaus()[stand];
+      aantal = this.aantal(aantal);
       staat[this.sleutels.ronde] = { stand, soort, aantal, beurt: 0, nu: null, fouten: 0, hints: 0, hint: false, gehad: [] };
     }
     actief = this;
@@ -102,7 +104,9 @@ const Luisteren = {
       knop.onpointerdown = e => this.tik(e, knop);
       return knop;
     }));
-    $('kaarten').style.gridTemplateRows = `repeat(${Math.ceil(nu.kaarten.length / 2)}, 1fr)`;
+    const kolommen = nu.kaarten.length > 8 ? 3 : 2;
+    $('kaarten').style.gridTemplateColumns = `repeat(${kolommen}, 1fr)`;
+    $('kaarten').style.gridTemplateRows = `repeat(${Math.ceil(nu.kaarten.length / kolommen)}, 1fr)`;
     $('voorbeeld').hidden = !nu.voorbeeld;
     if (nu.voorbeeld) $('voorbeeld').firstElementChild.src = this.adres(nu.voorbeeld);
     $('luister-melding').textContent = '';
@@ -190,8 +194,8 @@ const Luisteren = {
     // Twee keer achter elkaar (bijna) zonder fouten: een plaatje erbij. Veel fouten: eentje minder.
     staat[this.sleutels.reeks] = r.fouten <= 1 ? staat[this.sleutels.reeks] + 1 : 0;
     let meer = '';
-    if (staat[this.sleutels.reeks] >= 2 && this.niveau() < this.niveaus().length - 1) { staat[this.sleutels.niveau]++; staat[this.sleutels.reeks] = 0; meer = ' Nu iets moeilijker.'; }
-    else if (r.fouten >= 4 && staat[this.sleutels.niveau] > 0) staat[this.sleutels.niveau]--;
+    if (staat.vanzelf && staat[this.sleutels.reeks] >= 2 && this.niveau() < this.niveaus().length - 1) { staat[this.sleutels.niveau]++; staat[this.sleutels.reeks] = 0; meer = ' Nu iets moeilijker.'; }
+    else if (staat.vanzelf && r.fouten >= 4 && staat[this.sleutels.niveau] > 0) staat[this.sleutels.niveau]--;
     staat[this.sleutels.ronde] = null;
     bewaar();
     $('luister-beurten').textContent = '✔'.repeat(CONFIG.beurtenPerRonde);
@@ -220,12 +224,3 @@ $('luisteren').onclick = () => Luisteren.speel();
 $('nog-eens').onclick = () => actief.noem();
 $('luister-hint').onclick = () => actief.hint();
 $('luister-stoppen').onclick = () => { Hartje.weg(); start(); };
-// In de testmodus: het niveau kiezen zonder het te hoeven halen.
-function toonNiveau() { $('test-niveau').textContent = 'Luisterniveau ' + (Luisteren.niveau() + 1); }
-$('test-niveau').onclick = () => {
-  staat.niveau = (Luisteren.niveau() + 1) % CONFIG.luisterNiveaus.length;
-  staat.reeks = 0;
-  staat.luister = null;
-  bewaar();
-  toonNiveau();
-};

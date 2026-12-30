@@ -2,6 +2,7 @@
 const Vormen = Object.assign(Object.create(Luisteren), {
   sleutels: { ronde: 'vorm', niveau: 'vormNiveau', reeks: 'vormReeks' },
   niveaus: () => CONFIG.vormNiveaus,
+  aantal: n => staat.vormAantal || n,     // zelf ingesteld gaat voor
   data: null,            // uit plaatjes/vormen.json
   zak: {},               // per soort: vraagvormen die nog niet geweest zijn
 
@@ -54,6 +55,11 @@ const Vormen = Object.assign(Object.create(Luisteren), {
       const kleurVan = i => r.soort === 'zelfde-kleur' && i ? this.schud(kleuren)[0] : kleur;
       doel = doelVorm + '-' + (r.soort === 'zelfde-kleur' ? andereKleuren[0] : kleur);
       kaarten = [doel, ...anders.slice(0, aantal - 1).map((v, i) => v + '-' + kleurVan(i))];
+      // Meer kaarten dan vormen: dezelfde andere vormen nog eens in een andere kleur.
+      while (kaarten.length < aantal) {
+        const x = this.schud(anders)[0] + '-' + this.schud(kleuren)[0];
+        if (!kaarten.includes(x)) kaarten.push(x);
+      }
       if (r.soort === 'naam') {
         zin = this.vraag('naam', lid(doelVorm) + ' ' + doelVorm);
         tekst = zin;
@@ -81,11 +87,3 @@ const Vormen = Object.assign(Object.create(Luisteren), {
   }
 });
 $('vormen').onclick = () => Vormen.speel();
-function toonVormNiveau() { $('test-vormniveau').textContent = 'Vormniveau ' + (Vormen.niveau() + 1); }
-$('test-vormniveau').onclick = () => {
-  staat.vormNiveau = (Vormen.niveau() + 1) % CONFIG.vormNiveaus.length;
-  staat.vormReeks = 0;
-  staat.vorm = null;
-  bewaar();
-  toonVormNiveau();
-};

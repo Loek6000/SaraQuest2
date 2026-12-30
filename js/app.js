@@ -12,7 +12,7 @@ const vandaag = () => new Date().toLocaleDateString('nl-NL');
 
 function toon(scherm) {
   for (const s of document.querySelectorAll('.scherm')) s.hidden = s.id !== scherm;
-  $('lava').hidden = ['spelscherm', 'luisterscherm', 'somscherm'].includes(scherm); // tijdens het spelen een rustige achtergrond
+  $('lava').hidden = ['spelscherm', 'luisterscherm', 'somscherm', 'vierscherm'].includes(scherm); // tijdens het spelen een rustige achtergrond
 }
 
 /* ---------- tijd telt alleen zolang het spel in beeld is ---------- */
@@ -144,11 +144,11 @@ async function speel() {
   if (!staat.gezien.includes(id)) staat.gezien.push(id);
   if (!plaat || plaat.id !== id) plaat = await Verschillen.laad(id);
   // Een bewaarde ronde met een onderdeel dat niet meer bestaat, begint opnieuw.
-  if (staat.ronde && (staat.ronde.weg.length > CONFIG.verschillenPerRonde + 1 ||
+  if (staat.ronde && (staat.ronde.weg.length > staat.verschillen + 1 ||
       !staat.ronde.weg.every(n => Verschillen.deel(plaat, n)))) staat.ronde = null;
   if (!staat.ronde) {
     const eerder = staat.gebruikt[id] || [];
-    const aantal = CONFIG.verschillenPerRonde + (Math.random() < CONFIG.kansOpVijf ? 1 : 0);
+    const aantal = staat.verschillen + (Math.random() < CONFIG.kansOpEenExtra ? 1 : 0);
     const weg = Verschillen.kies(plaat.punten.onderdelen, eerder, aantal);
     staat.gebruikt[id] = eerder.concat([weg]).slice(-30);
     staat.ronde = { id, aantal: illustraties.length, weg, gevonden: [], tijd: 0, sinds: 0, fouten: 0, hints: 0, klaar: false };
@@ -289,16 +289,12 @@ $('versie').onclick = () => {
   if (versieTikken.length < 3) return;
   versieTikken = [];
   $('test-knop').hidden = !$('test-knop').hidden;
-  $('test-niveau').hidden = $('test-somniveau').hidden = $('test-vormniveau').hidden = $('test-knop').hidden;
-  toonVormNiveau();
-  toonNiveau();
-  toonSomNiveau();
 };
 async function toonTest(nr, alles) {
   const id = illustraties[(nr + illustraties.length) % illustraties.length];
   plaat = await Verschillen.laad(id);
   const delen = plaat.punten.onderdelen;
-  const weg = alles ? delen.map(d => d.naam) : Verschillen.kies(delen, [], CONFIG.verschillenPerRonde);
+  const weg = alles ? delen.map(d => d.naam) : Verschillen.kies(delen, [], staat.verschillen);
   test = { nr: illustraties.indexOf(id), alles: !!alles };
   toon('spelscherm');
   $('strook').hidden = true;

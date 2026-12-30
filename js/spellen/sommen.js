@@ -170,8 +170,8 @@ const Sommen = {
     staat.sterren += 1 + (r.fouten === 0) + (r.hints === 0);
     staat.somReeks = r.fouten <= 1 ? staat.somReeks + 1 : 0;
     let meer = '';
-    if (staat.somReeks >= 2 && this.niveau() < CONFIG.somNiveaus.length - 1) { staat.somNiveau++; staat.somReeks = 0; meer = ' Nu iets moeilijker.'; }
-    else if (r.fouten >= 4 && staat.somNiveau > 0) staat.somNiveau--;
+    if (staat.vanzelf && staat.somReeks >= 2 && this.niveau() < CONFIG.somNiveaus.length - 1) { staat.somNiveau++; staat.somReeks = 0; meer = ' Nu iets moeilijker.'; }
+    else if (staat.vanzelf && r.fouten >= 4 && staat.somNiveau > 0) staat.somNiveau--;
     staat.som = null;
     bewaar();
     $('som-melding').textContent = 'Allemaal goed!' + meer;
@@ -199,11 +199,3 @@ $('sommen').onclick = () => Sommen.speel();
 $('som-nog-eens').onclick = () => Sommen.noem();
 $('som-hint').onclick = () => Sommen.hint();
 $('som-stoppen').onclick = () => { Hartje.weg(); start(); };
-function toonSomNiveau() { $('test-somniveau').textContent = 'Somniveau ' + (Sommen.niveau() + 1); }
-$('test-somniveau').onclick = () => {
-  staat.somNiveau = (Sommen.niveau() + 1) % CONFIG.somNiveaus.length;
-  staat.somReeks = 0;
-  staat.som = null;
-  bewaar();
-  toonSomNiveau();
-};

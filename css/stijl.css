@@ -44,7 +44,7 @@ button:disabled { opacity: .4; }
 .ranglijst li.nieuw { background: #ffe3ec; color: #5a0020; border-radius: 10px; animation: feest .6s ease 4 alternate; }
 #voet { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; }
 #stem { font-size: 22px; min-height: 60px; padding: 0 18px; }
-#andere-speler { font-size: 22px; min-height: 60px; padding: 0 18px; }
+#opties, #andere-speler { font-size: 22px; min-height: 60px; padding: 0 18px; }
 #versie { font-size: 14px; opacity: .7; margin: 6px 10px 0; text-align: right; }
 #spelers { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 8px; }
 #spelers button { padding: 0 24px; }
@@ -81,7 +81,7 @@ canvas { display: block; border-radius: 8px; touch-action: none; }
 #teststrook button { font-size: 24px; min-height: 60px; padding: 0 16px; }
 #test-info { font-size: 17px; line-height: 1.3; min-height: 44px; }
 #test-uitleg { font-size: 16px; text-align: center; margin-top: 4px; }
-#test-knop, #test-niveau, #test-somniveau, #test-vormniveau { font-size: 22px; min-height: 60px; padding: 0 18px; margin-top: 8px; }
+#test-knop { font-size: 22px; min-height: 60px; padding: 0 18px; margin-top: 8px; }
 .regel { display: flex; justify-content: space-between; align-items: center; min-height: 34px; margin-bottom: 4px; }
 #score { font-size: 36px; font-weight: bold; color: #ffe08a; transform-origin: left bottom; }
 .sprankel { position: fixed; pointer-events: none; z-index: 9; font-size: 28px; color: #fff3b0; text-shadow: 0 0 8px #ffb700; }
@@ -115,8 +115,9 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 @keyframes fonkel { 0%, 100% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
 
 /* Spelkeuze op het beginscherm. */
-.spellen { display: flex; flex-direction: column; gap: 14px; margin-top: auto; padding: 0 0 4px; }
-.spellen button { text-align: left; min-height: 66px; font-size: 25px; }
+.spellen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding: 0 0 4px; }
+.spellen button { min-height: 76px; padding: 4px 8px; font-size: min(23px, 6vw); line-height: 1.2; }
+.spellen .breed, .spellen #spelen { grid-column: 1 / -1; }
 .knoppen.geen { margin-top: 14px; }
 .knoppen.geen:not(:has(button:not([hidden]))) { display: none; }
 
@@ -174,3 +175,26 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 #voorbeeld { flex: none; align-self: center; width: min(34vw, 17vh); aspect-ratio: 1; margin: 2px; padding: 8px;
   background: #fff1b8; border: 4px solid #c99a2e; border-radius: 18px; }
 #voorbeeld img { display: block; width: 100%; height: 100%; }
+
+/* 4 op een rij. */
+#vier-melding { flex: none; font-size: 28px; font-weight: bold; color: #ffe08a; padding: 34px 8px 6px; text-align: center; }
+#vier-midden { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+#vier-bord { display: grid; grid-template-columns: repeat(7, 1fr); width: min(100%, 62vh); padding: 6px; background: #1c4fa8; border-radius: 16px; }
+.kolom { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; padding: 0 3px; background: transparent; border-radius: 10px; touch-action: none; }
+.kolom i { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #3c0014; box-shadow: inset 0 3px 6px rgba(0, 0, 0, .5); }
+.kolom i.steen1 { background: radial-gradient(circle at 35% 30%, #ff9a94, #e8202c 60%); }
+.kolom i.steen2 { background: radial-gradient(circle at 35% 30%, #fff6a8, #f5bf00 60%); }
+.kolom i.valt { animation: val .45s cubic-bezier(.4, 0, 1, 1); }
+@keyframes val { from { transform: translateY(var(--van)); } }
+.kolom i.wint { animation: wijs .5s ease-in-out infinite alternate; }
+#vier-score { font-size: 32px; font-weight: bold; color: #ffe08a; }
+
+/* Instellingen. */
+#instellingen { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.instel { display: flex; align-items: center; gap: 8px; margin: 0 4px 8px; padding: 4px; background: rgba(60, 0, 22, .55); border-radius: 16px; }
+.instel p { flex: 1; text-align: center; }
+.instel span { display: block; font-size: 16px; opacity: .85; }
+.instel strong { font-size: 22px; color: #ffe08a; }
+.instel button { font-size: 36px; min-height: 56px; min-width: 62px; }
+#vanzelf { font-size: 20px; min-height: 56px; margin: 8px 4px; }
+#instelscherm h1 { margin: 1vh 8px; font-size: 30px; }
