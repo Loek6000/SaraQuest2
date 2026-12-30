@@ -1,0 +1,13 @@
+[
+  {"naam": "mat", "woord": "mat", "soort": "naam", "ontwerp": "mat", "groot": true, "veelhoek": [[850, 740], [1120, 740], [1120, 840], [850, 840]]},
+  {"naam": "tunnel", "woord": "tunnel", "soort": "weg", "groot": true, "groei": 4, "zijde": 512, "ellips": [205, 360, 395, 510]},
+  {"naam": "schilderij", "woord": "schilderij", "soort": "weg", "groot": true, "groei": 4, "ellips": [20, -20, 160, 145]},
+  {"naam": "plant-kast", "woord": "plant", "soort": "weg", "groot": true, "groei": 4, "ellips": [150, 70, 305, 215]},
+  {"naam": "plant-raam", "woord": "plant", "soort": "weg", "groot": true, "groei": 4, "ellips": [975, -5, 1150, 168]},
+  {"naam": "bak", "woord": "water", "soort": "weg", "groot": true, "groei": 6, "ellips": [885, 520, 1035, 635]},
+  {"naam": "vis-voor", "woord": "vis", "soort": "weg", "groot": true, "groei": 6, "ellips": [560, 745, 815, 855]},
+  {"naam": "rieten-bal", "woord": "bal", "soort": "weg", "groot": true, "groei": 6, "ellips": [30, 615, 190, 750]},
+  {"naam": "muis", "woord": "muis", "soort": "weg", "groot": true, "groei": 6, "ellips": [215, 580, 400, 675]},
+  {"naam": "strandbal-erbij", "woord": "bal", "soort": "erbij", "ontwerp": "strandbal", "groot": true, "veelhoek": [[905, 620], [1015, 620], [1015, 725], [905, 725]]},
+  {"naam": "vlinder-erbij", "woord": "vlinder", "soort": "erbij", "ontwerp": "vlinder", "groot": true, "veelhoek": [[590, 70], [730, 70], [730, 180], [590, 180]]}
+]

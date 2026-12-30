@@ -112,7 +112,7 @@ function start() {
 // Na "Later" blijft de knop "Nieuwe versie" staan en komt de melding na vijf minuten terug.
 let uitgesteldTot = 0;
 function zoekUpdate() {
-  $('versie').textContent = 'versie ' + CONFIG.versie;
+  $('versie').innerHTML = `versie ${CONFIG.versie} · ${CONFIG.bijgewerkt} · <span class="handtekening">Loek K.</span>`;
   fetch('versie.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json())
     .then(v => {
       const oud = v.versie !== CONFIG.versie;
@@ -328,7 +328,7 @@ function meldBijgewerkt() {
     localStorage.setItem('saraquest.versie', CONFIG.versie);
   } catch (e) { return; }
   if (vorige === CONFIG.versie || !staat.naam) return;
-  $('bijgewerkt-versie').textContent = 'Nu versie ' + CONFIG.versie;
+  $('bijgewerkt-versie').innerHTML = `Nu versie ${CONFIG.versie}<br>${CONFIG.bijgewerkt}<br><span class="handtekening">Loek K.</span>`;
   $('bijgewerkt-melding').hidden = false;
 }
 $('bijgewerkt-ok').onclick = () => { $('bijgewerkt-melding').hidden = true; };

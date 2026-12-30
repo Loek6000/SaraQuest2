@@ -1,0 +1,11 @@
+[
+  {"naam": "oude-naam", "soort": "wis", "veelhoek": [[660, 628], [720, 626], [778, 636], [780, 668], [740, 672], [700, 672], [690, 690], [668, 688], [668, 660]], "zijde": 384},
+  {"naam": "plaatje", "woord": "kettinkje", "soort": "naam", "ontwerp": "plaatje", "groot": true, "veelhoek": [[650, 632], [794, 632], [794, 694], [650, 694]]},
+  {"naam": "zandkasteel", "woord": "zandkasteel", "soort": "weg", "groot": true, "groei": 16, "veelhoek": [[148, 385], [150, 330], [175, 318], [205, 325], [222, 375], [250, 360], [258, 328], [285, 320], [310, 335], [315, 370], [290, 385], [250, 378], [220, 398], [160, 398]], "zijde": 640},
+  {"naam": "handdoek", "woord": "handdoek", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[962, 325], [1060, 312], [1152, 315], [1152, 360], [1070, 372], [1000, 368]]},
+  {"naam": "luchtbed", "woord": "meisje", "soort": "weg", "groot": true, "groei": 12, "veelhoek": [[345, 215], [385, 205], [420, 208], [428, 185], [440, 160], [468, 160], [488, 185], [495, 210], [525, 215], [522, 245], [450, 255], [445, 272], [408, 272], [405, 252], [350, 245]], "keer": 2},
+  {"naam": "jongen", "woord": "jongen", "soort": "weg", "groot": true, "groei": 12, "veelhoek": [[195, 128], [232, 125], [242, 148], [240, 165], [265, 185], [265, 220], [240, 222], [232, 262], [180, 262], [190, 230], [188, 195], [195, 160]]},
+  {"naam": "parasol", "woord": "parasol", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[745, 95], [765, 72], [795, 58], [825, 52], [860, 62], [888, 80], [898, 92], [870, 100], [828, 104], [824, 150], [818, 150], [815, 104], [780, 100]]},
+  {"naam": "vlinder-erbij", "woord": "vlinder", "soort": "erbij", "ontwerp": "vlinder", "groot": true, "veelhoek": [[930, 520], [1080, 520], [1080, 620], [930, 620]]},
+  {"naam": "luchtballon-erbij", "woord": "luchtballon", "soort": "erbij", "ontwerp": "luchtballon", "groot": true, "veelhoek": [[250, 10], [370, 10], [370, 170], [250, 170]]}
+]

@@ -24,7 +24,7 @@ const Naam = {
       this.klaar[sleutel] = los;
     }
     c.save();
-    if (!['wolk', 'graffiti', 'strandbal', 'luchtballon'].includes(d.ontwerp)) {   // niet op de lucht of plat op straat
+    if (!['wolk', 'graffiti', 'strandbal', 'luchtballon', 'opschrift', 'neon', 'mat'].includes(d.ontwerp)) {   // niet op de lucht of plat op straat
       c.shadowColor = 'rgba(30, 14, 8, .55)';
       c.shadowBlur = 6; c.shadowOffsetX = 2; c.shadowOffsetY = 4;
     }
@@ -105,6 +105,53 @@ const Naam = {
   },
 
   ontwerpen: {
+    // Gouden plaatje dat aan een bestaand kettinkje hangt.
+    plaatje(g, b, h, naam) {
+      this.ovaal(g, b / 2, h / 2, b / 2 - 1, h / 2 - 1, '#744a14');
+      this.ovaal(g, b / 2, h / 2, b / 2 - 4, h / 2 - 4, '#f7d568');
+      this.tekst(g, naam, b / 2, h / 2 + 2, b * .76, h * .7, ['#c0182f', '#1c4fa0', '#1f7a34', '#7a2f9e'], '#fffdf4');
+    },
+
+    // Alleen letters, voor een plaatje dat al getekend is.
+    opschrift(g, b, h, naam) {
+      this.tekst(g, naam, b / 2, h / 2 + 2, b * .92, h * .84, ['#8a1538', '#5a2a82', '#14508c', '#166b34'], '#fff3c4');
+    },
+
+    spandoek(g, b, h, naam) {
+      g.beginPath(); g.moveTo(b - 30, h * .5); g.lineTo(b - 2, h * .06);
+      g.lineWidth = 3; g.strokeStyle = '#4a3020'; g.stroke();
+      this.lijnen(g, [[2, 6], [b * .5, 14], [b - 30, 6], [b - 30, h - 8], [b * .5, h - 2], [2, h - 8], [24, h / 2]], '#fff4dc', '#b5202e', 5);
+      this.tekst(g, naam, b * .48, h / 2 + 2, b * .72, h * .68, ['#c0182f', '#1c62b0', '#1f8a3c', '#d96a00'], '#ffffff');
+    },
+
+    vlag(g, b, h, naam) {
+      g.fillStyle = '#5a3a1e'; g.fillRect(4, 4, 9, h - 6);
+      this.ovaal(g, 8, 8, 8, 8, '#f0c44c');
+      this.lijnen(g, [[13, 14], [b * .4, 4], [b * .72, 18], [b - 3, 10], [b - 3, h * .68], [b * .72, h * .76], [b * .4, h * .62], [13, h * .72]], '#f57c1f', '#8a3c08', 4);
+      this.tekst(g, naam, b * .53, h * .4, b * .76, h * .46, ['#ffffff', '#fff3a8', '#e4f8ff'], '#7a2a08');
+    },
+
+    wegwijzer(g, b, h, naam) {
+      this.lijnen(g, [[b * .44, h * .2], [b * .56, h * .2], [b * .57, h - 3], [b * .43, h - 3]], '#8a5a30', '#3a2418', 4);
+      this.lijnen(g, [[3, 6], [b - 28, 6], [b - 3, h * .25], [b - 28, h * .44], [3, h * .44]], '#ecd09e', '#3e2414', 5);
+      this.tekst(g, naam, (b - 18) / 2, h * .26, b - 42, h * .34, ['#c0182f', '#1c62b0', '#1f8a3c', '#7a2f9e'], '#fff8e6');
+    },
+
+    mat(g, b, h, naam) {
+      g.beginPath(); g.moveTo(b * .1, 4); g.lineTo(b * .98, 4); g.lineTo(b * .9, h - 4); g.lineTo(2, h - 4); g.closePath();
+      g.lineJoin = 'round'; g.fillStyle = '#2f6f8f'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#f2d9a0'; g.stroke();
+      this.tekst(g, naam, b / 2, h / 2 + 2, b * .7, h * .68, ['#ffffff', '#ffe27a', '#ffc2d4', '#c8ffd4'], '#12303f');
+    },
+
+    neon(g, b, h, naam) {
+      g.beginPath(); g.roundRect(5, 5, b - 10, h - 10, 18);
+      g.fillStyle = 'rgba(14, 10, 24, .75)'; g.fill();
+      g.shadowColor = '#ff3fa4'; g.shadowBlur = 14; g.lineWidth = 4; g.strokeStyle = '#ff7ac4'; g.stroke();
+      g.shadowColor = '#35e8ff';
+      this.tekst(g, naam, b / 2, h / 2 + 2, b * .82, h * .66, ['#aef6ff', '#ffd1ec', '#fff7a8'], '#1aa6c8', .06);
+      g.shadowBlur = 0;
+    },
+
     'houten-bord'(g, b, h, naam) {
       const blok = (x, y, bb, hh, r, kleur) => {
         g.beginPath(); g.roundRect(x, y, bb, hh, r); g.fillStyle = kleur; g.fill();

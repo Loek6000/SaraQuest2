@@ -1,0 +1,11 @@
+[
+  {"naam": "neon", "woord": "lamp", "soort": "naam", "ontwerp": "neon", "groot": true, "veelhoek": [[640, 35], [930, 35], [930, 135], [640, 135]]},
+  {"naam": "vis-links", "woord": "vis", "soort": "weg", "groot": true, "groei": 6, "ellips": [70, 345, 335, 480]},
+  {"naam": "muis", "woord": "muis", "soort": "weg", "groot": true, "groei": 6, "ellips": [185, 545, 425, 675]},
+  {"naam": "rieten-bal", "woord": "bal", "soort": "weg", "groot": true, "groei": 6, "ellips": [30, 615, 190, 750]},
+  {"naam": "vis-voor", "woord": "vis", "soort": "weg", "groot": true, "groei": 6, "ellips": [560, 745, 815, 850]},
+  {"naam": "bak", "woord": "bak", "soort": "weg", "groot": true, "groei": 6, "ellips": [820, 455, 1025, 610]},
+  {"naam": "pompom", "woord": "balletje", "soort": "weg", "groot": true, "groei": 4, "ellips": [1005, 25, 1105, 205]},
+  {"naam": "vlinder-erbij", "woord": "vlinder", "soort": "erbij", "ontwerp": "vlinder", "groot": true, "veelhoek": [[215, 90], [355, 90], [355, 200], [215, 200]]},
+  {"naam": "strandbal-erbij", "woord": "bal", "soort": "erbij", "ontwerp": "strandbal", "groot": true, "veelhoek": [[960, 660], [1090, 660], [1090, 790], [960, 790]]}
+]

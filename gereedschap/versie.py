@@ -4,6 +4,7 @@ Het nummer staat ook achter de bestandsadressen in index.html: zonder dat gebrui
 na "Nieuwe versie" nog tot tien minuten de oude bestanden."""
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,5 +19,9 @@ def vervang(bestand, patroon, door):
 
 
 vervang("js/config.js", r"versie: '[^']*'", f"versie: '{NIEUW}'")
+MAANDEN = "januari februari maart april mei juni juli augustus september oktober november december".split()
+nu = datetime.now()
+vervang("js/config.js", r"bijgewerkt: '[^']*'",
+        f"bijgewerkt: '{nu.day} {MAANDEN[nu.month - 1]} {nu.year} om {nu:%H:%M}'")
 vervang("versie.json", r'"versie": "[^"]*"', f'"versie": "{NIEUW}"')
 vervang("index.html", r'((?:href|src)="(?:css|js)/[^"?]+)(\?v=[^"]*)?"', rf'\g<1>?v={NIEUW}"')

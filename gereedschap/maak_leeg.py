@@ -190,7 +190,12 @@ for deel in delen:
                     vorm = ander.get("veelhoek")
                     if vorm:
                         hard = ImageChops.subtract(hard, masker_van(vorm, origineel.size, 0))
+        if "behoud" in deel:  # hier mag niet aan gekomen worden (bv. de oren van de kat)
+            for vorm in deel["behoud"]:
+                hard = ImageChops.subtract(hard, masker_van(vorm, origineel.size, 0))
         bewerkt = verwijder(origineel, hard, deel.get("zijde")) if weg else verdonker(origineel, hard)
+        for _ in range(deel.get("keer", 1) - 1):  # nog eens, als er een schim van het voorwerp overblijft
+            bewerkt = verwijder(bewerkt, hard, deel.get("zijde"))
         leeg.paste(bewerkt, (0, 0), hard.filter(ImageFilter.GaussianBlur(2 if weg else 1)))
     xs, ys = [p[0] for p in veelhoek], [p[1] for p in veelhoek]
     punt = {"naam": deel["naam"], "x": min(xs), "y": min(ys),
