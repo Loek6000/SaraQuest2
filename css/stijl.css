@@ -47,6 +47,7 @@ button:disabled { opacity: .4; }
 #opties, #andere-speler { font-size: 22px; min-height: 60px; padding: 0 18px; }
 @font-face { font-family: 'Chewy'; src: url('../lettertype/Chewy-Regular.ttf'); }
 .handtekening { font-family: 'Chewy', cursive; font-size: 1.35em; white-space: nowrap; }
+.groetjes { font-family: 'Chewy', cursive; font-size: 1.2em; }
 #versie { font-size: 14px; opacity: .7; margin: 6px 10px 0; text-align: right; }
 #spelers { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 8px; }
 #spelers button { padding: 0 24px; }

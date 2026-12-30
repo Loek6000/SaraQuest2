@@ -330,7 +330,7 @@ function meldBijgewerkt() {
     localStorage.setItem('saraquest.versie', CONFIG.versie);
   } catch (e) { return; }
   if (vorige === CONFIG.versie || !staat.naam) return;
-  $('bijgewerkt-versie').innerHTML = `Nu versie ${CONFIG.versie}<br>${CONFIG.bijgewerkt}<br><span class="handtekening">Loek K.</span>`;
+  $('bijgewerkt-versie').innerHTML = `Nu versie ${CONFIG.versie}<br>${CONFIG.bijgewerkt}<br><span class="handtekening">Loek K.</span><br><span class="groetjes">Groetjes aan mijn zusje</span>`;
   $('bijgewerkt-melding').hidden = false;
 }
 $('bijgewerkt-ok').onclick = () => { $('bijgewerkt-melding').hidden = true; };
