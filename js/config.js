@@ -3,17 +3,22 @@ const CONFIG = {
   complimenten: ['Goed gedaan, {naam}!', 'Super, {naam}!', 'Heel goed, {naam}!', 'Knap hoor, {naam}!',
     'Geweldig, {naam}!', 'Fantastisch, {naam}!', 'Top, {naam}!', 'Wat goed van jou, {naam}!',
     'Prachtig, {naam}!', 'Bravo, {naam}!', 'Je bent een kei, {naam}!', 'Mooi zo, {naam}!'],
-  versie: '4.4',
+  versie: '4.5',
   naamInTekeningen: 'Yvonne',   // staat vast in de plaatjes; de speler heeft een eigen naam voor de score
   kleinsteVerschil: 22,           // zo groot moet een verschil op het scherm minstens zijn (in schermpunten)
-  bijgewerkt: '30 december 2026 om 19:20',            // bij elke update ophogen, ook in versie.json
+  bijgewerkt: '30 december 2026 om 19:32',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)
   dubbelTikMs: 400,         // nog eens op dezelfde plek binnen deze tijd telt niet
   verschillenPerRonde: 4,
   kansOpEenExtra: 0.15,    // heel soms een verschil meer
-  puntenVierOp: [200, 400, 800], // 4 op een rij winnen: makkelijk, gewoon, moeilijk
+  // 4 op een rij, twintig kleine stappen: [kans dat de telefoon een winnende zet ziet, kans dat hij jou
+  // tegenhoudt, kans dat hij verder zomaar wat doet, hoeveel zetten hij vooruit kijkt].
+  vierNiveaus: [[.3, .1, 1, 1], [.4, .2, 1, 1], [.5, .3, 1, 1], [.6, .4, 1, 1], [.7, .5, .9, 1], [.8, .6, .8, 1],
+    [.9, .7, .7, 1], [1, .75, .6, 1], [1, .85, .5, 1], [1, .9, .4, 1], [1, 1, .4, 2], [1, 1, .3, 2], [1, 1, .22, 3],
+    [1, 1, .15, 3], [1, 1, .1, 4], [1, 1, .06, 4], [1, 1, .03, 5], [1, 1, 0, 5], [1, 1, 0, 6], [1, 1, 0, 7]],
+  puntenVierOp: 200,        // winnen; per niveau komt er 50 bij
   // Dammen, per niveau: [kans dat de telefoon zomaar wat doet, hoeveel zetten hij vooruit kijkt].
   // Twintig kleine stapjes: eerst steeds minder vaak zomaar wat, dan steeds een zet verder kijken.
   damNiveaus: [[1, 1], [.85, 1], [.72, 1], [.6, 1], [.5, 1], [.4, 1], [.45, 2], [.35, 2], [.27, 2], [.2, 2],

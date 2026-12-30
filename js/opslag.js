@@ -14,7 +14,7 @@ const Opslag = {
       gehoord: [],        // luisterspel: wat al eens gevraagd is; nieuw gaat voor
       som: null, somNiveau: 0, somReeks: 0,
       vorm: null, vormNiveau: 0, vormReeks: 0, vormAantal: 0,
-      vier: null, vierNiveau: 0,
+      vier: null, vierNiveau: 0, vierReeks: 0,
       dam: null, damNiveau: 0, damReeks: 0,
       verschillen: 4, vanzelf: true,
       gebruikt: {},       // per illustratie: eerder gekozen combinaties

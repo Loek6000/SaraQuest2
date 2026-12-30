@@ -236,4 +236,4 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 #dam-bord b.verdwijnt { opacity: 0; z-index: 0; animation: verdwijn .3s ease-out backwards; }
 @keyframes verdwijn { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.3); } }
 #dam-score { font-size: 28px; font-weight: bold; color: #ffe08a; }
-#dam-niveau { font-size: 20px; color: #8fd18a; }
+#vier-niveau, #dam-niveau { font-size: 20px; color: #8fd18a; }

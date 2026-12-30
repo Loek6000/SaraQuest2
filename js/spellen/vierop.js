@@ -74,9 +74,10 @@ const VierOp = {
     return beste;
   },
 
-  // Makkelijk: vaak zomaar wat. Gewoon: wint of blokkeert. Moeilijk: kijkt vijf zetten vooruit.
+  // Hoe sterk hangt van het niveau af; zie CONFIG.vierNiveaus.
   kies(bord) {
-    const zetten = this.kolommen(bord), stand = staat.vierNiveau;
+    const zetten = this.kolommen(bord);
+    const [winKans, blokKans, toevalKans, diep] = CONFIG.vierNiveaus[staat.vierNiveau];
     const toeval = () => zetten[Math.floor(Math.random() * zetten.length)];
     const wint = wie => zetten.find(k => {
       const vak = this.vrij(bord, k);
@@ -86,19 +87,18 @@ const VierOp = {
       return w;
     });
     const direct = wint(2), blok = wint(1);
-    if (stand === 0) return direct !== undefined && Math.random() < .5 ? direct : blok !== undefined && Math.random() < .35 ? blok : toeval();
-    if (direct !== undefined) return direct;
-    if (blok !== undefined) return blok;
-    const diep = stand === 1 ? 1 : 5;
+    if (direct !== undefined && Math.random() < winKans) return direct;
+    if (blok !== undefined && Math.random() < blokKans) return blok;
+    if (Math.random() < toevalKans) return toeval();
     let beste = -Infinity, keus = [];
     for (const k of zetten) {
       const vak = this.vrij(bord, k);
       bord[vak] = 2;
-      const w = this.zoek(bord, diep, 1, -Infinity, Infinity);
+      const w = this.winst(bord, 2) ? Infinity : this.zoek(bord, diep, 1, -Infinity, Infinity);
       bord[vak] = 0;
       if (w > beste) { beste = w; keus = [k]; } else if (w === beste) keus.push(k);
     }
-    return stand === 1 && Math.random() < .25 ? toeval() : keus[Math.floor(Math.random() * keus.length)];
+    return keus[Math.floor(Math.random() * keus.length)];
   },
 
   teken(nieuw, winnaars) {
@@ -118,6 +118,7 @@ const VierOp = {
       return kolom;
     }));
     $('vier-score').textContent = 'Score ' + staat.score;
+    $('vier-niveau').textContent = 'Niveau ' + (staat.vierNiveau + 1) + ' van ' + CONFIG.vierNiveaus.length;
   },
 
   tik(e, kolom) {
@@ -151,9 +152,16 @@ const VierOp = {
     const rij = this.winst(spel.bord, wie);
     const vol = !this.kolommen(spel.bord).length;
     spel.klaar = !!rij || vol;
+    // Winnen: een niveau hoger. Drie keer achter elkaar verliezen: een stapje terug.
+    const niveau = staat.vierNiveau, punten = CONFIG.puntenVierOp + niveau * 50;
     if (rij && wie === 1) {
-      staat.score += CONFIG.puntenVierOp[staat.vierNiveau];
-      staat.sterren += 1 + staat.vierNiveau;
+      staat.score += punten;
+      staat.sterren += 1 + Math.floor(niveau / 7);
+      staat.vierReeks = 0;
+      if (staat.vanzelf && niveau < CONFIG.vierNiveaus.length - 1) staat.vierNiveau++;
+    } else if (rij) {
+      staat.vierReeks++;
+      if (staat.vanzelf && niveau > 0 && staat.vierReeks >= 3) { staat.vierNiveau--; staat.vierReeks = 0; }
     }
     this.teken(vak, rij);
     toontje(wie === 1 ? [520] : [330]);
@@ -161,9 +169,15 @@ const VierOp = {
     if (!spel.klaar) return false;
     this.bezig = false;
     if (rij && wie === 1) {
-      $('vier-melding').textContent = 'Vier op een rij! +' + CONFIG.puntenVierOp[staat.vierNiveau];
+      $('vier-melding').textContent = 'Vier op een rij! +' + punten;
       toontje([523, 659, 784, 1047]);
       Hartje.toon(CONFIG.doorNaMs, Spraak.compliment().replace('{naam}', staat.naam), $('vier-bord'));
+      // Vanzelf door naar de volgende partij.
+      this.timer = setTimeout(() => {
+        if (staat.vier !== spel || $('vierscherm').hidden) return;
+        this.opnieuw();
+        $('vier-melding').textContent = 'Niveau ' + (staat.vierNiveau + 1) + '. Jij mag!';
+      }, CONFIG.doorNaMs + 300);
     } else {
       $('vier-melding').textContent = rij ? 'De telefoon heeft vier. Nog een keer?' : 'Gelijk! Nog een keer?';
     }
