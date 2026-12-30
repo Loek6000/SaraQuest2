@@ -83,6 +83,12 @@ function vierScore(bonus, el = $('score')) {
 }
 
 /* ---------- schermen ---------- */
+// Nooit een regel van de scorelijst die half achter de knoppen valt; op het startscherm hooguit vijf.
+function pasLijst(scherm, hooguit) {
+  const lijst = $(scherm).querySelector('.ranglijst');
+  while (lijst.lastElementChild && (lijst.children.length > hooguit || lijst.scrollHeight > lijst.clientHeight + 1)) lijst.lastElementChild.remove();
+}
+
 function ranglijst(nieuw) {
   for (const lijst of document.querySelectorAll('.ranglijst')) {
     lijst.innerHTML = '';
@@ -105,6 +111,7 @@ function start() {
   ranglijst();
   toonStem();
   toon('startscherm');
+  pasLijst('startscherm', 5);
   zoekUpdate();
 }
 
@@ -281,6 +288,7 @@ function einde() {
   bewaar();
   ranglijst(nieuw);
   toon('eindscherm');
+  pasLijst('eindscherm', 10);
 }
 
 /* ---------- testmodus ---------- */

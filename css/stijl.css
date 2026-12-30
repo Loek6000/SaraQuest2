@@ -213,3 +213,11 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
   #poppetjes .rechts { width: 59px; left: calc(50% + 17px); }
   #startscherm { padding-top: 108px; }
 }
+
+/* Startscherm: lagere knoppen, zodat score en scorelijst ruimte houden. */
+#startscherm h1 { margin: 1.5vh 8px 1.2vh; }
+#startscherm .spellen { gap: 8px; }
+#startscherm .spellen button { min-height: clamp(52px, 7vh, 68px); }
+#startscherm .cijfers div { padding: 8px 4px; }
+#startscherm .ranglijst { margin: 10px 8px 6px; font-size: 19px; }
+#startscherm .ranglijst li { padding: 4px 12px; }
