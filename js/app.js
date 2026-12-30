@@ -25,7 +25,7 @@ function klok() {
 }
 document.addEventListener('visibilitychange', () => {
   klok(); bewaar();
-  if (!document.hidden && !$('startscherm').hidden) zoekUpdate();
+  if (!document.hidden) zoekUpdate();
 });
 addEventListener('pagehide', () => { klok(); bewaar(); });
 
@@ -111,7 +111,7 @@ function start() {
 function zoekUpdate() {
   $('versie').textContent = 'versie ' + CONFIG.versie;
   fetch('versie.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json())
-    .then(v => { $('nieuwe-versie').hidden = v.versie === CONFIG.versie; })
+    .then(v => { for (const knop of document.querySelectorAll('.nieuwe-versie')) knop.hidden = v.versie === CONFIG.versie; })
     .catch(() => { /* geen internet */ });
 }
 
@@ -126,11 +126,13 @@ new ResizeObserver(pasMaat).observe($('tekeningen'));
 
 async function speel() {
   if (op()) return einde();
+  zoekUpdate();
   // Regel voor alle spellen: wat er nieuw bij is gekomen, ziet ze als eerste.
   const rij = illustraties.slice().reverse();                  // nieuwste vooraan
   if (staat.ronde && !staat.gezien.includes(staat.ronde.id)) staat.gezien.push(staat.ronde.id);
   const nieuw = rij.find(i => !staat.gezien.includes(i));
-  if (nieuw) staat.ronde = null;                               // ook een halve puzzel wijkt
+  // Een halve puzzel wijkt alleen als er sinds het begin ervan tekeningen bij zijn gekomen.
+  if (nieuw && staat.ronde && staat.ronde.aantal !== illustraties.length) staat.ronde = null;
   const id = staat.ronde ? staat.ronde.id : nieuw || rij[staat.volgende % rij.length];
   if (!staat.gezien.includes(id)) staat.gezien.push(id);
   if (!plaat || plaat.id !== id) plaat = await Verschillen.laad(id);
@@ -142,7 +144,7 @@ async function speel() {
     const aantal = CONFIG.verschillenPerRonde + (Math.random() < CONFIG.kansOpVijf ? 1 : 0);
     const weg = Verschillen.kies(plaat.punten.onderdelen, eerder, aantal);
     staat.gebruikt[id] = eerder.concat([weg]).slice(-30);
-    staat.ronde = { id, weg, gevonden: [], tijd: 0, sinds: 0, fouten: 0, hints: 0, klaar: false };
+    staat.ronde = { id, aantal: illustraties.length, weg, gevonden: [], tijd: 0, sinds: 0, fouten: 0, hints: 0, klaar: false };
     bewaar();
   }
   hint = staat.ronde.hint || null;
@@ -308,7 +310,9 @@ $('stem').onclick = () => {
   if (staat.stem) Spraak.zeg('Stem aan', true);
   else Spraak.stil();
 };
-$('nieuwe-versie').onclick = () => location.reload();
+for (const knop of document.querySelectorAll('.nieuwe-versie')) knop.onclick = () => { klok(); bewaar(); location.reload(); };
+// Ook als ze lang doorspeelt of het spel open laat staan.
+setInterval(() => { if (!document.hidden) zoekUpdate(); }, 60000);
 $('opnieuw').onclick = speel;
 $('stoppen').onclick = () => {
   Hartje.weg();

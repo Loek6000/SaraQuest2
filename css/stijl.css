@@ -64,6 +64,9 @@ canvas { display: block; border-radius: 8px; touch-action: none; }
 
 /* Rustig golvend rood achter het spel; alleen verschuiven, dat is licht voor een oude tablet. */
 #spelscherm { isolation: isolate; }
+/* Rechtsboven, over de rand heen: de tekeningen worden er niet kleiner van. */
+#nieuwe-versie-spel { position: absolute; z-index: 2; right: 6px; top: max(2px, env(safe-area-inset-top));
+  font-size: 18px; min-height: 40px; padding: 0 14px; border-radius: 12px; }
 #golven { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
 #golven i { position: absolute; left: 0; width: calc(100% + 600px); height: 100%;
   background-repeat: repeat-x; background-size: 600px 100%; animation: golf 16s linear infinite; }
