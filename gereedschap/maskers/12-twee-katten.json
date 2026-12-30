@@ -8,6 +8,8 @@
   {"naam": "vis-voor", "woord": "vis", "soort": "weg", "groot": true, "groei": 6, "ellips": [560, 745, 815, 855]},
   {"naam": "rieten-bal", "woord": "bal", "soort": "weg", "groot": true, "groei": 6, "ellips": [30, 615, 190, 750]},
   {"naam": "muis", "woord": "muis", "soort": "weg", "groot": true, "groei": 6, "ellips": [215, 580, 400, 675]},
+  {"naam": "deken", "woord": "deken", "soort": "kleur", "groot": true, "naar": [50, 110, 220], "tinten": [25, 58], "verzadigd": 110, "veelhoek": [[20, 320], [90, 315], [120, 240], [180, 270], [185, 400], [190, 500], [100, 505], [75, 480], [70, 380], [30, 360]]},
+  {"naam": "tunnel-blauw", "woord": "tunnel", "soort": "kleur", "groot": true, "naar": [50, 110, 220], "verzadigd": 60, "niet_samen": ["tunnel"], "eigen": true, "ellips": [205, 360, 395, 510], "strak": true},
   {"naam": "beer-erbij", "woord": "beer", "soort": "sticker", "sticker": "beer", "plek": [925, 560, 165]},
   {"naam": "paraplu-erbij", "woord": "paraplu", "soort": "sticker", "sticker": "paraplu", "plek": [560, 15, 170]}
 ]

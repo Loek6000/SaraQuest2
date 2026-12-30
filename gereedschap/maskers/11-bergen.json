@@ -5,8 +5,9 @@
   {"naam": "bruine-koe", "woord": "koe", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[198, 498], [215, 508], [225, 500], [235, 506], [280, 505], [298, 515], [300, 552], [292, 555], [285, 540], [278, 565], [270, 565], [265, 540], [248, 545], [245, 568], [235, 568], [230, 540], [215, 530], [205, 520]]},
   {"naam": "kerk", "woord": "kerk", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[275, 398], [300, 385], [318, 372], [320, 358], [328, 343], [334, 358], [338, 372], [338, 390], [352, 412], [352, 442], [278, 442], [278, 412]]},
   {"naam": "huisje", "woord": "huisje", "soort": "weg", "groot": true, "groei": 16, "veelhoek": [[962, 398], [995, 370], [1055, 368], [1090, 395], [1080, 400], [1080, 438], [975, 438], [975, 400]], "zijde": 640, "keer": 2},
-  {"naam": "marmotten", "woord": "marmotten", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[890, 775], [895, 735], [908, 728], [925, 735], [938, 750], [955, 740], [962, 718], [978, 715], [990, 728], [1002, 752], [990, 762], [960, 765], [945, 768], [920, 778]]},
   {"naam": "wandelaar", "woord": "mevrouw", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[1042, 595], [1060, 588], [1075, 575], [1085, 568], [1095, 575], [1092, 592], [1128, 590], [1125, 625], [1105, 632], [1085, 615], [1070, 632], [1058, 630], [1062, 610]]},
+  {"naam": "gevlekte-koe", "woord": "koe", "soort": "weg", "groot": true, "groei": 6, "zijde": 384, "veelhoek": [[318, 575], [400, 552], [448, 575], [448, 642], [400, 672], [328, 662]]},
+  {"naam": "paarse-velden", "woord": "bloemen", "soort": "kleur", "groot": true, "naar": [245, 195, 30], "tinten": [220, 320], "verzadigd": 30, "veelhoek": [[0, 610], [520, 610], [470, 720], [330, 864], [0, 864]]},
   {"naam": "vliegtuig-erbij", "woord": "vliegtuig", "soort": "sticker", "sticker": "vliegtuig", "plek": [230, 20, 230]},
   {"naam": "paraplu-erbij", "woord": "paraplu", "soort": "sticker", "sticker": "paraplu", "plek": [590, 30, 170]}
 ]

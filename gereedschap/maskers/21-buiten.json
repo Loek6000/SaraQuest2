@@ -4,6 +4,8 @@
   {"naam": "roodborst", "woord": "vogel", "soort": "weg", "groot": true, "ellips": [885, 782, 965, 842], "groei": 6},
   {"naam": "vogeltje-boven", "woord": "vogel", "soort": "weg", "groot": true, "ellips": [212, 66, 280, 114], "groei": 6},
   {"naam": "vogeltje-onder", "woord": "vogel", "soort": "weg", "groot": true, "ellips": [176, 166, 246, 216], "groei": 6},
+  {"naam": "jas-man", "woord": "jas", "soort": "kleur", "groot": true, "naar": [50, 110, 220], "strak": true, "verzadigd": 20, "tinten": [20, 60], "veelhoek": [[385, 425], [470, 385], [540, 310], [575, 300], [640, 360], [700, 420], [735, 520], [700, 545], [620, 575], [550, 600], [520, 500], [480, 465], [390, 460]]},
+  {"naam": "jas-vrouw", "woord": "jas", "soort": "kleur", "groot": true, "naar": [215, 45, 40], "strak": true, "veelhoek": [[192, 345], [250, 260], [330, 215], [410, 215], [440, 285], [385, 300], [350, 400], [300, 405], [260, 370]]},
   {"naam": "paraplu-erbij", "woord": "paraplu", "soort": "sticker", "sticker": "paraplu", "plek": [985, 420, 160]},
   {"naam": "hond-erbij", "woord": "hond", "soort": "sticker", "sticker": "hond", "plek": [60, 735, 215]},
   {"naam": "vliegtuig-erbij", "woord": "vliegtuig", "soort": "sticker", "sticker": "vliegtuig", "plek": [885, 30, 260]},

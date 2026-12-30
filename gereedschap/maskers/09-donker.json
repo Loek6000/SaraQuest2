@@ -6,6 +6,7 @@
   {"naam": "vis-voor", "woord": "vis", "soort": "weg", "groot": true, "groei": 6, "ellips": [560, 745, 815, 850]},
   {"naam": "bak", "woord": "bak", "soort": "weg", "groot": true, "groei": 6, "ellips": [820, 455, 1025, 610]},
   {"naam": "pompom", "woord": "balletje", "soort": "weg", "groot": true, "groei": 4, "ellips": [1005, 25, 1105, 205]},
+  {"naam": "mand", "woord": "mand", "soort": "kleur", "groot": true, "naar": [130, 35, 35], "strak": true, "behoud": [[[540, 150], [590, 190], [640, 300], [690, 400], [560, 420]]], "contrast": 0.8, "veelhoek": [[560, 195], [700, 165], [1078, 225], [1078, 390], [930, 440], [740, 420], [700, 340], [580, 270]]},
   {"naam": "beer-erbij", "woord": "beer", "soort": "sticker", "sticker": "beer", "plek": [930, 610, 190]},
   {"naam": "paraplu-erbij", "woord": "paraplu", "soort": "sticker", "sticker": "paraplu", "plek": [180, 50, 200]}
 ]

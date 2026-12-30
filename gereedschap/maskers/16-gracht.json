@@ -8,6 +8,10 @@
   {"naam": "bootje", "woord": "boot", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[72, 668], [100, 655], [110, 630], [150, 625], [165, 618], [200, 620], [215, 628], [255, 625], [245, 665], [215, 700], [165, 712], [100, 705], [80, 690]], "zijde": 512},
   {"naam": "bankje", "woord": "mensen", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[1030, 510], [1055, 505], [1060, 480], [1078, 478], [1085, 492], [1095, 482], [1108, 490], [1112, 510], [1128, 535], [1125, 568], [1095, 565], [1085, 555], [1035, 548], [1028, 530]]},
   {"naam": "fietsers", "woord": "fiets", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[495, 438], [512, 420], [510, 395], [520, 385], [535, 390], [545, 420], [572, 432], [575, 460], [555, 470], [530, 455], [520, 470], [500, 468], [494, 455]]},
+  {"naam": "rondvaartboot", "woord": "boot", "soort": "weg", "groot": true, "groei": 6, "zijde": 864, "keer": 2, "niet_samen": ["rondvaart-rood"], "veelhoek": [[222, 742], [268, 662], [358, 602], [458, 558], [505, 530], [645, 532], [650, 560], [618, 588], [623, 652], [542, 742], [422, 788], [280, 798]]},
+  {"naam": "rondvaart-rood", "woord": "boot", "soort": "kleur", "groot": true, "naar": [215, 45, 40], "licht": [0, 110], "niet_samen": ["rondvaartboot"], "eigen": true, "veelhoek": [[228, 715], [330, 730], [450, 710], [600, 625], [615, 640], [540, 720], [420, 765], [280, 768]]},
+  {"naam": "brugmensen", "woord": "mensen", "soort": "weg", "groot": true, "groei": 6, "zijde": 384, "veelhoek": [[238, 405], [462, 388], [468, 472], [238, 492]]},
+  {"naam": "cafe-scherm", "woord": "dak", "soort": "kleur", "groot": true, "naar": [50, 110, 220], "contrast": 0.6, "veelhoek": [[955, 394], [985, 366], [1097, 364], [1108, 400]]},
   {"naam": "vliegtuig-erbij", "woord": "vliegtuig", "soort": "sticker", "sticker": "vliegtuig", "plek": [390, 30, 250]},
   {"naam": "beer-erbij", "woord": "beer", "soort": "sticker", "sticker": "beer", "plek": [0, 720, 120]}
 ]

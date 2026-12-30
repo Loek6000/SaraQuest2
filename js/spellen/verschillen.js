@@ -69,7 +69,7 @@ const Verschillen = {
       if (d.rand) {                 // niets wegnemen van het voorwerp ernaast
         c.globalCompositeOperation = 'destination-out';
         for (const ander of plaat.punten.onderdelen) {
-          if (ander === d || ander.ontwerp || ander.vlak) continue;
+          if (ander === d || ander.ontwerp || ander.vlak || (d.niet_samen || []).includes(ander.naam)) continue;
           this.pad(c, ander.veelhoek);
           c.fill();
         }

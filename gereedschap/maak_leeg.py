@@ -146,6 +146,45 @@ def paarse_lucht(beeld):
     return Image.fromarray(np.clip(a + (paars - a) * gewicht, 0, 255).astype(np.uint8))
 
 
+def precies(beeld, masker):
+    """Trekt het masker strak om het voorwerp (GrabCut binnen de veelhoek)."""
+    import cv2
+    x0, y0, x1, y1 = masker.getbbox()
+    vak = (max(x0 - 30, 0), max(y0 - 30, 0), min(x1 + 30, beeld.width), min(y1 + 30, beeld.height))
+    a = np.asarray(beeld.crop(vak))[:, :, ::-1].copy()
+    m = np.where(np.asarray(masker.crop(vak)) > 127, cv2.GC_PR_FGD, cv2.GC_BGD).astype(np.uint8)
+    cv2.grabCut(a, m, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK)
+    uit = Image.new("L", beeld.size, 0)
+    uit.paste(Image.fromarray(np.where((m == cv2.GC_FGD) | (m == cv2.GC_PR_FGD), 255, 0).astype(np.uint8)), vak[:2])
+    return uit
+
+
+def verf(beeld, masker, deel):
+    """Een andere kleur met behoud van lijnen en schaduwen.
+    'tinten' [van, tot] in graden en 'verzadigd' beperken welke beeldpunten meedoen; 'licht' [van, tot] ook."""
+    a = np.asarray(beeld, np.float32)
+    helder = a @ np.array([0.3, 0.59, 0.11], np.float32)
+    kies = np.asarray(masker) > 127
+    hsv = np.asarray(beeld.convert("HSV"), np.float32)
+    if "tinten" in deel:
+        h = hsv[..., 0] * 360 / 255
+        t0, t1 = deel["tinten"]
+        kies = kies & (((h >= t0) & (h <= t1)) if t0 <= t1 else ((h >= t0) | (h <= t1)))
+    if "verzadigd" in deel:
+        kies = kies & (hsv[..., 1] >= deel["verzadigd"])
+    if "onverzadigd" in deel:
+        kies = kies & (hsv[..., 1] <= deel["onverzadigd"])
+    if "licht" in deel:
+        kies = kies & (helder >= deel["licht"][0]) & (helder <= deel["licht"][1])
+    midden = max(float(np.median(helder[kies])), 12)
+    verhouding = (np.maximum(helder, 1) / midden) ** deel.get("contrast", .85)
+    nieuw = np.clip(np.array(deel["naar"], np.float32) * verhouding[..., None], 0, 255)
+    vak = Image.fromarray((kies * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.GaussianBlur(.8))
+    uit = beeld.copy()
+    uit.paste(Image.fromarray(nieuw.astype(np.uint8)), (0, 0), vak)
+    return uit
+
+
 # basis.webp is de brontekening zonder naam; het spel tekent de naam zelf.
 origineel = Image.open(MAP / "basis.webp").convert("RGB")
 leeg = origineel.copy()
@@ -164,12 +203,31 @@ delen = [d for d in delen if d["soort"] != "wis"]
 stickers = [d for d in delen if d["soort"] == "sticker"]
 delen = [d for d in delen if d["soort"] != "sticker"]
 
+# Verschillen die elkaar flink overlappen: nooit samen, en elk een eigen onderlaag.
+bewerkbaar = [d for d in delen if d["soort"] in ("weg", "kleur", "donker")]
+vlakken = []
+for d in bewerkbaar:
+    vorm = d.get("veelhoek")
+    if not vorm:
+        x0, y0, x1, y1 = d["ellips"]
+        vorm = [[(x0 + x1) / 2 + (x1 - x0) / 2 * np.cos(h), (y0 + y1) / 2 + (y1 - y0) / 2 * np.sin(h)]
+                for h in np.linspace(0, 2 * np.pi, 36, endpoint=False)]
+    vlakken.append(np.asarray(masker_van(vorm, origineel.size, 0)) > 0)
+for i, a in enumerate(bewerkbaar):
+    for j in range(i):
+        b = bewerkbaar[j]
+        if int((vlakken[i] & vlakken[j]).sum()) > .03 * min(int(vlakken[i].sum()), int(vlakken[j].sum())):
+            a["eigen"] = True
+            for x, y in ((a, b), (b, a)):
+                x["niet_samen"] = sorted(set(x.get("niet_samen", [])) | {y["naam"]})
+
 for deel in delen:
     if "ellips" in deel:
         x0, y0, x1, y1 = deel.pop("ellips")
         deel["veelhoek"] = [[round((x0 + x1) / 2 + (x1 - x0) / 2 * np.cos(h)),
                              round((y0 + y1) / 2 + (y1 - y0) / 2 * np.sin(h))]
                             for h in np.linspace(0, 2 * np.pi, 36, endpoint=False)]
+
     soort, veelhoek = deel["soort"], deel["veelhoek"]
     bron = "leeg.webp"
     if soort in kleuren:
@@ -180,6 +238,21 @@ for deel in delen:
         extra_platen[bron] = plaat
     elif soort in ("naam", "erbij"):
         bron = None  # het spel tekent dit zelf: de naam van de speler of iets extra's
+    elif soort == "kleur":
+        hard = masker_van(veelhoek, origineel.size, 0)
+        for vorm in deel.get("behoud", []):
+            hard = ImageChops.subtract(hard, masker_van(vorm, origineel.size, 0))
+        if deel.get("strak"):
+            hard = precies(origineel, hard)
+        geverfd = verf(origineel, hard, deel)
+        # Alleen de geverfde beeldpunten overnemen, zodat niets anders in de onderste plaat terugkomt.
+        anders = ImageChops.difference(geverfd, origineel).convert("L").point(lambda x: 255 if x > 2 else 0)
+        if deel.get("eigen"):
+            bron = f"{deel['naam']}.webp"
+            extra_platen[bron] = origineel.copy()
+            extra_platen[bron].paste(geverfd, (0, 0), anders)
+        else:
+            leeg.paste(geverfd, (0, 0), anders)
     elif soort == "boom-rechts":
         bron = "boom-rechts.webp"  # eigen bestand: het vlak raakt dat van de maan
         extra_platen[bron] = boom_rechts(origineel)
@@ -189,7 +262,8 @@ for deel in delen:
         hard = masker_van(veelhoek, origineel.size, groei)
         if groei > 3:  # een ruime rand mag niet in het voorwerp ernaast happen
             for ander in delen:
-                if ander is not deel and ander.get("soort") == "weg" and not ander.get("vlak"):
+                if (ander is not deel and ander.get("soort") == "weg" and not ander.get("vlak")
+                        and ander["naam"] not in deel.get("niet_samen", [])):
                     vorm = ander.get("veelhoek")
                     if vorm:
                         hard = ImageChops.subtract(hard, masker_van(vorm, origineel.size, 0))

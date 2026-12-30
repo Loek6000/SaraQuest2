@@ -8,5 +8,9 @@
   {"naam": "roodborst", "woord": "vogel", "soort": "weg", "groot": true, "ellips": [632, 14, 686, 58], "groei": 6},
   {"naam": "bloempot", "woord": "bloemen", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[940, 240], [965, 215], [1000, 210], [1030, 230], [1055, 265], [1050, 300], [1035, 305], [1032, 365], [975, 370], [962, 305], [945, 295]], "zijde": 512},
   {"naam": "bakje", "woord": "bakje", "soort": "weg", "groot": true, "ellips": [520, 386, 604, 448], "groei": 6},
+  {"naam": "overhemd", "woord": "hemd", "soort": "kleur", "groot": true, "naar": [215, 45, 40], "strak": true, "tinten": [180, 260], "verzadigd": 15, "veelhoek": [[100, 190], [150, 120], [230, 110], [300, 130], [345, 215], [300, 225], [290, 250], [160, 250], [110, 235]]},
+  {"naam": "broek", "woord": "broek", "soort": "kleur", "groot": true, "naar": [150, 110, 60], "veelhoek": [[40, 330], [100, 265], [260, 260], [300, 300], [300, 380], [230, 390], [220, 530], [120, 545], [110, 420], [45, 400]], "behoud": [[[20, 190], [110, 210], [100, 270], [30, 285]], [[240, 235], [310, 215], [320, 300], [265, 300]]]},
+  {"naam": "topje", "woord": "shirt", "soort": "kleur", "groot": true, "naar": [245, 195, 30], "tinten": [185, 250], "verzadigd": 60, "veelhoek": [[610, 170], [660, 148], [750, 148], [815, 188], [822, 250], [812, 305], [645, 305], [610, 250]]},
+  {"naam": "tafel", "woord": "tafel", "soort": "kleur", "groot": true, "naar": [215, 45, 40], "strak": true, "tinten": [80, 210], "veelhoek": [[352, 265], [370, 245], [500, 240], [550, 265], [540, 295], [480, 300], [480, 520], [545, 555], [500, 595], [400, 595], [365, 560], [430, 520], [432, 300], [370, 290]]},
   {"naam": "beer-erbij", "woord": "beer", "soort": "sticker", "sticker": "beer", "plek": [985, 650, 160]}
 ]
