@@ -169,13 +169,13 @@ async function speel() {
 // Tijdens een hint wipt de pijl.
 function beweeg(nu) {
   if (!hint || !staat.ronde || $('spelscherm').hidden) return;
-  Verschillen.teken(plaat, staat.ronde, boven, onder, staat.naam, hint, nu);
+  Verschillen.teken(plaat, staat.ronde, boven, onder, CONFIG.naamInTekeningen, hint, nu);
   requestAnimationFrame(beweeg);
 }
 
 function ververs() {
   const r = staat.ronde;
-  Verschillen.teken(plaat, r, boven, onder, staat.naam, hint);
+  Verschillen.teken(plaat, r, boven, onder, CONFIG.naamInTekeningen, hint);
   $('score').textContent = 'Score ' + staat.score;
   const nog = r.weg.length - r.gevonden.length;
   $('nog').textContent = nog ? 'Nog ' + nog + ' te vinden' : 'Klaar!';
@@ -305,7 +305,7 @@ async function toonTest(nr, alles) {
   $('test-info').textContent = alles ? 'Alle ' + weg.length + ' dingen zijn onderaan weg.' : 'Weg: ' + weg.join(', ');
   $('test-alles').textContent = alles ? 'Gewoon' : 'Alles';
   // Groene ringen om de verschillen; bij "Alles" zonder ringen, om de lege plekken goed te zien.
-  Verschillen.teken(plaat, { weg, gevonden: alles ? [] : weg }, boven, onder, staat.naam);
+  Verschillen.teken(plaat, { weg, gevonden: alles ? [] : weg }, boven, onder, CONFIG.naamInTekeningen);
   pasMaat();
 }
 function stopTest() {

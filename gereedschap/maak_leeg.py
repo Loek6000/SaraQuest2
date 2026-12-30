@@ -196,7 +196,13 @@ for deel in delen:
         bewerkt = verwijder(origineel, hard, deel.get("zijde")) if weg else verdonker(origineel, hard)
         for _ in range(deel.get("keer", 1) - 1):  # nog eens, als er een schim van het voorwerp overblijft
             bewerkt = verwijder(bewerkt, hard, deel.get("zijde"))
-        leeg.paste(bewerkt, (0, 0), hard.filter(ImageFilter.GaussianBlur(2 if weg else 1)))
+        zacht = hard.filter(ImageFilter.GaussianBlur(2 if weg else 1))
+        if deel.get("eigen"):  # eigen plaat: dit vlak overlapt met iets anders dat ook weg kan
+            bron = f"{deel['naam']}.webp"
+            extra_platen[bron] = origineel.copy()
+            extra_platen[bron].paste(bewerkt, (0, 0), zacht)
+        else:
+            leeg.paste(bewerkt, (0, 0), zacht)
     xs, ys = [p[0] for p in veelhoek], [p[1] for p in veelhoek]
     punt = {"naam": deel["naam"], "x": min(xs), "y": min(ys),
             "b": max(xs) - min(xs), "h": max(ys) - min(ys), "veelhoek": veelhoek}

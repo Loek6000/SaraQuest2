@@ -1,0 +1,12 @@
+[
+  {"naam": "houten-bord", "woord": "bordje", "soort": "naam", "ontwerp": "houten-bord", "groot": true, "veelhoek": [[478, 562], [678, 562], [678, 632], [478, 632]]},
+  {"naam": "maan", "woord": "maan", "soort": "weg", "groot": true, "ellips": [758, 42, 838, 122], "groei": 6},
+  {"naam": "lampion", "woord": "lampion", "soort": "weg", "groot": true, "ellips": [230, 192, 288, 266], "groei": 6},
+  {"naam": "boxlinks", "woord": "muziek", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[303, 320], [378, 320], [378, 420], [303, 420]]},
+  {"naam": "boxrechts", "woord": "muziek", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[786, 320], [852, 320], [852, 420], [786, 420]]},
+  {"naam": "hond", "woord": "hond", "soort": "weg", "groot": true, "groei": 16, "veelhoek": [[265, 725], [285, 730], [300, 750], [370, 735], [380, 705], [400, 697], [420, 710], [432, 720], [415, 738], [405, 760], [420, 790], [440, 825], [415, 830], [385, 790], [345, 800], [340, 830], [318, 835], [300, 810], [290, 790], [295, 765], [272, 750]], "zijde": 512, "keer": 2},
+  {"naam": "lantaarn", "woord": "lantaarn", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[222, 712], [232, 695], [245, 695], [258, 712], [256, 748], [222, 748]]},
+  {"naam": "krijtbord", "woord": "bord", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[1070, 470], [1142, 470], [1142, 556], [1070, 556]]},
+  {"naam": "platenstapel", "woord": "muziek", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[695, 432], [722, 426], [748, 432], [750, 480], [696, 482]]},
+  {"naam": "platendoos", "woord": "muziek", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[412, 425], [430, 408], [470, 408], [478, 425], [468, 482], [414, 482]]}
+]
