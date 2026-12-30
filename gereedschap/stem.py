@@ -1,7 +1,7 @@
-"""Maakt de gesproken woorden en complimenten als geluidsbestandjes in geluid/.
+"""Maakt de gesproken woorden als geluidsbestandjes in geluid/.
 
 Gebruik: werk/venv/Scripts/python.exe gereedschap/stem.py     (nodig: pip install edge-tts, en internet)
-Draaien na een nieuw woord in punten.json of een nieuw compliment in js/config.js.
+Draaien na een nieuw woord in punten.json.
 De tekst gaat naar de voorleesdienst van Microsoft; het spel zelf heeft daarna geen internet nodig.
 """
 import asyncio
@@ -21,8 +21,6 @@ def bestandsnaam(tekst):  # zelfde regel als in js/spraak.js
 
 
 def teksten():
-    config = (ROOT / "js" / "config.js").read_text("utf-8")
-    yield from re.findall(r"'([^']*)'", re.search(r"complimenten: \[(.*?)\]", config, re.S).group(1))
     for punten in (ROOT / "illustraties").glob("*/punten.json"):
         for deel in json.loads(punten.read_text("utf-8"))["onderdelen"]:
             yield deel["woord"]
@@ -33,8 +31,7 @@ async def main():
     UIT.mkdir(exist_ok=True)
     namen = []
     for tekst in sorted(set(teksten())):
-        gesproken = tekst.replace(",", "")  # een komma geeft een hoorbare pauze voor de naam
-        await edge_tts.Communicate(gesproken, STEM, rate=TEMPO).save(str(UIT / bestandsnaam(tekst)))
+        await edge_tts.Communicate(tekst, STEM, rate=TEMPO).save(str(UIT / bestandsnaam(tekst)))
         namen.append(bestandsnaam(tekst))
         print(tekst, flush=True)
     (UIT / "lijst.json").write_text(json.dumps(namen), "utf-8")

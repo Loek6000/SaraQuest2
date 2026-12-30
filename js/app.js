@@ -237,7 +237,6 @@ function straksVerder() {
   const r = staat.ronde;
   const tekst = Spraak.compliment();
   Hartje.toon(CONFIG.doorNaMs, tekst);
-  Spraak.zeg(tekst);
   setTimeout(() => {
     if (staat.ronde !== r || $('spelscherm').hidden || op()) return;
     staat.volgende++;
