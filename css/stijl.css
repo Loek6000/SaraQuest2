@@ -131,7 +131,11 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 @keyframes wijs { from { box-shadow: 0 0 4px 2px #ffcc33; } to { box-shadow: 0 0 22px 10px #ffcc33; transform: scale(1.03); } }
 #luisterscherm .regel { padding: 0 6px; }
 #luisterscherm .knoppen { padding: 0 6px; justify-content: space-between; }
-#luisterscherm button.groot { font-size: 23px; white-space: nowrap; padding: 0 14px; }
+/* De knoppen delen de breedte; de letters schalen mee, zodat er op geen telefoon iets buiten beeld valt. */
+#luisterscherm .knoppen { gap: 8px; }
+#luisterscherm button.groot { flex: 1 1 auto; min-width: 0; font-size: min(23px, 5.4vw); padding: 0 6px; line-height: 1.25; }
+#luisterscherm #nog-eens span { display: block; font-size: 1.2em; }
+#luister-hint { flex: none; }
 
 #luister-score { font-size: 32px; font-weight: bold; color: #ffe08a; transform-origin: left bottom; }
 #luister-beurten { font-size: 28px; letter-spacing: 2px; color: #8fd18a; }
