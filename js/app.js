@@ -134,6 +134,8 @@ new ResizeObserver(pasMaat).observe($('tekeningen'));
 async function speel() {
   if (op()) return einde();
   zoekUpdate();
+  // Een bewaarde ronde van een tekening die uit het spel is gehaald, vervalt.
+  if (staat.ronde && !illustraties.includes(staat.ronde.id)) staat.ronde = null;
   // Regel voor alle spellen: wat er nieuw bij is gekomen, ziet ze als eerste.
   const rij = illustraties.slice().reverse();                  // nieuwste vooraan
   if (staat.ronde && !staat.gezien.includes(staat.ronde.id)) staat.gezien.push(staat.ronde.id);
