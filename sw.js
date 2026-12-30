@@ -1,7 +1,7 @@
 // Werkt zonder internet: eerst het net proberen, anders de bewaarde kopie.
 const KAST = 'saraquest';
 const BESTANDEN = ['./', 'index.html', 'css/stijl.css', 'js/config.js', 'js/opslag.js', 'js/app.js', 'js/hartje.js', 'js/spraak.js',
-  'js/naam.js', 'js/spellen/verschillen.js', 'js/spellen/luisteren.js', 'js/spellen/sommen.js', 'js/spellen/vormen.js', 'js/spellen/vierop.js', 'js/spellen/dammen.js', 'js/spellen/bingo.js', 'js/spellen/boter.js', 'js/instellingen.js', 'plaatjes/vormen.json', 'plaatjes/lijst.json', 'plaatjes/telzinnen.json', 'lettertype/Chewy-Regular.ttf', 'manifest.webmanifest',
+  'js/naam.js', 'js/spellen/verschillen.js', 'js/spellen/luisteren.js', 'js/spellen/sommen.js', 'js/spellen/vormen.js', 'js/spellen/vierop.js', 'js/spellen/dammen.js', 'js/spellen/bingo.js', 'js/spellen/boter.js', 'js/spellen/yahtzee.js', 'js/instellingen.js', 'plaatjes/vormen.json', 'plaatjes/lijst.json', 'plaatjes/telzinnen.json', 'lettertype/Chewy-Regular.ttf', 'manifest.webmanifest',
   'iconen/icoon-192.png', 'iconen/icoon-512.png', 'illustraties/manifest.json', 'geluid/lijst.json'];
 
 // De plaatjes van elke tekening: wat punten.json noemt.

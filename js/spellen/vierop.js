@@ -2,19 +2,29 @@
 const VierOp = {
   BREED: 7, HOOG: 6,
   bezig: false,
+  kolom: 3,                // hierboven hangt haar steen
 
   speel() {
     zoekUpdate();
     if (!staat.vier || staat.vier.klaar) staat.vier = { bord: Array(this.BREED * this.HOOG).fill(0), klaar: false };
     toon('vierscherm');
-    clearTimeout(this.timer);
+    this.stilzetten();
     this.bezig = false;
+    this.kolom = 3;
     this.teken();
-    $('vier-melding').textContent = 'Jij mag!';
+    this.meld('Jij mag!');
     // Gestopt of herladen voordat de telefoon had gezet? Dan is die nu eerst.
     const stenen = wie => staat.vier.bord.filter(v => v === wie).length;
     if (stenen(1) > stenen(2)) this.denk();
   },
+
+  stilzetten() {
+    clearTimeout(this.timer);
+    clearTimeout(this.hartTimer);
+    $('vier-winst').hidden = true;
+  },
+
+  meld(tekst) { $('vier-melding').textContent = tekst; },
 
   // Het bord staat per rij, van boven naar beneden: 0 leeg, 1 zij, 2 de telefoon.
   vrij(bord, kolom) {
@@ -107,17 +117,22 @@ const VierOp = {
       const kolom = document.createElement('button');
       kolom.className = 'kolom';
       kolom.setAttribute('aria-label', 'kolom ' + (k + 1));
+      const pijl = document.createElement('u'), buis = document.createElement('span');
+      if (k === this.kolom) pijl.className = 'hier';
+      kolom.append(pijl, buis);
       for (let r = 0; r < this.HOOG; r++) {
         const i = r * this.BREED + k, vak = document.createElement('i');
         if (bord[i]) vak.className = 'steen' + bord[i];
         if (i === nieuw) { vak.classList.add('valt'); vak.style.setProperty('--van', -(r + 1) * 110 + '%'); }
         if (winnaars && winnaars.includes(i)) vak.classList.add('wint');
-        kolom.appendChild(vak);
+        buis.appendChild(vak);
       }
       kolom.onpointerdown = e => this.tik(e, k);
       return kolom;
     }));
-    $('vier-score').textContent = 'Score ' + staat.score;
+    $('vier-naam').textContent = staat.naam;
+    $('vier-stand').textContent = staat.vierGewonnen + ' - ' + staat.vierVerloren;
+    $('vier-score').textContent = '🏆 ' + staat.score;
     $('vier-niveau').textContent = 'Niveau ' + (staat.vierNiveau + 1) + ' van ' + CONFIG.vierNiveaus.length;
   },
 
@@ -128,6 +143,7 @@ const VierOp = {
     const vak = this.vrij(spel.bord, kolom);
     if (vak < 0) return;
     this.bezig = true;
+    this.kolom = kolom;
     if (this.zet(vak, 1)) return;
     this.denk();
   },
@@ -136,12 +152,12 @@ const VierOp = {
   denk() {
     const spel = staat.vier;
     this.bezig = true;
-    $('vier-melding').textContent = 'Even denken...';
+    this.meld('Even denken...');
     this.timer = setTimeout(() => {
       if (staat.vier !== spel || $('vierscherm').hidden) return;
       if (this.zet(this.vrij(spel.bord, this.kies(spel.bord)), 2)) return;
       this.bezig = false;
-      $('vier-melding').textContent = 'Jij mag!';
+      this.meld('Jij mag!');
     }, 700);
   },
 
@@ -158,9 +174,11 @@ const VierOp = {
       staat.score += punten;
       staat.sterren += 1 + Math.floor(niveau / 7);
       staat.vierReeks = 0;
+      staat.vierGewonnen++;
       if (staat.vanzelf && niveau < CONFIG.vierNiveaus.length - 1) staat.vierNiveau++;
     } else if (rij) {
       staat.vierReeks++;
+      staat.vierVerloren++;
       if (staat.vanzelf && niveau > 0 && staat.vierReeks >= 3) { staat.vierNiveau--; staat.vierReeks = 0; }
     }
     this.teken(vak, rij);
@@ -169,17 +187,22 @@ const VierOp = {
     if (!spel.klaar) return false;
     this.bezig = false;
     if (rij && wie === 1) {
-      $('vier-melding').textContent = 'Vier op een rij! +' + punten;
+      this.meld('Gewonnen! +' + punten);
+      $('vier-winst').hidden = false;
       toontje([523, 659, 784, 1047]);
-      Hartje.toon(CONFIG.doorNaMs, Spraak.compliment().replace('{naam}', staat.naam), $('vier-bord'));
+      // Eerst even de vier op een rij bekijken, dan het hartje.
+      this.hartTimer = setTimeout(() => {
+        if (staat.vier !== spel || $('vierscherm').hidden) return;
+        Hartje.toon(CONFIG.doorNaMs, Spraak.compliment().replace('{naam}', staat.naam), $('vier-bord'));
+      }, 1400);
       // Vanzelf door naar de volgende partij.
       this.timer = setTimeout(() => {
         if (staat.vier !== spel || $('vierscherm').hidden) return;
         this.opnieuw();
-        $('vier-melding').textContent = 'Niveau ' + (staat.vierNiveau + 1) + '. Jij mag!';
-      }, CONFIG.doorNaMs + 300);
+        this.meld('Niveau ' + (staat.vierNiveau + 1) + '. Jij mag!');
+      }, CONFIG.doorNaMs + 1700);
     } else {
-      $('vier-melding').textContent = rij ? 'De telefoon heeft vier. Nog een keer?' : 'Gelijk! Nog een keer?';
+      this.meld(rij ? 'De telefoon heeft vier' : 'Gelijkspel!');
     }
     return true;
   },
@@ -193,7 +216,7 @@ const VierOp = {
 
   stop() {
     Hartje.weg();
-    clearTimeout(this.timer);
+    this.stilzetten();
     start();
   }
 };
