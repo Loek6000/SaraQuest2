@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const boven = $('boven'), onder = $('onder');
 let staat = Opslag.laad();
-let illustraties = [], plaat = null, hint = null, laatsteTik = 0, klokStart = 0;
+let illustraties = [], plaat = null, hint = null, laatsteTik = 0, laatsteX = 0, laatsteY = 0, klokStart = 0;
 
 const bewaar = () => Opslag.bewaar(staat);
 // Het spel is afgelopen: geen kansen meer, of de laatste hint is gebruikt en opgevolgd.
@@ -173,8 +173,12 @@ function tik(e) {
   e.preventDefault();
   const r = staat.ronde, nu = performance.now();
   // Twee aanrakingen tegelijk of vlak na elkaar tellen als één tik.
-  if (!e.isPrimary || !r || r.klaar || op() || nu - laatsteTik < 450) return;
+  if (!e.isPrimary || !r || r.klaar || op() || nu - laatsteTik < CONFIG.tikRustMs) return;
+  // Dubbeltikken op dezelfde plek kost geen tweede kans; elders tikken mag meteen.
+  if (nu - laatsteTik < CONFIG.dubbelTikMs && Math.hypot(e.clientX - laatsteX, e.clientY - laatsteY) < 30) return;
   laatsteTik = nu;
+  laatsteX = e.clientX;
+  laatsteY = e.clientY;
   klok();
   const vak = e.currentTarget.getBoundingClientRect();
   const schaal = e.currentTarget.width / vak.width;
@@ -202,7 +206,7 @@ function tik(e) {
   }
   bewaar();
   ververs();
-  if (op()) setTimeout(() => { if (op()) einde(); }, r.klaar ? 2500 : 900);
+  if (op()) setTimeout(() => { if (op()) einde(); }, r.klaar ? CONFIG.doorNaMs : 900);
 }
 
 function klaar() {
@@ -222,6 +226,7 @@ function klaar() {
 // of als het spel afgelopen is (dan komt het eindscherm).
 function straksVerder() {
   const r = staat.ronde;
+  Hartje.toon(CONFIG.doorNaMs);
   setTimeout(() => {
     if (staat.ronde !== r || $('spelscherm').hidden || op()) return;
     staat.volgende++;
@@ -271,6 +276,7 @@ $('spelen').onclick = speel;
 $('nieuwe-versie').onclick = () => location.reload();
 $('opnieuw').onclick = speel;
 $('stoppen').onclick = () => {
+  Hartje.weg();
   klok();
   if (staat.ronde && staat.ronde.klaar) { staat.volgende++; staat.ronde = null; }
   bewaar();
