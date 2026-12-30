@@ -3,7 +3,7 @@ const CONFIG = {
   complimenten: ['Goed gedaan, {naam}!', 'Super, {naam}!', 'Heel goed, {naam}!', 'Knap hoor, {naam}!',
     'Geweldig, {naam}!', 'Fantastisch, {naam}!', 'Top, {naam}!', 'Wat goed van jou, {naam}!',
     'Prachtig, {naam}!', 'Bravo, {naam}!', 'Je bent een kei, {naam}!', 'Mooi zo, {naam}!'],
-  versie: '2.8',            // bij elke update ophogen, ook in versie.json
+  versie: '2.9',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)
@@ -13,7 +13,8 @@ const CONFIG = {
   margeTabletCm: 1.5,      // tikmarge rond een verschil
   margeTelefoonCm: 0.8,
   pixelsPerCm: 60,         // CSS-pixels per centimeter op tablet en Pixel
-  kaarten: [4, 5, 6, 8],    // luisterspel: aantal plaatjes per niveau
+  // Luisterspel, per niveau: wat voor vraag en hoeveel plaatjes.
+  luisterNiveaus: [['naam', 4], ['naam', 5], ['naam', 6], ['naam', 8], ['lijkt', 6], ['kleur', 6], ['gebruik', 6], ['volgorde', 6]],
   beurtenPerRonde: 6,
   hintsPerSpel: 10,         // op = spel afgelopen; na Opnieuw weer vol
   ranglijstLengte: 10,     // tot 30

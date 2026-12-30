@@ -10,7 +10,8 @@ const Opslag = {
       gezien: [],         // wat al eens voorgeschoteld is; nieuw gaat voor
       ronde: null,        // lopende puzzel
       luister: null,      // lopende ronde van het luisterspel
-      niveau: 0, reeks: 0, // luisterspel: hoeveel plaatjes, en goede rondes op rij
+      niveau: 0, reeks: 0, // luisterspel: moeilijkheid, en goede rondes op rij
+      gehoord: [],        // luisterspel: wat al eens gevraagd is; nieuw gaat voor
       gebruikt: {},       // per illustratie: eerder gekozen combinaties
       records: {},        // per illustratie: beste tijd in seconden
       hintsGebruikt: 0

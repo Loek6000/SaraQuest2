@@ -287,6 +287,8 @@ $('versie').onclick = () => {
   if (versieTikken.length < 3) return;
   versieTikken = [];
   $('test-knop').hidden = !$('test-knop').hidden;
+  $('test-niveau').hidden = $('test-knop').hidden;
+  toonNiveau();
 };
 async function toonTest(nr, alles) {
   const id = illustraties[(nr + illustraties.length) % illustraties.length];

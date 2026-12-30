@@ -18,7 +18,8 @@ async function tekeningen() {
 
 async function bewaarAlles() {
   const geluiden = await (await fetch('geluid/lijst.json', { cache: 'reload' })).json();
-  const plaatjes = await (await fetch('plaatjes/lijst.json', { cache: 'reload' })).json();
+  const p = await (await fetch('plaatjes/lijst.json', { cache: 'reload' })).json();
+  const plaatjes = p.dingen.map(d => d.id).concat(Object.keys(p.kleurdingen).flatMap(d => Object.keys(p.kleuren).map(k => d + '-' + k)));
   const alles = BESTANDEN.concat(plaatjes.map(n => 'plaatjes/' + n + '.svg'), await tekeningen(), geluiden.map(g => 'geluid/' + g));
   const kast = await caches.open(KAST);
   await kast.addAll(alles.map(b => new Request(b, { cache: 'reload' })));
