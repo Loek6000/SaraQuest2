@@ -201,7 +201,7 @@ const Dammen = {
       bord[keus.van] = 0;
     }
     // Bij de eerste niveaus stralen de schijven die kunnen zetten; bij slaan moet altijd.
-    const straal = mag && !keus && this.zetten && (staat.damNiveau < 4 || this.zetten[0].slaat.length)
+    const straal = mag && !keus && this.zetten && (staat.damNiveau < 8 || this.zetten[0].slaat.length)
       ? new Set(this.zetten.map(z => z.van)) : new Set();
     const nu = keus ? (keus.stappen.length ? keus.stappen[keus.stappen.length - 1] : keus.van) : -1;
     const doelen = new Set(), geslagen = new Set();
@@ -340,6 +340,7 @@ const Dammen = {
     spel.won = winnaar === 1;
   },
 
+  // Na winst begint vanzelf de volgende partij, een niveau hoger.
   feest() {
     const spel = staat.dam;
     this.meld(spel.uitslag);
@@ -347,6 +348,11 @@ const Dammen = {
     if (!spel.won) return;
     toontje([523, 659, 784, 1047]);
     Hartje.toon(CONFIG.doorNaMs, Spraak.compliment().replace('{naam}', staat.naam), $('dam-bord'));
+    this.timer = setTimeout(() => {
+      if (staat.dam !== spel || $('damscherm').hidden) return;
+      this.speel();
+      this.meld('Niveau ' + (staat.damNiveau + 1) + '. Jij mag!');
+    }, CONFIG.doorNaMs + 300);
   },
 
   // De telefoon is aan de beurt.
