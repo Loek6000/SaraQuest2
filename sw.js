@@ -3,6 +3,7 @@ const KAST = 'saraquest';
 const BESTANDEN = ['./', 'index.html', 'css/stijl.css', 'js/config.js', 'js/opslag.js', 'js/app.js',
   'js/spellen/verschillen.js', 'manifest.webmanifest', 'iconen/icoon-192.png', 'iconen/icoon-512.png',
   'illustraties/manifest.json', 'illustraties/01-huis/origineel.webp',
+  'illustraties/01-huis/basis.webp',
   'illustraties/01-huis/leeg.webp',
   'illustraties/01-huis/dak.webp', 'illustraties/01-huis/boom-rechts.webp', 'illustraties/01-huis/lucht.webp', 'illustraties/01-huis/punten.json'];
 
@@ -15,7 +16,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' }).then(antwoord => {
       const kopie = antwoord.clone();
-      if (antwoord.ok) caches.open(KAST).then(k => k.put(e.request, kopie));
+      if (antwoord.ok && !e.request.url.includes('versie.json')) caches.open(KAST).then(k => k.put(e.request, kopie));
       return antwoord;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );

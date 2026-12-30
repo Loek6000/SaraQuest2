@@ -1,4 +1,5 @@
 [
+  {"naam": "naambord", "soort": "naam", "ontwerp": "houten-bord", "veelhoek": [[727,414],[865,414],[865,460],[727,460]]},
   {"naam": "maan", "soort": "weg", "groot": true, "zijde": 384, "groei": 0, "ellips": [800, 41, 1000, 245]},
   {"naam": "schoorsteen", "soort": "weg", "groot": true, "punt": [695,215], "veelhoek": [[650,150],[668,100],[715,60],[760,10],[788,0],[788,85],[760,115],[725,150],[736,190],[736,270],[690,262],[655,248],[650,190]]},
   {"naam": "raam-zolder", "soort": "donker", "groep": "raam", "veelhoek": [[268,305],[314,299],[315,371],[269,378]]},

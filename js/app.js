@@ -23,7 +23,10 @@ function klok() {
   }
   klokStart = !document.hidden && !$('spelscherm').hidden ? nu : 0;
 }
-document.addEventListener('visibilitychange', () => { klok(); bewaar(); });
+document.addEventListener('visibilitychange', () => {
+  klok(); bewaar();
+  if (!document.hidden && !$('startscherm').hidden) zoekUpdate();
+});
 addEventListener('pagehide', () => { klok(); bewaar(); });
 
 /* ---------- geluid ---------- */
@@ -100,6 +103,15 @@ function start() {
   $('start-sterren').textContent = '★ ' + staat.sterren;
   ranglijst();
   toon('startscherm');
+  zoekUpdate();
+}
+
+// Staat er online een andere versie, dan verschijnt de knop "Nieuwe versie".
+function zoekUpdate() {
+  $('versie').textContent = 'versie ' + CONFIG.versie;
+  fetch('versie.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json())
+    .then(v => { $('nieuwe-versie').hidden = v.versie === CONFIG.versie; })
+    .catch(() => { /* geen internet */ });
 }
 
 // Maakt beide tekeningen zo groot als past, zonder bijsnijden.
@@ -241,6 +253,7 @@ $('naam-klaar').onclick = () => {
   start();
 };
 $('spelen').onclick = speel;
+$('nieuwe-versie').onclick = () => location.reload();
 $('opnieuw').onclick = speel;
 $('stoppen').onclick = () => {
   klok();

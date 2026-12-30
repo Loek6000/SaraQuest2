@@ -11,6 +11,8 @@ import numpy as np
 import onnxruntime as ort
 from PIL import Image, ImageDraw, ImageFilter
 
+import naam
+
 ROOT = Path(__file__).resolve().parent.parent
 NAAM = sys.argv[1]
 MAP = ROOT / "illustraties" / NAAM
@@ -126,12 +128,14 @@ def paarse_lucht(beeld):
     return Image.fromarray(np.clip(a + (paars - a) * gewicht, 0, 255).astype(np.uint8))
 
 
-origineel = Image.open(MAP / "origineel.webp").convert("RGB")
+# basis.webp is de tekening zonder naam; origineel.webp (met naam) wordt hier gemaakt.
+origineel = Image.open(MAP / "basis.webp").convert("RGB")
 leeg = origineel.copy()
 delen = json.loads((ROOT / "gereedschap" / "maskers" / f"{NAAM}.json").read_text("utf-8"))
 kleuren = {"dak": dakpannen, "lucht": paarse_lucht}
 extra_platen = {}
 punten = []
+namen = []
 
 for deel in delen:
     if "ellips" in deel:
@@ -147,6 +151,9 @@ for deel in delen:
         plaat.paste(kleuren[soort](origineel), (0, 0),
                     masker_van(veelhoek, origineel.size, 0).filter(ImageFilter.GaussianBlur(1.5)))
         extra_platen[bron] = plaat
+    elif soort == "naam":
+        bron = "basis.webp"
+        namen.append(deel)
     elif soort == "boom-rechts":
         bron = "boom-rechts.webp"  # eigen bestand: het vlak raakt dat van de maan
         extra_platen[bron] = boom_rechts(origineel)
@@ -164,8 +171,11 @@ for deel in delen:
     punten.append(punt)
     print("klaar:", deel["naam"], flush=True)
 
-leeg.save(MAP / "leeg.webp", quality=95, method=6)
-for bestand, plaat in extra_platen.items():
+# De naam komt op alle platen, behalve op basis.webp.
+platen = {"origineel.webp": origineel, "leeg.webp": leeg, **extra_platen}
+for deel in namen:
+    platen = {bestand: naam.schrijf(plaat, deel) for bestand, plaat in platen.items()}
+for bestand, plaat in platen.items():
     plaat.save(MAP / bestand, quality=95, method=6)
 (MAP / "punten.json").write_text(json.dumps(
     {"breedte": origineel.width, "hoogte": origineel.height, "onderdelen": punten},
@@ -178,7 +188,7 @@ controle.mkdir(parents=True, exist_ok=True)
 
 def toon(punt):
     m = masker_van(punt["veelhoek"], origineel.size, 7)
-    uit = origineel.copy()
+    uit = platen["origineel.webp"].copy()
     uit.paste(Image.open(MAP / punt["bron"]).convert("RGB"), (0, 0), m)
     return uit
 

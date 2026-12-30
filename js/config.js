@@ -1,5 +1,6 @@
 // Instelbare waarden.
 const CONFIG = {
+  versie: '1.1',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   verschillenPerRonde: 4,
   kansOpVijf: 0.15,        // heel soms een verschil meer
