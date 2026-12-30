@@ -108,11 +108,17 @@ function start() {
   zoekUpdate();
 }
 
-// Staat er online een andere versie, dan verschijnt de knop "Nieuwe versie".
+// Staat er online een andere versie, dan komt er een melding over het scherm heen.
+// Na "Later" blijft de knop "Nieuwe versie" staan en komt de melding na vijf minuten terug.
+let uitgesteldTot = 0;
 function zoekUpdate() {
   $('versie').textContent = 'versie ' + CONFIG.versie;
   fetch('versie.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json())
-    .then(v => { for (const knop of document.querySelectorAll('.nieuwe-versie')) knop.hidden = v.versie === CONFIG.versie; })
+    .then(v => {
+      const oud = v.versie !== CONFIG.versie;
+      for (const knop of document.querySelectorAll('.nieuwe-versie')) knop.hidden = !oud;
+      $('update-melding').hidden = !oud || Date.now() < uitgesteldTot;
+    })
     .catch(() => { /* geen internet */ });
 }
 
@@ -351,9 +357,12 @@ $('stem').onclick = () => {
   if (staat.stem) Spraak.zeg('Stem aan', true);
   else Spraak.stil();
 };
-for (const knop of document.querySelectorAll('.nieuwe-versie')) knop.onclick = () => { klok(); bewaar(); location.reload(); };
+const vernieuw = () => { klok(); bewaar(); location.reload(); };
+for (const knop of document.querySelectorAll('.nieuwe-versie')) knop.onclick = vernieuw;
+$('update-nu').onclick = vernieuw;
+$('update-later').onclick = () => { uitgesteldTot = Date.now() + 300000; $('update-melding').hidden = true; };
 // Ook als ze lang doorspeelt of het spel open laat staan.
-setInterval(() => { if (!document.hidden) zoekUpdate(); }, 60000);
+setInterval(() => { if (!document.hidden) zoekUpdate(); }, 20000);
 $('opnieuw').onclick = start;
 $('stoppen').onclick = () => {
   Hartje.weg();
