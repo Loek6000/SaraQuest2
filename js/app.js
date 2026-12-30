@@ -158,6 +158,8 @@ function ververs() {
   const r = staat.ronde;
   Verschillen.teken(plaat, r, boven, onder, hint);
   $('score').textContent = 'Score ' + staat.score;
+  const nog = r.weg.length - r.gevonden.length;
+  $('nog').textContent = nog ? 'Nog ' + nog + ' te vinden' : 'Klaar!';
   $('gevonden').textContent = '✔'.repeat(r.gevonden.length) + '○'.repeat(r.weg.length - r.gevonden.length);
   $('credits').textContent = '●'.repeat(staat.credits) + '○'.repeat(Math.max(CONFIG.credits - staat.credits, 0));
   const over = Math.max(CONFIG.hintsPerSpel - staat.hintsGebruikt, 0);

@@ -119,6 +119,26 @@ def dakpannen(beeld):
     return Image.fromarray(np.clip(rood, 0, 255).astype(np.uint8))
 
 
+# Paaltjes van het hekje (links, rechts, boven, onder) en hun kleur.
+PAALTJES = [((281, 301, 608, 716), (214, 52, 52)), ((303, 316, 620, 717), (244, 196, 40)),
+            ((321, 335, 613, 715), (52, 112, 208)), ((340, 353, 609, 713), (232, 92, 150)),
+            ((359, 372, 611, 711), (240, 130, 36)), ((376, 388, 614, 709), (40, 170, 178)),
+            ((391, 401, 619, 708), (146, 86, 190)), ((398, 417, 605, 708), (214, 52, 52))]
+
+
+def bont_hekje(beeld):
+    """Verft elk paaltje in een eigen kleur; lijnen en houtnerf blijven, de struiken niet meegeverfd."""
+    a = np.asarray(beeld, np.float32)
+    helder = a @ np.array([0.3, 0.59, 0.11], np.float32)
+    hout = (a[..., 0] > a[..., 1] * 1.08) & (helder > 45)
+    uit = a.copy()
+    for (x0, x1, y0, y1), kleur in PAALTJES:
+        vlak = hout[y0:y1, x0:x1]
+        licht = (helder[y0:y1, x0:x1] / 110).clip(0, 1.35)[..., None]
+        uit[y0:y1, x0:x1][vlak] = (np.array(kleur, np.float32) * licht).clip(0, 255)[vlak]
+    return Image.fromarray(uit.astype(np.uint8))
+
+
 def paarse_lucht(beeld):
     """Alleen de blauwe beeldpunten worden zacht paars; maan, sterren en bomen blijven."""
     a = np.asarray(beeld, np.float32)
@@ -173,6 +193,9 @@ for deel in delen:
 
 # De naam komt op alle platen, behalve op basis.webp.
 platen = {"origineel.webp": origineel, "leeg.webp": leeg, **extra_platen}
+# Het bonte hekje (01-huis); op leeg.webp is het juist weg.
+if NAAM == "01-huis":
+    platen = {bestand: plaat if bestand == "leeg.webp" else bont_hekje(plaat) for bestand, plaat in platen.items()}
 for deel in namen:
     platen = {bestand: naam.schrijf(plaat, deel) for bestand, plaat in platen.items()}
 for bestand, plaat in platen.items():

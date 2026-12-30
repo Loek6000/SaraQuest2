@@ -54,6 +54,18 @@ button:disabled { opacity: .4; }
 }
 canvas { display: block; border-radius: 8px; touch-action: none; }
 .knoppen #hint { margin-right: 6px; }
+#nog { flex: none; align-self: flex-start; font-size: 28px; font-weight: bold; color: #ffe08a; padding: 2px 8px 4px; }
+
+/* Rustig golvend rood achter het spel; alleen verschuiven, dat is licht voor een oude tablet. */
+#spelscherm { isolation: isolate; }
+#golven { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+#golven i { position: absolute; left: 0; width: calc(100% + 600px); height: 100%;
+  background-repeat: repeat-x; background-size: 600px 100%; animation: golf 16s linear infinite; }
+#golven i:nth-child(1) { top: 8%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 8 Q150 0 300 8 T600 8 V100 H0 Z' fill='%23c0184f' fill-opacity='.45'/%3E%3C/svg%3E"); }
+#golven i:nth-child(2) { top: 45%; animation-duration: 11s; animation-direction: reverse; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q150 14 300 7 T600 7 V100 H0 Z' fill='%23e0245e' fill-opacity='.38'/%3E%3C/svg%3E"); }
+#golven i:nth-child(3) { top: 76%; animation-duration: 8s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 9 Q150 -1 300 9 T600 9 V100 H0 Z' fill='%23ff4f8b' fill-opacity='.32'/%3E%3C/svg%3E"); }
+@keyframes golf { from { transform: translateX(-600px); } to { transform: translateX(0); } }
+
 #strook { flex: none; padding-top: 4px; }
 .regel { display: flex; justify-content: space-between; align-items: center; min-height: 34px; margin-bottom: 4px; }
 #score { font-size: 36px; font-weight: bold; color: #ffe08a; transform-origin: left bottom; }
