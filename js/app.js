@@ -322,6 +322,19 @@ $('test-andere').onclick = () => toonTest(test.nr);
 $('test-alles').onclick = () => toonTest(test.nr, !test.alles);
 $('test-stop').onclick = stopTest;
 
+// Haalde de telefoon bij het openen ongemerkt een nieuwe versie op, dan wordt dat ook gemeld.
+function meldBijgewerkt() {
+  let vorige = null;
+  try {
+    vorige = localStorage.getItem('saraquest.versie');
+    localStorage.setItem('saraquest.versie', CONFIG.versie);
+  } catch (e) { return; }
+  if (vorige === CONFIG.versie || !staat.naam) return;
+  $('bijgewerkt-versie').textContent = 'Nu versie ' + CONFIG.versie;
+  $('bijgewerkt-melding').hidden = false;
+}
+$('bijgewerkt-ok').onclick = () => { $('bijgewerkt-melding').hidden = true; };
+
 /* ---------- knoppen ---------- */
 boven.addEventListener('pointerdown', tik);
 onder.addEventListener('pointerdown', tik);
@@ -401,6 +414,6 @@ for (let i = 0; i < 28; i++) {
 
 fetch('illustraties/manifest.json?v=' + CONFIG.versie).then(r => r.json()).then(m => {
   illustraties = m.illustraties;   // volgorde van toevoegen: nieuwe komen achteraan
-  return Luisteren.laad().then(start);
+  return Luisteren.laad().then(start).then(meldBijgewerkt);
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

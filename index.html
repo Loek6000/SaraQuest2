@@ -7,7 +7,7 @@
 <title>SaraQuest</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-192.png">
-<link rel="stylesheet" href="css/stijl.css?v=3.0">
+<link rel="stylesheet" href="css/stijl.css?v=3.1">
 </head>
 <body>
 
@@ -110,7 +110,7 @@
   <div class="knoppen"><button id="opnieuw" class="groot">↻ Opnieuw</button></div>
 </section>
 
-<div id="update-melding" role="dialog" aria-label="Nieuwe versie" hidden>
+<div id="update-melding" class="melding-venster" role="dialog" aria-label="Nieuwe versie" hidden>
   <div>
     <h2>Er is een nieuwe versie!</h2>
     <button id="update-nu" class="groot">Nu vernieuwen</button>
@@ -118,14 +118,22 @@
   </div>
 </div>
 
-<script src="js/config.js?v=3.0"></script>
-<script src="js/opslag.js?v=3.0"></script>
-<script src="js/naam.js?v=3.0"></script>
-<script src="js/spellen/verschillen.js?v=3.0"></script>
-<script src="js/spraak.js?v=3.0"></script>
-<script src="js/hartje.js?v=3.0"></script>
-<script src="js/app.js?v=3.0"></script>
-<script src="js/spellen/luisteren.js?v=3.0"></script>
-<script src="js/spellen/sommen.js?v=3.0"></script>
+<div id="bijgewerkt-melding" class="melding-venster" role="dialog" aria-label="Bijgewerkt" hidden>
+  <div>
+    <h2>Het spel is bijgewerkt!</h2>
+    <p id="bijgewerkt-versie"></p>
+    <button id="bijgewerkt-ok" class="groot">Verder</button>
+  </div>
+</div>
+
+<script src="js/config.js?v=3.1"></script>
+<script src="js/opslag.js?v=3.1"></script>
+<script src="js/naam.js?v=3.1"></script>
+<script src="js/spellen/verschillen.js?v=3.1"></script>
+<script src="js/spraak.js?v=3.1"></script>
+<script src="js/hartje.js?v=3.1"></script>
+<script src="js/app.js?v=3.1"></script>
+<script src="js/spellen/luisteren.js?v=3.1"></script>
+<script src="js/spellen/sommen.js?v=3.1"></script>
 </body>
 </html>
