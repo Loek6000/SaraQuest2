@@ -2,14 +2,19 @@
 const KAST = 'saraquest';
 const BESTANDEN = ['./', 'index.html', 'css/stijl.css', 'js/config.js', 'js/opslag.js', 'js/app.js', 'js/hartje.js', 'js/spraak.js',
   'js/spellen/verschillen.js', 'manifest.webmanifest', 'iconen/icoon-192.png', 'iconen/icoon-512.png',
-  'illustraties/manifest.json', 'illustraties/01-huis/origineel.webp',
+  'illustraties/manifest.json', 'geluid/lijst.json', 'illustraties/01-huis/origineel.webp',
   'illustraties/01-huis/basis.webp',
   'illustraties/01-huis/leeg.webp',
   'illustraties/01-huis/dak.webp', 'illustraties/01-huis/boom-rechts.webp', 'illustraties/01-huis/lucht.webp', 'illustraties/01-huis/punten.json'];
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(KAST).then(k => k.addAll(BESTANDEN.map(b => new Request(b, { cache: 'reload' })))).then(() => self.skipWaiting()));
-});
+async function bewaarAlles() {
+  const geluiden = await (await fetch('geluid/lijst.json', { cache: 'reload' })).json();
+  const alles = BESTANDEN.concat(geluiden.map(g => 'geluid/' + g));
+  const kast = await caches.open(KAST);
+  await kast.addAll(alles.map(b => new Request(b, { cache: 'reload' })));
+}
+
+self.addEventListener('install', e => e.waitUntil(bewaarAlles().then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;

@@ -293,7 +293,7 @@ $('stem').onclick = () => {
   bewaar();
   toonStem();
   if (staat.stem) Spraak.zeg('Stem aan', true);
-  else if (window.speechSynthesis) speechSynthesis.cancel();
+  else Spraak.stil();
 };
 $('nieuwe-versie').onclick = () => location.reload();
 $('opnieuw').onclick = speel;

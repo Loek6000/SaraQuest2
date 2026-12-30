@@ -1,16 +1,40 @@
-// Woorden hardop, met de ingebouwde stem van het toestel. Zonder stem gaat het spel gewoon door.
+// Woorden hardop, met vooraf gemaakte geluidsbestandjes (gereedschap/stem.py).
 const Spraak = {
-  zak: [], laatste: '',
+  zak: [], laatste: '', rij: [], klaar: {}, bezig: false,
+  audio: new Audio(),
+
+  bestand(tekst) { return tekst.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') + '.mp3'; },
+
+  // Alles vooraf ophalen: dan klinkt het meteen, ook zonder internet.
+  laad() {
+    fetch('geluid/lijst.json?v=' + CONFIG.versie).then(r => r.json()).then(namen => namen.forEach(n =>
+      fetch('geluid/' + n + '?v=' + CONFIG.versie).then(r => r.ok && r.blob())
+        .then(b => { if (b) this.klaar[n] = URL.createObjectURL(b); })
+        .catch(() => { /* dan zonder dit woord */ })
+    )).catch(() => { /* zonder stem verder */ });
+  },
 
   zeg(tekst, afbreken) {
-    if (!window.speechSynthesis || !staat.stem) return;
-    if (afbreken) speechSynthesis.cancel();     // bij snel tikken niet achterlopen
-    const u = new SpeechSynthesisUtterance(tekst);
-    u.lang = 'nl-NL';
-    u.rate = .9;
-    const stem = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-') === 'nl-NL');
-    if (stem) u.voice = stem;
-    speechSynthesis.speak(u);
+    if (!staat.stem) return;
+    if (afbreken) this.stil();                  // bij snel tikken niet achterlopen
+    const url = this.klaar[this.bestand(tekst)];
+    if (!url) return;
+    this.rij.push(url);
+    if (!this.bezig) this.volgende();
+  },
+
+  volgende() {
+    const url = this.rij.shift();
+    this.bezig = !!url;
+    if (!url) return;
+    this.audio.src = url;
+    this.audio.play().catch(e => { if (e.name !== 'AbortError') this.bezig = false; });
+  },
+
+  stil() {
+    this.rij = [];
+    this.bezig = false;
+    this.audio.pause();
   },
 
   // Elke keer een ander compliment; pas als ze allemaal geweest zijn, beginnen ze opnieuw.
@@ -23,4 +47,5 @@ const Spraak = {
     return this.laatste;
   }
 };
-if (window.speechSynthesis) speechSynthesis.getVoices();   // alvast laden
+Spraak.audio.onended = () => Spraak.volgende();
+Spraak.laad();
