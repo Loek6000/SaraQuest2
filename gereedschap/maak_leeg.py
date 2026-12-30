@@ -154,6 +154,13 @@ kleuren = {"dak": dakpannen, "lucht": paarse_lucht}
 extra_platen = {}
 punten = []
 
+# Wat al in de brontekening staat en weg moet (een ingeschilderde naam), gaat er eerst uit.
+for deel in [d for d in delen if d["soort"] == "wis"]:
+    hard = masker_van(deel["veelhoek"], origineel.size, 3)
+    origineel.paste(verwijder(origineel, hard, deel.get("zijde")), (0, 0), hard.filter(ImageFilter.GaussianBlur(2)))
+    leeg = origineel.copy()
+delen = [d for d in delen if d["soort"] != "wis"]
+
 for deel in delen:
     if "ellips" in deel:
         x0, y0, x1, y1 = deel.pop("ellips")
@@ -168,8 +175,8 @@ for deel in delen:
         plaat.paste(kleuren[soort](origineel), (0, 0),
                     masker_van(veelhoek, origineel.size, 0).filter(ImageFilter.GaussianBlur(1.5)))
         extra_platen[bron] = plaat
-    elif soort == "naam":
-        bron = None  # het spel tekent de naam van de speler er zelf op
+    elif soort in ("naam", "erbij"):
+        bron = None  # het spel tekent dit zelf: de naam van de speler of iets extra's
     elif soort == "boom-rechts":
         bron = "boom-rechts.webp"  # eigen bestand: het vlak raakt dat van de maan
         extra_platen[bron] = boom_rechts(origineel)

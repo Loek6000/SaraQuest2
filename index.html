@@ -7,7 +7,7 @@
 <title>SaraQuest</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-192.png">
-<link rel="stylesheet" href="css/stijl.css?v=2.4">
+<link rel="stylesheet" href="css/stijl.css?v=2.5">
 </head>
 <body>
 
@@ -31,6 +31,7 @@
   <div class="knoppen"><button id="spelen" class="groot">▶ Spelen</button><button id="nieuwe-versie" class="groot stil nieuwe-versie" hidden>Nieuwe versie</button></div>
   <div id="voet"><button id="stem" class="stil"></button><button id="andere-speler" class="stil">Andere speler</button></div>
   <p id="versie"></p>
+  <button id="test-knop" class="stil" hidden>Plaatjes bekijken (test)</button>
 </section>
 
 <section id="spelscherm" class="scherm" hidden>
@@ -40,6 +41,16 @@
   <div id="tekeningen">
     <canvas id="boven" width="1152" height="864"></canvas>
     <canvas id="onder" width="1152" height="864"></canvas>
+  </div>
+  <div id="teststrook" hidden>
+    <p id="test-info"></p>
+    <div class="knoppen">
+      <button id="test-vorige" class="groot">◀</button>
+      <button id="test-andere" class="stil">Andere</button>
+      <button id="test-alles" class="stil">Alles</button>
+      <button id="test-volgende" class="groot">▶</button>
+    </div>
+    <div class="knoppen"><button id="test-stop" class="stil">Stoppen met testen</button></div>
   </div>
   <div id="strook">
     <div class="regel">
@@ -63,12 +74,12 @@
   <div class="knoppen"><button id="opnieuw" class="groot">↻ Opnieuw</button></div>
 </section>
 
-<script src="js/config.js?v=2.4"></script>
-<script src="js/opslag.js?v=2.4"></script>
-<script src="js/naam.js?v=2.4"></script>
-<script src="js/spellen/verschillen.js?v=2.4"></script>
-<script src="js/spraak.js?v=2.4"></script>
-<script src="js/hartje.js?v=2.4"></script>
-<script src="js/app.js?v=2.4"></script>
+<script src="js/config.js?v=2.5"></script>
+<script src="js/opslag.js?v=2.5"></script>
+<script src="js/naam.js?v=2.5"></script>
+<script src="js/spellen/verschillen.js?v=2.5"></script>
+<script src="js/spraak.js?v=2.5"></script>
+<script src="js/hartje.js?v=2.5"></script>
+<script src="js/app.js?v=2.5"></script>
 </body>
 </html>

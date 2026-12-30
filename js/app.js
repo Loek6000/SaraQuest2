@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 const boven = $('boven'), onder = $('onder');
 let staat = Opslag.laad();
 let illustraties = [], plaat = null, hint = null, laatsteTik = 0, laatsteX = 0, laatsteY = 0, klokStart = 0;
+let test = null;                 // testmodus: door de tekeningen bladeren zonder te spelen
 
 const bewaar = () => Opslag.bewaar(staat);
 // Het spel is afgelopen: geen kansen meer, of de laatste hint is gebruikt en opgevolgd.
@@ -21,7 +22,7 @@ function klok() {
     staat.ronde.tijd += s;
     staat.ronde.sinds += s;
   }
-  klokStart = !document.hidden && !$('spelscherm').hidden ? nu : 0;
+  klokStart = !document.hidden && !$('spelscherm').hidden && !test ? nu : 0;
 }
 document.addEventListener('visibilitychange', () => {
   klok(); bewaar();
@@ -182,7 +183,7 @@ function tik(e) {
   e.preventDefault();
   const r = staat.ronde, nu = performance.now();
   // Twee aanrakingen tegelijk of vlak na elkaar tellen als één tik.
-  if (!e.isPrimary || !r || r.klaar || op() || nu - laatsteTik < CONFIG.tikRustMs) return;
+  if (test || !e.isPrimary || !r || r.klaar || op() || nu - laatsteTik < CONFIG.tikRustMs) return;
   // Dubbeltikken op dezelfde plek kost geen tweede kans; elders tikken mag meteen.
   if (nu - laatsteTik < CONFIG.dubbelTikMs && Math.hypot(e.clientX - laatsteX, e.clientY - laatsteY) < 30) return;
   laatsteTik = nu;
@@ -270,6 +271,45 @@ function einde() {
   ranglijst(nieuw);
   toon('eindscherm');
 }
+
+/* ---------- testmodus ---------- */
+// Aan of uit: drie keer op het versienummer tikken.
+let versieTikken = [];
+$('versie').onclick = () => {
+  versieTikken = versieTikken.filter(t => performance.now() - t < 1500).concat(performance.now());
+  if (versieTikken.length < 3) return;
+  versieTikken = [];
+  $('test-knop').hidden = !$('test-knop').hidden;
+};
+async function toonTest(nr, alles) {
+  const id = illustraties[(nr + illustraties.length) % illustraties.length];
+  plaat = await Verschillen.laad(id);
+  const delen = plaat.punten.onderdelen;
+  const weg = alles ? delen.map(d => d.naam) : Verschillen.kies(delen, [], CONFIG.verschillenPerRonde);
+  test = { nr: illustraties.indexOf(id), alles: !!alles };
+  toon('spelscherm');
+  $('strook').hidden = true;
+  $('teststrook').hidden = false;
+  $('nog').textContent = 'Test: plaatje ' + (test.nr + 1) + ' van ' + illustraties.length;
+  $('test-info').textContent = alles ? 'Alle ' + weg.length + ' dingen zijn onderaan weg.' : 'Weg: ' + weg.join(', ');
+  $('test-alles').textContent = alles ? 'Gewoon' : 'Alles';
+  // Groene ringen om de verschillen; bij "Alles" zonder ringen, om de lege plekken goed te zien.
+  Verschillen.teken(plaat, { weg, gevonden: alles ? [] : weg }, boven, onder, staat.naam);
+  pasMaat();
+}
+function stopTest() {
+  test = null;
+  $('strook').hidden = false;
+  $('teststrook').hidden = true;
+  plaat = null;
+  start();
+}
+$('test-knop').onclick = () => toonTest(illustraties.length - 1);
+$('test-volgende').onclick = () => toonTest(test.nr + 1);
+$('test-vorige').onclick = () => toonTest(test.nr - 1);
+$('test-andere').onclick = () => toonTest(test.nr);
+$('test-alles').onclick = () => toonTest(test.nr, !test.alles);
+$('test-stop').onclick = stopTest;
 
 /* ---------- knoppen ---------- */
 boven.addEventListener('pointerdown', tik);
