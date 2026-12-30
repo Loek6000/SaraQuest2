@@ -185,7 +185,7 @@ for deel in delen:
     xs, ys = [p[0] for p in veelhoek], [p[1] for p in veelhoek]
     punt = {"naam": deel["naam"], "x": min(xs), "y": min(ys),
             "b": max(xs) - min(xs), "h": max(ys) - min(ys), "bron": bron, "veelhoek": veelhoek}
-    for extra in ("punt", "groep", "groot", "vlak", "niet_samen"):
+    for extra in ("woord", "punt", "groep", "groot", "vlak", "niet_samen"):
         if extra in deel:
             punt[extra] = deel[extra]
     punten.append(punt)

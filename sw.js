@@ -1,6 +1,6 @@
 // Werkt zonder internet: eerst het net proberen, anders de bewaarde kopie.
 const KAST = 'saraquest';
-const BESTANDEN = ['./', 'index.html', 'css/stijl.css', 'js/config.js', 'js/opslag.js', 'js/app.js', 'js/hartje.js',
+const BESTANDEN = ['./', 'index.html', 'css/stijl.css', 'js/config.js', 'js/opslag.js', 'js/app.js', 'js/hartje.js', 'js/spraak.js',
   'js/spellen/verschillen.js', 'manifest.webmanifest', 'iconen/icoon-192.png', 'iconen/icoon-512.png',
   'illustraties/manifest.json', 'illustraties/01-huis/origineel.webp',
   'illustraties/01-huis/basis.webp',

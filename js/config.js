@@ -1,7 +1,9 @@
 // Instelbare waarden.
 const CONFIG = {
-  compliment: 'Goed gedaan, Yvonne!',
-  versie: '1.7',            // bij elke update ophogen, ook in versie.json
+  complimenten: ['Goed gedaan, Yvonne!', 'Super, Yvonne!', 'Heel goed, Yvonne!', 'Knap hoor, Yvonne!',
+    'Geweldig, Yvonne!', 'Fantastisch, Yvonne!', 'Top, Yvonne!', 'Wat goed van jou, Yvonne!',
+    'Prachtig, Yvonne!', 'Bravo, Yvonne!', 'Je bent een kei, Yvonne!', 'Mooi zo, Yvonne!'],
+  versie: '1.8',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)

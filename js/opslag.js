@@ -5,6 +5,7 @@ const Opslag = {
     return {
       naam: '', score: 0, credits: CONFIG.credits, sterren: 0, ranglijst: [],
       volgende: 0,        // plek in de reeks illustraties
+      stem: true,         // woorden en complimenten hardop
       gezien: [],         // wat al eens voorgeschoteld is; nieuw gaat voor
       ronde: null,        // lopende puzzel
       gebruikt: {},       // per illustratie: eerder gekozen combinaties

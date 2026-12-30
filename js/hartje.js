@@ -1,6 +1,6 @@
 // Beloning na een opgeloste puzzel: een toverstokje tekent een hart met straaltjes en lichtjes.
 const Hartje = {
-  toon(duur) {
+  toon(duur, tekst) {
     this.weg();
     const c = document.createElement('canvas');
     c.id = 'hartje';
@@ -105,22 +105,22 @@ const Hartje = {
         ster(x, y, s * 3.6, 'rgba(255, 224, 138, .55)', nu / 200);
         ster(x, y, s * 2.4, '#fff7c2', -nu / 150);
       }
-      this.lint(g, mx, my - s * 2, vak.width, Math.min(t * 12, 1)); // bovenop, altijd leesbaar
+      this.lint(g, tekst, mx, my - s * 2, vak.width, Math.min(t * 12, 1)); // bovenop, altijd leesbaar
       requestAnimationFrame(beeld);
     };
     requestAnimationFrame(beeld);
   },
 
   // Lint met het compliment dwars over het hart; staat er meteen en blijft tot het eind.
-  lint(g, x, y, ruimte, op) {
+  lint(g, tekst, x, y, ruimte, op) {
     g.save();
     g.translate(x, y);
     g.scale(.7 + op * .3, .7 + op * .3);
     g.rotate(-.05);
     g.font = 'bold 34px Georgia, "Noto Serif", serif';
-    const past = Math.min(1, (ruimte - 92) / g.measureText(CONFIG.compliment).width);
+    const past = Math.min(1, (ruimte - 92) / g.measureText(tekst).width);
     g.font = `bold ${Math.floor(34 * past)}px Georgia, "Noto Serif", serif`;
-    const b = g.measureText(CONFIG.compliment).width / 2 + 18, h = 34;
+    const b = g.measureText(tekst).width / 2 + 18, h = 34;
     for (const kant of [-1, 1]) {            // de uiteinden van het lint
       g.beginPath();
       [[b - 6, -h + 14], [b + 24, -h + 14], [b + 12, 14], [b + 24, h + 14], [b - 6, h + 14]]
@@ -134,7 +134,7 @@ const Hartje = {
     g.strokeRect(-b + 5, -h + 5, b * 2 - 10, h * 2 - 10);
     g.fillStyle = '#8a0030';
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(CONFIG.compliment, 0, 2);
+    g.fillText(tekst, 0, 2);
     g.restore();
   },
 

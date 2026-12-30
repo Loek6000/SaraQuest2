@@ -102,6 +102,7 @@ function start() {
   $('start-beste').textContent = Math.max(staat.score, ...staat.ranglijst.map(r => r.score));
   $('start-sterren').textContent = '★ ' + staat.sterren;
   ranglijst();
+  toonStem();
   toon('startscherm');
   zoekUpdate();
 }
@@ -199,7 +200,9 @@ function tik(e) {
     r.gevonden.push(uit.naam);
     r.sinds = 0;
     if (hint === uit.naam) hint = r.hint = null;
-    $('melding').textContent = (snel ? 'Snel! ' : 'Goed! ') + '+' + punten;
+    const woord = Verschillen.deel(plaat, uit.naam).woord;
+    Spraak.zeg(woord, true);
+    $('melding').textContent = woord[0].toUpperCase() + woord.slice(1) + '! +' + punten;
     uitbarsting(e.clientX, e.clientY);
     toontje([660, 880]);
     vierScore(snel ? snel[1] : 0);
@@ -232,7 +235,9 @@ function klaar() {
 // of als het spel afgelopen is (dan komt het eindscherm).
 function straksVerder() {
   const r = staat.ronde;
-  Hartje.toon(CONFIG.doorNaMs);
+  const tekst = Spraak.compliment();
+  Hartje.toon(CONFIG.doorNaMs, tekst);
+  Spraak.zeg(tekst);
   setTimeout(() => {
     if (staat.ronde !== r || $('spelscherm').hidden || op()) return;
     staat.volgende++;
@@ -279,6 +284,17 @@ $('naam-klaar').onclick = () => {
   start();
 };
 $('spelen').onclick = speel;
+function toonStem() {
+  $('stem').textContent = staat.stem ? '🔊 Stem aan' : '🔇 Stem uit';
+  $('stem').setAttribute('aria-pressed', staat.stem);
+}
+$('stem').onclick = () => {
+  staat.stem = !staat.stem;
+  bewaar();
+  toonStem();
+  if (staat.stem) Spraak.zeg('Stem aan', true);
+  else if (window.speechSynthesis) speechSynthesis.cancel();
+};
 $('nieuwe-versie').onclick = () => location.reload();
 $('opnieuw').onclick = speel;
 $('stoppen').onclick = () => {
@@ -295,6 +311,7 @@ $('hint').onclick = () => {
   const open = r.weg.filter(n => !r.gevonden.includes(n));
   hint = open[Math.floor(Math.random() * open.length)];
   r.hint = hint;
+  Spraak.zeg(Verschillen.deel(plaat, hint).woord, true);
   staat.hintsGebruikt++;
   r.hints++;
   bewaar();
