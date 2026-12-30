@@ -9,9 +9,9 @@ const Verschillen = {
       img.src = map + src + '?v=' + CONFIG.versie;
     });
     const punten = await fetch(map + 'punten.json?v=' + CONFIG.versie).then(r => r.json());
-    const namen = ['origineel.webp', ...new Set(punten.onderdelen.map(o => o.bron))];
+    const namen = ['origineel.webp', ...new Set(punten.onderdelen.map(o => o.bron).filter(Boolean))];
     const beelden = {};
-    await Promise.all(namen.map(async n => { beelden[n] = await beeld(n); }));
+    await Promise.all([Naam.laad(), ...namen.map(async n => { beelden[n] = await beeld(n); })]);
     return { id, beelden, punten };
   },
 
@@ -58,8 +58,16 @@ const Verschillen = {
       los.height = plaat.punten.hoogte;
       const c = los.getContext('2d');
       this.pad(c, d.veelhoek);
-      c.lineWidth = 14; c.lineJoin = 'round';
+      c.lineWidth = d.rand ? d.rand * 2 + 8 : 14; c.lineJoin = 'round';
       c.fill(); c.stroke();
+      if (d.rand) {                 // niets wegnemen van het voorwerp ernaast
+        c.globalCompositeOperation = 'destination-out';
+        for (const ander of plaat.punten.onderdelen) {
+          if (ander === d || ander.ontwerp || ander.vlak) continue;
+          this.pad(c, ander.veelhoek);
+          c.fill();
+        }
+      }
       c.globalCompositeOperation = 'source-in';
       c.drawImage(plaat.beelden[d.bron], 0, 0);
       plaat.stukjes[d.naam] = los;
@@ -67,12 +75,19 @@ const Verschillen = {
     return plaat.stukjes[d.naam];
   },
 
-  teken(plaat, ronde, boven, onder, hint, fase) {
+  teken(plaat, ronde, boven, onder, speler, hint, fase) {
     for (const canvas of [boven, onder]) {
       const c = canvas.getContext('2d');
       c.drawImage(plaat.beelden['origineel.webp'], 0, 0);
       if (canvas === onder) {
-        for (const naam of ronde.weg) c.drawImage(this.stukje(plaat, this.deel(plaat, naam)), 0, 0);
+        for (const naam of ronde.weg) {
+          const d = this.deel(plaat, naam);
+          if (!d.ontwerp) c.drawImage(this.stukje(plaat, d), 0, 0);
+        }
+      }
+      // Het bordje met de naam van de speler; onder ontbreekt het als dat een verschil is.
+      for (const d of plaat.punten.onderdelen) {
+        if (d.ontwerp && (canvas === boven || !ronde.weg.includes(d.naam))) Naam.teken(c, d, speler);
       }
       for (const naam of ronde.gevonden) this.rand(c, this.deel(plaat, naam), '#3ddc62');
       if (hint) {

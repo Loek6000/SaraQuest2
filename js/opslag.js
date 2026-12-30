@@ -3,6 +3,7 @@ const Opslag = {
   SLEUTEL: 'saraquest.v1',
   standaard() {
     return {
+      spelers: {},        // de gegevens van de andere spelers, per naam
       naam: '', score: 0, credits: CONFIG.credits, sterren: 0, ranglijst: [],
       volgende: 0,        // plek in de reeks illustraties
       stem: true,         // woorden en complimenten hardop
@@ -12,6 +13,19 @@ const Opslag = {
       records: {},        // per illustratie: beste tijd in seconden
       hintsGebruikt: 0
     };
+  },
+  // Wat van één speler is; de stem geldt voor iedereen.
+  eigen() { return Object.keys(this.standaard()).filter(k => !['naam', 'spelers', 'stem'].includes(k)); },
+  spelers(staat) { return [staat.naam, ...Object.keys(staat.spelers)].filter(Boolean); },
+  wissel(staat, naam) {
+    const gelijk = n => n.toLowerCase() === naam.toLowerCase();
+    if (staat.naam && gelijk(staat.naam)) return;
+    if (staat.naam) staat.spelers[staat.naam] = Object.fromEntries(this.eigen().map(k => [k, staat[k]]));
+    const bekend = Object.keys(staat.spelers).find(gelijk);
+    const nieuw = this.standaard();
+    Object.assign(staat, Object.fromEntries(this.eigen().map(k => [k, nieuw[k]])), staat.spelers[bekend],
+      { naam: bekend || naam });
+    delete staat.spelers[bekend];
   },
   laad() {
     try {

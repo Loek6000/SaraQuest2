@@ -1,15 +1,24 @@
 // Werkt zonder internet: eerst het net proberen, anders de bewaarde kopie.
 const KAST = 'saraquest';
 const BESTANDEN = ['./', 'index.html', 'css/stijl.css', 'js/config.js', 'js/opslag.js', 'js/app.js', 'js/hartje.js', 'js/spraak.js',
-  'js/spellen/verschillen.js', 'manifest.webmanifest', 'iconen/icoon-192.png', 'iconen/icoon-512.png',
-  'illustraties/manifest.json', 'geluid/lijst.json', 'illustraties/01-huis/origineel.webp',
-  'illustraties/01-huis/basis.webp',
-  'illustraties/01-huis/leeg.webp',
-  'illustraties/01-huis/dak.webp', 'illustraties/01-huis/boom-rechts.webp', 'illustraties/01-huis/lucht.webp', 'illustraties/01-huis/punten.json'];
+  'js/naam.js', 'js/spellen/verschillen.js', 'lettertype/PatrickHand-Regular.ttf', 'manifest.webmanifest',
+  'iconen/icoon-192.png', 'iconen/icoon-512.png', 'illustraties/manifest.json', 'geluid/lijst.json'];
+
+// De plaatjes van elke tekening: wat punten.json noemt.
+async function tekeningen() {
+  const lees = async b => (await fetch(b, { cache: 'reload' })).json();
+  const { illustraties } = await lees('illustraties/manifest.json');
+  const per = await Promise.all(illustraties.map(async id => {
+    const map = 'illustraties/' + id + '/';
+    const platen = (await lees(map + 'punten.json')).onderdelen.map(o => o.bron).filter(Boolean);
+    return ['punten.json', 'origineel.webp', ...new Set(platen)].map(b => map + b);
+  }));
+  return per.flat();
+}
 
 async function bewaarAlles() {
   const geluiden = await (await fetch('geluid/lijst.json', { cache: 'reload' })).json();
-  const alles = BESTANDEN.concat(geluiden.map(g => 'geluid/' + g));
+  const alles = BESTANDEN.concat(await tekeningen(), geluiden.map(g => 'geluid/' + g));
   const kast = await caches.open(KAST);
   await kast.addAll(alles.map(b => new Request(b, { cache: 'reload' })));
 }

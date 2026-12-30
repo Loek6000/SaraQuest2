@@ -9,9 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import onnxruntime as ort
-from PIL import Image, ImageDraw, ImageFilter
-
-import naam
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 NAAM = sys.argv[1]
@@ -148,14 +146,13 @@ def paarse_lucht(beeld):
     return Image.fromarray(np.clip(a + (paars - a) * gewicht, 0, 255).astype(np.uint8))
 
 
-# basis.webp is de tekening zonder naam; origineel.webp (met naam) wordt hier gemaakt.
+# basis.webp is de brontekening zonder naam; het spel tekent de naam zelf.
 origineel = Image.open(MAP / "basis.webp").convert("RGB")
 leeg = origineel.copy()
 delen = json.loads((ROOT / "gereedschap" / "maskers" / f"{NAAM}.json").read_text("utf-8"))
 kleuren = {"dak": dakpannen, "lucht": paarse_lucht}
 extra_platen = {}
 punten = []
-namen = []
 
 for deel in delen:
     if "ellips" in deel:
@@ -172,32 +169,39 @@ for deel in delen:
                     masker_van(veelhoek, origineel.size, 0).filter(ImageFilter.GaussianBlur(1.5)))
         extra_platen[bron] = plaat
     elif soort == "naam":
-        bron = "basis.webp"
-        namen.append(deel)
+        bron = None  # het spel tekent de naam van de speler er zelf op
     elif soort == "boom-rechts":
         bron = "boom-rechts.webp"  # eigen bestand: het vlak raakt dat van de maan
         extra_platen[bron] = boom_rechts(origineel)
     else:
         weg = soort == "weg"
-        hard = masker_van(veelhoek, origineel.size, deel.get("groei", 3 if weg else 0))
+        groei = deel.get("groei", 3 if weg else 0)
+        hard = masker_van(veelhoek, origineel.size, groei)
+        if groei > 3:  # een ruime rand mag niet in het voorwerp ernaast happen
+            for ander in delen:
+                if ander is not deel and ander.get("soort") == "weg" and not ander.get("vlak"):
+                    vorm = ander.get("veelhoek")
+                    if vorm:
+                        hard = ImageChops.subtract(hard, masker_van(vorm, origineel.size, 0))
         bewerkt = verwijder(origineel, hard, deel.get("zijde")) if weg else verdonker(origineel, hard)
         leeg.paste(bewerkt, (0, 0), hard.filter(ImageFilter.GaussianBlur(2 if weg else 1)))
     xs, ys = [p[0] for p in veelhoek], [p[1] for p in veelhoek]
     punt = {"naam": deel["naam"], "x": min(xs), "y": min(ys),
-            "b": max(xs) - min(xs), "h": max(ys) - min(ys), "bron": bron, "veelhoek": veelhoek}
-    for extra in ("woord", "punt", "groep", "groot", "vlak", "niet_samen"):
+            "b": max(xs) - min(xs), "h": max(ys) - min(ys), "veelhoek": veelhoek}
+    if bron:
+        punt["bron"] = bron
+    if deel.get("groei", 0) > 3:
+        punt["rand"] = deel["groei"]  # zo ver buiten de vorm toont het spel de lege plaat
+    for extra in ("woord", "ontwerp", "punt", "groep", "groot", "vlak", "niet_samen"):
         if extra in deel:
             punt[extra] = deel[extra]
     punten.append(punt)
     print("klaar:", deel["naam"], flush=True)
 
-# De naam komt op alle platen, behalve op basis.webp.
 platen = {"origineel.webp": origineel, "leeg.webp": leeg, **extra_platen}
 # Het bonte hekje (01-huis); op leeg.webp is het juist weg.
 if NAAM == "01-huis":
     platen = {bestand: plaat if bestand == "leeg.webp" else bont_hekje(plaat) for bestand, plaat in platen.items()}
-for deel in namen:
-    platen = {bestand: naam.schrijf(plaat, deel) for bestand, plaat in platen.items()}
 for bestand, plaat in platen.items():
     plaat.save(MAP / bestand, quality=95, method=6)
 (MAP / "punten.json").write_text(json.dumps(
@@ -210,9 +214,10 @@ controle.mkdir(parents=True, exist_ok=True)
 
 
 def toon(punt):
-    m = masker_van(punt["veelhoek"], origineel.size, 7)
+    m = masker_van(punt["veelhoek"], origineel.size, punt.get("rand", 3) + 4)
     uit = platen["origineel.webp"].copy()
-    uit.paste(Image.open(MAP / punt["bron"]).convert("RGB"), (0, 0), m)
+    if "bron" in punt:
+        uit.paste(Image.open(MAP / punt["bron"]).convert("RGB"), (0, 0), m)
     return uit
 
 

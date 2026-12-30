@@ -7,7 +7,7 @@
 <title>SaraQuest</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-192.png">
-<link rel="stylesheet" href="css/stijl.css?v=2.0">
+<link rel="stylesheet" href="css/stijl.css?v=2.1">
 </head>
 <body>
 
@@ -16,6 +16,7 @@
 <section id="naamscherm" class="scherm" hidden>
   <h1>Hoe heet je?</h1>
   <input id="naam" type="text" maxlength="20" autocomplete="off" autocapitalize="words">
+  <div id="spelers"></div>
   <div class="knoppen"><button id="naam-klaar" class="groot">Verder</button></div>
 </section>
 
@@ -28,7 +29,8 @@
   </div>
   <ol class="ranglijst"></ol>
   <div class="knoppen"><button id="spelen" class="groot">▶ Spelen</button><button id="nieuwe-versie" class="groot stil" hidden>Nieuwe versie</button></div>
-  <div id="voet"><button id="stem" class="stil"></button><p id="versie"></p></div>
+  <div id="voet"><button id="stem" class="stil"></button><button id="andere-speler" class="stil">Andere speler</button></div>
+  <p id="versie"></p>
 </section>
 
 <section id="spelscherm" class="scherm" hidden>
@@ -60,11 +62,12 @@
   <div class="knoppen"><button id="opnieuw" class="groot">↻ Opnieuw</button></div>
 </section>
 
-<script src="js/config.js?v=2.0"></script>
-<script src="js/opslag.js?v=2.0"></script>
-<script src="js/spellen/verschillen.js?v=2.0"></script>
-<script src="js/spraak.js?v=2.0"></script>
-<script src="js/hartje.js?v=2.0"></script>
-<script src="js/app.js?v=2.0"></script>
+<script src="js/config.js?v=2.1"></script>
+<script src="js/opslag.js?v=2.1"></script>
+<script src="js/naam.js?v=2.1"></script>
+<script src="js/spellen/verschillen.js?v=2.1"></script>
+<script src="js/spraak.js?v=2.1"></script>
+<script src="js/hartje.js?v=2.1"></script>
+<script src="js/app.js?v=2.1"></script>
 </body>
 </html>

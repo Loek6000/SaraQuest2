@@ -96,7 +96,7 @@ function ranglijst(nieuw) {
 
 function start() {
   klok();
-  if (!staat.naam) { toon('naamscherm'); return; }
+  if (!staat.naam) { naamscherm(); return; }
   $('groet').textContent = 'Dag ' + staat.naam + '!';
   $('start-score').textContent = staat.score;
   $('start-beste').textContent = Math.max(staat.score, ...staat.ranglijst.map(r => r.score));
@@ -158,13 +158,13 @@ async function speel() {
 // Tijdens een hint wipt de pijl.
 function beweeg(nu) {
   if (!hint || !staat.ronde || $('spelscherm').hidden) return;
-  Verschillen.teken(plaat, staat.ronde, boven, onder, hint, nu);
+  Verschillen.teken(plaat, staat.ronde, boven, onder, staat.naam, hint, nu);
   requestAnimationFrame(beweeg);
 }
 
 function ververs() {
   const r = staat.ronde;
-  Verschillen.teken(plaat, r, boven, onder, hint);
+  Verschillen.teken(plaat, r, boven, onder, staat.naam, hint);
   $('score').textContent = 'Score ' + staat.score;
   const nog = r.weg.length - r.gevonden.length;
   $('nog').textContent = nog ? 'Nog ' + nog + ' te vinden' : 'Klaar!';
@@ -235,7 +235,7 @@ function klaar() {
 // of als het spel afgelopen is (dan komt het eindscherm).
 function straksVerder() {
   const r = staat.ronde;
-  const tekst = Spraak.compliment();
+  const tekst = Spraak.compliment().replace('{naam}', staat.naam);
   Hartje.toon(CONFIG.doorNaMs, tekst);
   setTimeout(() => {
     if (staat.ronde !== r || $('spelscherm').hidden || op()) return;
@@ -274,14 +274,28 @@ boven.addEventListener('pointerdown', tik);
 onder.addEventListener('pointerdown', tik);
 addEventListener('contextmenu', e => e.preventDefault());
 
-$('naam-klaar').onclick = () => {
-  const naam = $('naam').value.trim();
-  if (!naam) return;
-  staat.naam = naam;
+// Elke speler heeft een eigen score, ranglijst en puzzel; wie al eens speelde, kan op de naam tikken.
+function naamscherm() {
+  $('naam').value = '';
+  $('spelers').replaceChildren(...Opslag.spelers(staat).map(n => {
+    const knop = document.createElement('button');
+    knop.textContent = n;
+    knop.onclick = () => kies(n);
+    return knop;
+  }));
+  toon('naamscherm');
+}
+function kies(naam) {
+  Opslag.wissel(staat, naam);
   bewaar();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
   start();
+}
+$('naam-klaar').onclick = () => {
+  const naam = $('naam').value.trim();
+  if (naam) kies(naam[0].toUpperCase() + naam.slice(1));
 };
+$('andere-speler').onclick = naamscherm;
 $('spelen').onclick = speel;
 function toonStem() {
   $('stem').textContent = staat.stem ? '🔊 Stem aan' : '🔇 Stem uit';

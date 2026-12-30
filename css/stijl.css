@@ -44,7 +44,10 @@ button:disabled { opacity: .4; }
 .ranglijst li.nieuw { background: #ffe3ec; color: #5a0020; border-radius: 10px; animation: feest .6s ease 4 alternate; }
 #voet { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; }
 #stem { font-size: 22px; min-height: 60px; padding: 0 18px; }
-#versie { font-size: 14px; opacity: .7; margin: 0 10px; }
+#andere-speler { font-size: 22px; min-height: 60px; padding: 0 18px; }
+#versie { font-size: 14px; opacity: .7; margin: 6px 10px 0; text-align: right; }
+#spelers { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 8px; }
+#spelers button { padding: 0 24px; }
 .reus { font-size: 88px; text-align: center; color: #ffe08a; }
 #eind-plek { text-align: center; font-size: 26px; min-height: 32px; }
 @keyframes feest { to { transform: scale(1.04); } }
