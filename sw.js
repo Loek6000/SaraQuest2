@@ -8,7 +8,7 @@ const BESTANDEN = ['./', 'index.html', 'css/stijl.css', 'js/config.js', 'js/opsl
   'illustraties/01-huis/dak.webp', 'illustraties/01-huis/boom-rechts.webp', 'illustraties/01-huis/lucht.webp', 'illustraties/01-huis/punten.json'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(KAST).then(k => k.addAll(BESTANDEN)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(KAST).then(k => k.addAll(BESTANDEN.map(b => new Request(b, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
@@ -16,7 +16,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' }).then(antwoord => {
       const kopie = antwoord.clone();
-      if (antwoord.ok && !e.request.url.includes('versie.json')) caches.open(KAST).then(k => k.put(e.request, kopie));
+      if (antwoord.ok && !e.request.url.includes('versie.json')) caches.open(KAST).then(k => k.put(e.request.url.split('?')[0], kopie));
       return antwoord;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );

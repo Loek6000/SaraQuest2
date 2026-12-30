@@ -291,7 +291,7 @@ for (let i = 0; i < 28; i++) {
   $('lava').appendChild(f);
 }
 
-fetch('illustraties/manifest.json').then(r => r.json()).then(m => {
+fetch('illustraties/manifest.json?v=' + CONFIG.versie).then(r => r.json()).then(m => {
   illustraties = m.illustraties.slice().sort();
   start();
 });

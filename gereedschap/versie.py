@@ -1,0 +1,22 @@
+"""Zet een nieuw versienummer op alle plekken. Gebruik: python gereedschap/versie.py 1.4
+
+Het nummer staat ook achter de bestandsadressen in index.html: zonder dat gebruikt de telefoon
+na "Nieuwe versie" nog tot tien minuten de oude bestanden."""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+NIEUW = sys.argv[1]
+
+
+def vervang(bestand, patroon, door):
+    pad = ROOT / bestand
+    tekst, aantal = re.subn(patroon, door, pad.read_bytes().decode("utf-8"))
+    assert aantal, bestand
+    pad.write_bytes(tekst.encode("utf-8"))
+
+
+vervang("js/config.js", r"versie: '[^']*'", f"versie: '{NIEUW}'")
+vervang("versie.json", r'"versie": "[^"]*"', f'"versie": "{NIEUW}"')
+vervang("index.html", r'((?:href|src)="(?:css|js)/[^"?]+)(\?v=[^"]*)?"', rf'\g<1>?v={NIEUW}"')

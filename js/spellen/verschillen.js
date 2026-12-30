@@ -6,9 +6,9 @@ const Verschillen = {
       const img = new Image();
       img.onload = () => ok(img);
       img.onerror = fout;
-      img.src = map + src;
+      img.src = map + src + '?v=' + CONFIG.versie;
     });
-    const punten = await fetch(map + 'punten.json').then(r => r.json());
+    const punten = await fetch(map + 'punten.json?v=' + CONFIG.versie).then(r => r.json());
     const namen = ['origineel.webp', ...new Set(punten.onderdelen.map(o => o.bron))];
     const beelden = {};
     await Promise.all(namen.map(async n => { beelden[n] = await beeld(n); }));
