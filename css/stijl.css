@@ -1,0 +1,87 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  height: 100%; overflow: hidden; overscroll-behavior: none;
+  background: #4a0019; color: #fff6f8;
+  font-family: Georgia, "Noto Serif", serif;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+[hidden] { display: none !important; }
+.scherm {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+           max(10px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+}
+h1 { font-size: clamp(28px, 8vw, 48px); margin: 3vh 8px 2vh; font-weight: normal; }
+input {
+  font: inherit; font-size: 32px; padding: 14px; margin: 0 8px;
+  border-radius: 14px; border: 3px solid #ffe3ec; background: #fff6f8; color: #5a0020;
+  user-select: text; -webkit-user-select: text;
+}
+.knoppen { display: flex; gap: 14px; margin-top: auto; justify-content: flex-start; align-items: flex-end; }
+button {
+  font: inherit; font-size: 28px; min-height: 80px; min-width: 80px;
+  border: 0; border-radius: 20px; background: #ffe3ec; color: #5a0020;
+  touch-action: manipulation;
+}
+button.groot { padding: 0 28px; }
+button.stil { background: #a3134a; color: #fff6f8; box-shadow: inset 0 0 0 2px #ff8fb4; }
+button.rond { border-radius: 50%; font-size: 44px; font-weight: bold; position: relative; }
+button.rond small {
+  position: absolute; right: -12px; top: -12px; min-width: 46px; height: 46px; line-height: 40px;
+  border-radius: 23px; border: 3px solid #5a0020; background: #fff6f8; font-size: 27px;
+}
+button:disabled { opacity: .4; }
+
+#spelscherm { padding-left: 2px; padding-right: 2px; padding-top: max(2px, env(safe-area-inset-top)); }
+#strook { padding-left: 6px; padding-right: 6px; }
+.cijfers { display: flex; gap: 10px; margin: 0 8px; }
+.cijfers div { flex: 1; background: rgba(60, 0, 22, .55); border-radius: 16px; padding: 12px; text-align: center; }
+.cijfers span { display: block; font-size: 17px; opacity: .8; }
+.cijfers strong { font-size: 32px; color: #ffe08a; }
+.ranglijst { list-style: none; margin: 14px 8px; overflow: hidden; flex: 1; min-height: 0; font-size: 20px; }
+.ranglijst li { display: flex; justify-content: space-between; padding: 6px 12px; border-bottom: 1px solid rgba(255, 255, 255, .25); }
+.ranglijst li.nieuw { background: #ffe3ec; color: #5a0020; border-radius: 10px; animation: feest .6s ease 4 alternate; }
+.reus { font-size: 88px; text-align: center; color: #ffe08a; }
+#eind-plek { text-align: center; font-size: 26px; min-height: 32px; }
+@keyframes feest { to { transform: scale(1.04); } }
+
+/* De tekeningen krijgen de ruimte die overblijft; de strook ligt er nooit overheen. */
+#tekeningen {
+  flex: 1; min-height: 0; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+}
+canvas { display: block; border-radius: 8px; touch-action: none; }
+.knoppen #hint { margin-right: 6px; }
+#strook { flex: none; padding-top: 4px; }
+.regel { display: flex; justify-content: space-between; align-items: center; min-height: 34px; margin-bottom: 4px; }
+#score { font-size: 36px; font-weight: bold; color: #ffe08a; transform-origin: left bottom; }
+.sprankel { position: fixed; pointer-events: none; z-index: 9; font-size: 28px; color: #fff3b0; text-shadow: 0 0 8px #ffb700; }
+#eind-reden { text-align: center; font-size: 26px; line-height: 1.4; margin: 0 12px 12px; }
+#gevonden { font-size: 32px; letter-spacing: 3px; color: #8fd18a; }
+#credits { font-size: 26px; letter-spacing: 1px; color: #ffe08a; }
+#melding { font-size: 20px; text-align: right; white-space: nowrap; overflow: hidden; }
+
+#spelscherm { background: linear-gradient(170deg, #7a0f3a 0%, #5e0626 55%, #3c0014 100%); }
+#naamscherm, #startscherm, #eindscherm { text-shadow: 0 2px 8px rgba(60, 0, 20, .8); }
+button, input, .ranglijst li.nieuw { text-shadow: none; }
+
+/* Vloeiende roze en rode gloed. Alleen verschuiven en schalen: licht voor een oude tablet. */
+#lava { position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+  background: linear-gradient(160deg, #ff4f8b 0%, #d3003f 50%, #5a0016 100%); }
+#lava i { position: absolute; width: 130vmax; height: 130vmax; margin: -65vmax; border-radius: 50%;
+  will-change: transform; animation: lava 14s ease-in-out infinite alternate; }
+#lava i:nth-child(1) { left: 15%; top: 20%; background: radial-gradient(closest-side, #ff0a2b 0%, rgba(255,10,43,.75) 35%, transparent 70%); }
+#lava i:nth-child(2) { left: 90%; top: 30%; background: radial-gradient(closest-side, #ff5fae 0%, rgba(255,95,174,.7) 35%, transparent 70%); animation-duration: 17s; animation-delay: -5s; }
+#lava i:nth-child(3) { left: 50%; top: 80%; background: radial-gradient(closest-side, #ff003c 0%, rgba(255,0,60,.8) 30%, transparent 68%); animation-duration: 11s; animation-delay: -8s; }
+#lava i:nth-child(4) { left: 5%; top: 90%; background: radial-gradient(closest-side, #ff7ac2 0%, rgba(255,122,194,.6) 30%, transparent 65%); animation-duration: 19s; animation-delay: -3s; }
+#lava i:nth-child(5) { left: 80%; top: 95%; background: radial-gradient(closest-side, #48000f 0%, rgba(72,0,15,.8) 30%, transparent 66%); animation-duration: 13s; animation-delay: -11s; }
+#lava i:nth-child(6) { left: 45%; top: 45%; background: radial-gradient(closest-side, #ff2a14 0%, rgba(255,42,20,.65) 25%, transparent 60%); animation-duration: 9s; }
+@keyframes lava {
+  0%   { transform: translate(-18vw, -12vh) scale(.75, 1.05) rotate(0deg); }
+  50%  { transform: translate(14vw, 8vh) scale(1.15, .8) rotate(60deg); }
+  100% { transform: translate(-6vw, 18vh) scale(.85, 1.2) rotate(130deg); }
+}
+#lava b { position: absolute; color: #fff; text-shadow: 0 0 6px #fff, 0 0 14px #ff2d6f;
+  animation: fonkel 3s ease-in-out infinite; }
+@keyframes fonkel { 0%, 100% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }

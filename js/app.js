@@ -1,0 +1,283 @@
+const $ = id => document.getElementById(id);
+const boven = $('boven'), onder = $('onder');
+let staat = Opslag.laad();
+let illustraties = [], plaat = null, hint = null, laatsteTik = 0, klokStart = 0;
+
+const bewaar = () => Opslag.bewaar(staat);
+// Het spel is afgelopen: geen kansen meer, of de laatste hint is gebruikt en opgevolgd.
+const op = () => staat.credits <= 0 || (staat.hintsGebruikt >= CONFIG.hintsPerSpel && !(staat.ronde && staat.ronde.hint));
+const vandaag = () => new Date().toLocaleDateString('nl-NL');
+
+function toon(scherm) {
+  for (const s of document.querySelectorAll('.scherm')) s.hidden = s.id !== scherm;
+  $('lava').hidden = scherm === 'spelscherm'; // tijdens het spelen een rustige achtergrond
+}
+
+/* ---------- tijd telt alleen zolang het spel in beeld is ---------- */
+function klok() {
+  const nu = performance.now();
+  if (klokStart && staat.ronde && !staat.ronde.klaar) {
+    const s = (nu - klokStart) / 1000;
+    staat.ronde.tijd += s;
+    staat.ronde.sinds += s;
+  }
+  klokStart = !document.hidden && !$('spelscherm').hidden ? nu : 0;
+}
+document.addEventListener('visibilitychange', () => { klok(); bewaar(); });
+addEventListener('pagehide', () => { klok(); bewaar(); });
+
+/* ---------- geluid ---------- */
+let geluid = null;
+function toontje(tonen) {
+  try {
+    geluid = geluid || new AudioContext();
+    geluid.resume();
+    tonen.forEach((hz, i) => {
+      const o = geluid.createOscillator(), g = geluid.createGain(), t = geluid.currentTime + i * .11;
+      o.frequency.value = hz;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(.12, t + .02);
+      g.gain.exponentialRampToValueAtTime(.001, t + .35);
+      o.connect(g).connect(geluid.destination);
+      o.start(t); o.stop(t + .4);
+    });
+  } catch (e) { /* zonder geluid verder */ }
+}
+
+function uitbarsting(x, y) {
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('span');
+    s.textContent = '★';
+    s.style.cssText = `position:fixed;left:${x}px;top:${y}px;color:#ffd479;font-size:22px;pointer-events:none;z-index:9`;
+    document.body.appendChild(s);
+    const h = i * Math.PI / 6;
+    s.animate([{ transform: 'translate(-50%,-50%)', opacity: 1 },
+      { transform: `translate(${Math.cos(h) * 70}px,${Math.sin(h) * 70}px)`, opacity: 0 }],
+      { duration: 700, easing: 'ease-out' }).onfinish = () => s.remove();
+  }
+}
+
+// De score springt groter; bij een snelheidsbonus sprankelt het, hoe sneller hoe meer.
+function vierScore(bonus) {
+  const el = $('score');
+  el.animate([{ transform: 'scale(1)' }, { transform: `scale(${bonus ? 1.45 : 1.15})` }, { transform: 'scale(1)' }],
+    { duration: bonus ? 1100 : 400, easing: 'ease-out' });
+  if (!bonus) return;
+  const vak = el.getBoundingClientRect();
+  for (let i = 0; i < bonus / 5; i++) {
+    const s = document.createElement('span');
+    s.className = 'sprankel';
+    s.textContent = '✦';
+    s.style.left = vak.left + Math.random() * (vak.width + 30) + 'px';
+    s.style.top = vak.top + Math.random() * vak.height + 'px';
+    document.body.appendChild(s);
+    s.animate([{ transform: 'translate(-50%,-50%) scale(0)', opacity: 1 },
+      { transform: 'translate(-50%,-90%) scale(1.5) rotate(90deg)', opacity: 1, offset: .5 },
+      { transform: 'translate(-50%,-150%) scale(.3) rotate(180deg)', opacity: 0 }],
+      { duration: 800, delay: Math.random() * 500, fill: 'backwards' }).onfinish = () => s.remove();
+  }
+}
+
+/* ---------- schermen ---------- */
+function ranglijst(nieuw) {
+  for (const lijst of document.querySelectorAll('.ranglijst')) {
+    lijst.innerHTML = '';
+    staat.ranglijst.forEach((r, i) => {
+      const li = document.createElement('li');
+      if (r === nieuw) li.className = 'nieuw';
+      li.innerHTML = `<span>${i + 1}.</span><span>${r.score}</span><span>${r.datum}</span>`;
+      lijst.appendChild(li);
+    });
+  }
+}
+
+function start() {
+  klok();
+  if (!staat.naam) { toon('naamscherm'); return; }
+  $('groet').textContent = 'Dag ' + staat.naam + '!';
+  $('start-score').textContent = staat.score;
+  $('start-beste').textContent = Math.max(staat.score, ...staat.ranglijst.map(r => r.score));
+  $('start-sterren').textContent = '★ ' + staat.sterren;
+  ranglijst();
+  toon('startscherm');
+}
+
+// Maakt beide tekeningen zo groot als past, zonder bijsnijden.
+function pasMaat() {
+  const vak = $('tekeningen');
+  if (!vak.clientHeight) return;
+  const b = Math.floor(Math.min(vak.clientWidth, (vak.clientHeight - 8) / 2 * 4 / 3));
+  for (const c of [boven, onder]) { c.style.width = b + 'px'; c.style.height = Math.floor(b * 3 / 4) + 'px'; }
+}
+new ResizeObserver(pasMaat).observe($('tekeningen'));
+
+async function speel() {
+  if (op()) return einde();
+  const id = staat.ronde ? staat.ronde.id : illustraties[staat.volgende % illustraties.length];
+  if (!plaat || plaat.id !== id) plaat = await Verschillen.laad(id);
+  // Een bewaarde ronde met een onderdeel dat niet meer bestaat, begint opnieuw.
+  if (staat.ronde && (staat.ronde.weg.length > CONFIG.verschillenPerRonde + 1 ||
+      !staat.ronde.weg.every(n => Verschillen.deel(plaat, n)))) staat.ronde = null;
+  if (!staat.ronde) {
+    const eerder = staat.gebruikt[id] || [];
+    const aantal = CONFIG.verschillenPerRonde + (Math.random() < CONFIG.kansOpVijf ? 1 : 0);
+    const weg = Verschillen.kies(plaat.punten.onderdelen, eerder, aantal);
+    staat.gebruikt[id] = eerder.concat([weg]).slice(-30);
+    staat.ronde = { id, weg, gevonden: [], tijd: 0, sinds: 0, fouten: 0, hints: 0, klaar: false };
+    bewaar();
+  }
+  hint = staat.ronde.hint || null;
+  toon('spelscherm');
+  klok();
+  $('melding').textContent = staat.ronde.klaar ? 'Alles gevonden!' : '';
+  ververs();
+  pasMaat();
+  if (hint) requestAnimationFrame(beweeg);
+}
+
+// Tijdens een hint wipt de pijl.
+function beweeg(nu) {
+  if (!hint || !staat.ronde || $('spelscherm').hidden) return;
+  Verschillen.teken(plaat, staat.ronde, boven, onder, hint, nu);
+  requestAnimationFrame(beweeg);
+}
+
+function ververs() {
+  const r = staat.ronde;
+  Verschillen.teken(plaat, r, boven, onder, hint);
+  $('score').textContent = 'Score ' + staat.score;
+  $('gevonden').textContent = '✔'.repeat(r.gevonden.length) + '○'.repeat(r.weg.length - r.gevonden.length);
+  $('credits').textContent = '●'.repeat(staat.credits) + '○'.repeat(Math.max(CONFIG.credits - staat.credits, 0));
+  const over = Math.max(CONFIG.hintsPerSpel - staat.hintsGebruikt, 0);
+  $('hints-over').textContent = over;
+  $('hint').hidden = r.klaar;
+  $('verder').hidden = !r.klaar;
+}
+
+/* ---------- tikken ---------- */
+function tik(e) {
+  e.preventDefault();
+  const r = staat.ronde, nu = performance.now();
+  // Twee aanrakingen tegelijk of vlak na elkaar tellen als één tik.
+  if (!e.isPrimary || !r || r.klaar || op() || nu - laatsteTik < 450) return;
+  laatsteTik = nu;
+  klok();
+  const vak = e.currentTarget.getBoundingClientRect();
+  const schaal = e.currentTarget.width / vak.width;
+  const cm = Math.min(innerWidth, innerHeight) >= 600 ? CONFIG.margeTabletCm : CONFIG.margeTelefoonCm;
+  const uit = Verschillen.tik(plaat, r, (e.clientX - vak.left) * schaal, (e.clientY - vak.top) * schaal,
+    cm * CONFIG.pixelsPerCm * schaal);
+
+  if (uit.naam) {
+    const snel = CONFIG.snel.find(s => r.sinds <= s[0]);
+    const punten = CONFIG.puntenPerVerschil + (snel ? snel[1] : 0);
+    staat.score += punten;
+    r.gevonden.push(uit.naam);
+    r.sinds = 0;
+    if (hint === uit.naam) hint = r.hint = null;
+    $('melding').textContent = (snel ? 'Snel! ' : 'Goed! ') + '+' + punten;
+    uitbarsting(e.clientX, e.clientY);
+    toontje([660, 880]);
+    vierScore(snel ? snel[1] : 0);
+    if (r.gevonden.length === r.weg.length) klaar();
+  } else if (uit.mis) {
+    staat.credits--;
+    r.fouten++;
+    $('melding').textContent = 'Kijk nog eens';
+    toontje([220]);
+  }
+  bewaar();
+  ververs();
+  if (op()) setTimeout(() => { if (op()) einde(); }, r.klaar ? 2500 : 900);
+}
+
+function klaar() {
+  const r = staat.ronde;
+  r.klaar = true;
+  const oud = staat.records[r.id];
+  const record = oud !== undefined && r.tijd < oud;
+  if (oud === undefined || r.tijd < oud) staat.records[r.id] = r.tijd;
+  const sterren = 1 + (r.fouten === 0) + (r.hints === 0);
+  staat.sterren += sterren;
+  $('melding').textContent = (record ? 'Nieuw record! ' : 'Alles gevonden! ') + '★'.repeat(sterren);
+  toontje([523, 659, 784, 1047]);
+}
+
+function einde() {
+  $('eind-reden').innerHTML = (staat.credits <= 0 ? 'Al je kansen zijn op.' : 'Al je hints zijn op.') +
+    '<br>Probeer het nog een keer!';
+  hint = null;
+  if (staat.ronde) staat.volgende++;
+  staat.ronde = null;
+  let nieuw = null;
+  if (staat.score > 0) {
+    nieuw = { score: staat.score, datum: vandaag() };
+    staat.ranglijst.push(nieuw);
+    staat.ranglijst.sort((a, b) => b.score - a.score);
+    staat.ranglijst.length = Math.min(staat.ranglijst.length, CONFIG.ranglijstLengte);
+  }
+  const plek = staat.ranglijst.indexOf(nieuw);
+  $('eind-score').textContent = staat.score;
+  $('eind-plek').textContent = plek >= 0 ? `Plek ${plek + 1} in de ranglijst!` : '';
+  staat.score = 0;
+  staat.credits = CONFIG.credits;
+  staat.hintsGebruikt = 0;
+  bewaar();
+  ranglijst(nieuw);
+  toon('eindscherm');
+}
+
+/* ---------- knoppen ---------- */
+boven.addEventListener('pointerdown', tik);
+onder.addEventListener('pointerdown', tik);
+addEventListener('contextmenu', e => e.preventDefault());
+
+$('naam-klaar').onclick = () => {
+  const naam = $('naam').value.trim();
+  if (!naam) return;
+  staat.naam = naam;
+  bewaar();
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  start();
+};
+$('spelen').onclick = speel;
+$('opnieuw').onclick = speel;
+$('stoppen').onclick = () => {
+  klok();
+  if (staat.ronde && staat.ronde.klaar) { staat.volgende++; staat.ronde = null; }
+  bewaar();
+  start();
+};
+$('verder').onclick = () => {
+  staat.volgende++;
+  staat.ronde = null;
+  speel();
+};
+$('hint').onclick = () => {
+  const r = staat.ronde;
+  if (!r || r.klaar || hint) return;
+  if (staat.hintsGebruikt >= CONFIG.hintsPerSpel) return;
+  const open = r.weg.filter(n => !r.gevonden.includes(n));
+  hint = open[Math.floor(Math.random() * open.length)];
+  r.hint = hint;
+  staat.hintsGebruikt++;
+  r.hints++;
+  bewaar();
+  ververs();
+  requestAnimationFrame(beweeg);
+};
+
+// Fonkelingen over de lava.
+for (let i = 0; i < 28; i++) {
+  const f = document.createElement('b');
+  f.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${10 + Math.random() * 18}px;` +
+    `animation-duration:${2 + Math.random() * 3}s;animation-delay:${-Math.random() * 5}s`;
+  f.textContent = '✦';
+  $('lava').appendChild(f);
+}
+
+fetch('illustraties/manifest.json').then(r => r.json()).then(m => {
+  illustraties = m.illustraties.slice().sort();
+  start();
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

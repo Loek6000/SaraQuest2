@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#8a0030">
+<title>SaraQuest</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconen/icoon-192.png">
+<link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+
+<div id="lava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<section id="naamscherm" class="scherm" hidden>
+  <h1>Hoe heet je?</h1>
+  <input id="naam" type="text" maxlength="20" autocomplete="off" autocapitalize="words">
+  <div class="knoppen"><button id="naam-klaar" class="groot">Verder</button></div>
+</section>
+
+<section id="startscherm" class="scherm" hidden>
+  <h1 id="groet"></h1>
+  <div class="cijfers">
+    <div><span>Score</span><strong id="start-score"></strong></div>
+    <div><span>Beste</span><strong id="start-beste"></strong></div>
+    <div><span>Sterren</span><strong id="start-sterren"></strong></div>
+  </div>
+  <ol class="ranglijst"></ol>
+  <div class="knoppen"><button id="spelen" class="groot">▶ Spelen</button></div>
+</section>
+
+<section id="spelscherm" class="scherm" hidden>
+  <div id="tekeningen">
+    <canvas id="boven" width="1152" height="864"></canvas>
+    <canvas id="onder" width="1152" height="864"></canvas>
+  </div>
+  <div id="strook">
+    <div class="regel">
+      <span id="score"></span>
+      <span id="gevonden" aria-label="gevonden"></span>
+    </div>
+    <div class="regel"><span id="credits" aria-label="credits"></span><span id="melding" aria-live="polite"></span></div>
+    <div class="knoppen">
+      <button id="hint" class="rond">?<small id="hints-over"></small></button>
+      <button id="verder" class="groot" hidden>Verder</button>
+      <button id="stoppen" class="groot stil">Stoppen</button>
+    </div>
+  </div>
+</section>
+
+<section id="eindscherm" class="scherm" hidden>
+  <h1>Het spel is afgelopen</h1>
+  <p id="eind-reden">Al je kansen zijn op.<br>Probeer het nog een keer!</p>
+  <p id="eind-score" class="reus"></p>
+  <p id="eind-plek"></p>
+  <ol class="ranglijst"></ol>
+  <div class="knoppen"><button id="opnieuw" class="groot">↻ Opnieuw</button></div>
+</section>
+
+<script src="js/config.js"></script>
+<script src="js/opslag.js"></script>
+<script src="js/spellen/verschillen.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+bron/
+werk/
+OPDRACHT.md
+*.jks
+*.keystore
+*.p12
+__pycache__/

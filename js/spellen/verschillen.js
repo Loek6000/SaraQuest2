@@ -1,0 +1,147 @@
+// Zoek de verschillen: kiest onderdelen, tekent beide platen en beoordeelt een tik.
+const Verschillen = {
+  async laad(id) {
+    const map = 'illustraties/' + id + '/';
+    const beeld = src => new Promise((ok, fout) => {
+      const img = new Image();
+      img.onload = () => ok(img);
+      img.onerror = fout;
+      img.src = map + src;
+    });
+    const punten = await fetch(map + 'punten.json').then(r => r.json());
+    const namen = ['origineel.webp', ...new Set(punten.onderdelen.map(o => o.bron))];
+    const beelden = {};
+    await Promise.all(namen.map(async n => { beelden[n] = await beeld(n); }));
+    return { id, beelden, punten };
+  },
+
+  // Zoveel mogelijk onderdelen die de vorige keer niet weg waren, minstens 3 grote,
+  // hooguit 2 ramen, en niets dat elkaar in de weg zit.
+  kies(onderdelen, eerder, aantal) {
+    const vorige = eerder[eerder.length - 1] || [];
+    const gehad = new Set(eerder.map(c => c.join()));
+    const schud = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+    const botst = (a, b) => (a.niet_samen || []).includes(b.naam) || (b.niet_samen || []).includes(a.naam);
+    let beste = [];
+    for (let poging = 0; poging < 60; poging++) {
+      const rij = schud(onderdelen.filter(o => !vorige.includes(o.naam)))
+        .concat(schud(onderdelen.filter(o => vorige.includes(o.naam))));
+      const keuze = [];
+      const probeer = o => {
+        if (keuze.length >= aantal || keuze.includes(o) || keuze.some(k => botst(k, o))) return;
+        if (o.groep && keuze.filter(k => k.groep === o.groep).length >= 2) return;
+        keuze.push(o);
+      };
+      rij.filter(o => o.groot).forEach(o => { if (keuze.length < 3) probeer(o); });
+      rij.forEach(probeer);
+      const namen = keuze.map(o => o.naam).sort();
+      if (namen.length >= beste.length) beste = namen;
+      if (namen.length === aantal && !gehad.has(namen.join())) break;
+    }
+    return beste;
+  },
+
+  deel(plaat, naam) { return plaat.punten.onderdelen.find(o => o.naam === naam); },
+
+  pad(c, veelhoek) {
+    c.beginPath();
+    veelhoek.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p[0], p[1]));
+    c.closePath();
+  },
+
+  // Het stukje van een onderdeel, iets ruimer dan de veelhoek.
+  stukje(plaat, d) {
+    plaat.stukjes = plaat.stukjes || {};
+    if (!plaat.stukjes[d.naam]) {
+      const los = document.createElement('canvas');
+      los.width = plaat.punten.breedte;
+      los.height = plaat.punten.hoogte;
+      const c = los.getContext('2d');
+      this.pad(c, d.veelhoek);
+      c.lineWidth = 14; c.lineJoin = 'round';
+      c.fill(); c.stroke();
+      c.globalCompositeOperation = 'source-in';
+      c.drawImage(plaat.beelden[d.bron], 0, 0);
+      plaat.stukjes[d.naam] = los;
+    }
+    return plaat.stukjes[d.naam];
+  },
+
+  teken(plaat, ronde, boven, onder, hint, fase) {
+    for (const canvas of [boven, onder]) {
+      const c = canvas.getContext('2d');
+      c.drawImage(plaat.beelden['origineel.webp'], 0, 0);
+      if (canvas === onder) {
+        for (const naam of ronde.weg) c.drawImage(this.stukje(plaat, this.deel(plaat, naam)), 0, 0);
+      }
+      for (const naam of ronde.gevonden) this.rand(c, this.deel(plaat, naam), '#3ddc62');
+      if (hint) {
+        const d = this.deel(plaat, hint);
+        this.rand(c, d, '#ffcc33', [26, 18]);
+        this.pijl(c, d, fase || 0);
+      }
+    }
+  },
+
+  // Cirkel om een klein verschil, omlijning om een groot vlak.
+  rand(c, d, kleur, streepjes) {
+    c.save();
+    if (d.vlak) this.pad(c, d.veelhoek);
+    else {
+      c.beginPath();
+      c.ellipse(d.x + d.b / 2, d.y + d.h / 2, d.b / 2 * 1.2 + 8, d.h / 2 * 1.2 + 8, 0, 0, Math.PI * 2);
+    }
+    c.setLineDash(streepjes || []);
+    c.lineJoin = 'round';
+    c.lineWidth = 16; c.strokeStyle = 'rgba(0,0,0,.55)'; c.stroke();
+    c.lineWidth = 9; c.strokeStyle = kleur; c.stroke();
+    c.restore();
+  },
+
+  midden(d) { return d.punt || [d.x + d.b / 2, d.y + d.h / 2]; },
+
+  // Grote, wippende pijl die naar het verschil wijst.
+  pijl(c, d, fase) {
+    const [x, y] = this.midden(d);
+    const omlaag = y > 300;
+    const punt = (omlaag ? -1 : 1) * (18 + Math.abs(Math.sin(fase / 260)) * 30);
+    c.save();
+    c.translate(x, y + punt);
+    if (!omlaag) c.scale(1, -1);
+    c.beginPath();
+    [[0, 0], [-75, -90], [-30, -90], [-30, -210], [30, -210], [30, -90], [75, -90]]
+      .forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p[0], p[1]));
+    c.closePath();
+    c.lineJoin = 'round';
+    c.lineWidth = 18; c.strokeStyle = '#1c130b'; c.stroke();
+    c.fillStyle = '#ffd21f'; c.fill();
+    c.restore();
+  },
+
+  afstand(x, y, veelhoek) {
+    let binnen = false, kort = Infinity;
+    for (let i = 0, j = veelhoek.length - 1; i < veelhoek.length; j = i++) {
+      const [ax, ay] = veelhoek[j], [bx, by] = veelhoek[i];
+      if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) binnen = !binnen;
+      const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 || 1)));
+      kort = Math.min(kort, Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)));
+    }
+    return binnen ? 0 : kort;
+  },
+
+  // x, y in beeldpunten van de tekening; marge ook. Geeft {naam} of {mis} of {niets}.
+  tik(plaat, ronde, x, y, marge) {
+    let beste = null, oud = false;
+    for (const naam of ronde.weg) {
+      const d = this.deel(plaat, naam);
+      const ver = this.afstand(x, y, d.veelhoek);
+      if (ver > (d.vlak ? marge * .25 : marge)) continue;   // grote vlakken zijn zelf al ruim
+      if (ronde.gevonden.includes(naam)) { oud = true; continue; }
+      const [mx, my] = this.midden(d);
+      const maat = ver * 10000 + Math.hypot(x - mx, y - my);
+      if (!beste || maat < beste.maat) beste = { naam, maat };
+    }
+    if (beste) return { naam: beste.naam };
+    return oud ? { niets: true } : { mis: true };
+  }
+};
