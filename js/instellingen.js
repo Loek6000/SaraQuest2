@@ -11,7 +11,8 @@ const Instellingen = {
       ['Sommen', stappen(CONFIG.somNiveaus), v => 'niveau ' + (v + 1), 'somNiveau', 'som'],
       ['Vormen', stappen(CONFIG.vormNiveaus), v => 'niveau ' + (v + 1), 'vormNiveau', 'vorm'],
       ['Aantal vormen', this.AANTALLEN, v => v ? v + ' figuren' : 'volgt niveau', 'vormAantal', 'vorm'],
-      ['4 op een rij', [0, 1, 2], v => ['makkelijk', 'gewoon', 'moeilijk'][v], 'vierNiveau', 'vier']
+      ['4 op een rij', [0, 1, 2], v => ['makkelijk', 'gewoon', 'moeilijk'][v], 'vierNiveau', 'vier'],
+      ['Dammen', stappen(CONFIG.damNiveaus), v => 'niveau ' + (v + 1), 'damNiveau', 'dam']
     ];
   },
 

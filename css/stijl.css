@@ -120,7 +120,7 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 /* Spelkeuze op het beginscherm. */
 .spellen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding: 0 0 4px; }
 .spellen button { min-height: 76px; padding: 4px 8px; font-size: min(23px, 6vw); line-height: 1.2; }
-.spellen .breed, .spellen #spelen { grid-column: 1 / -1; }
+.spellen .breed { grid-column: 1 / -1; }
 .knoppen.geen { margin-top: 14px; }
 .knoppen.geen:not(:has(button:not([hidden]))) { display: none; }
 
@@ -211,3 +211,29 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
   #startscherm .spellen button { min-height: clamp(52px, 7vh, 68px); }
   #startscherm .cijfers div { padding: 8px 4px; }
 }
+
+/* Dammen: het bord zo groot als past. */
+#damscherm { padding-left: 3px; padding-right: 3px; }
+#dam-melding { flex: none; font-size: min(28px, 7vw); font-weight: bold; color: #ffe08a; padding: 34px 8px 6px; text-align: center; }
+#dam-midden { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+#dam-bord { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr);
+  width: min(100cqw, 100cqh); aspect-ratio: 1; border: 3px solid #c99a2e; }
+#dam-bord div { position: relative; min-width: 0; min-height: 0; touch-action: none; }
+#dam-bord .licht { background: #f3dfb8; }
+#dam-bord .donker { background: #8a5a34; }
+#dam-bord .donker.van { background: #b98a3e; }
+#dam-bord .donker.doel::after { content: ''; position: absolute; inset: 27%; border-radius: 50%; background: #5dff86;
+  box-shadow: 0 0 8px 2px #5dff86; }
+#dam-bord b { position: absolute; inset: 8%; border-radius: 50%; pointer-events: none; z-index: 1;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, .55); }
+#dam-bord b.wit { background: radial-gradient(circle, #fffdf5 34%, #cfc4aa 40%, #fffaf0 46%, #ece2c9 70%); }
+#dam-bord b.zwart { background: radial-gradient(circle, #3a3438 34%, #6b6268 40%, #2b252a 46%, #120f12 70%); }
+#dam-bord b.dam::after { content: '♛'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: min(6.4cqw, 6.4cqh); color: #e0a400; text-shadow: 0 0 2px #000; }
+#dam-bord b.straalt { box-shadow: 0 0 0 3px #5dff86, 0 3px 4px rgba(0, 0, 0, .55); }
+#dam-bord b.gekozen { box-shadow: 0 0 0 4px #ffcc33, 0 0 14px 6px #ffcc33; }
+#dam-bord b.geslagen { opacity: .4; }
+#dam-bord b.verdwijnt { opacity: 0; z-index: 0; animation: verdwijn .3s ease-out backwards; }
+@keyframes verdwijn { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.3); } }
+#dam-score { font-size: 28px; font-weight: bold; color: #ffe08a; }
+#dam-niveau { font-size: 20px; color: #8fd18a; }

@@ -3,10 +3,10 @@ const CONFIG = {
   complimenten: ['Goed gedaan, {naam}!', 'Super, {naam}!', 'Heel goed, {naam}!', 'Knap hoor, {naam}!',
     'Geweldig, {naam}!', 'Fantastisch, {naam}!', 'Top, {naam}!', 'Wat goed van jou, {naam}!',
     'Prachtig, {naam}!', 'Bravo, {naam}!', 'Je bent een kei, {naam}!', 'Mooi zo, {naam}!'],
-  versie: '4.2',
+  versie: '4.3',
   naamInTekeningen: 'Yvonne',   // staat vast in de plaatjes; de speler heeft een eigen naam voor de score
   kleinsteVerschil: 22,           // zo groot moet een verschil op het scherm minstens zijn (in schermpunten)
-  bijgewerkt: '30 december 2026 om 16:18',            // bij elke update ophogen, ook in versie.json
+  bijgewerkt: '30 december 2026 om 18:41',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)
@@ -14,6 +14,9 @@ const CONFIG = {
   verschillenPerRonde: 4,
   kansOpEenExtra: 0.15,    // heel soms een verschil meer
   puntenVierOp: [200, 400, 800], // 4 op een rij winnen: makkelijk, gewoon, moeilijk
+  // Dammen, per niveau: [kans dat de telefoon zomaar wat doet, hoeveel zetten hij vooruit kijkt].
+  damNiveaus: [[1, 1], [.65, 1], [.4, 2], [.25, 2], [.15, 3], [.05, 4], [0, 6], [0, 8]],
+  puntenDammen: 500,        // winnen; per niveau komt er 100 bij
   margeTabletCm: 1.5,      // tikmarge rond een verschil
   margeTelefoonCm: 0.8,
   pixelsPerCm: 60,         // CSS-pixels per centimeter op tablet en Pixel
