@@ -1,7 +1,8 @@
 // Instelbare waarden.
 const CONFIG = {
-  versie: '1.3',            // bij elke update ophogen, ook in versie.json
+  versie: '1.4',            // bij elke update ophogen, ook in versie.json
   credits: 10,
+  doorNaMs: 1200,           // zo lang blijft een afgeronde puzzel staan
   verschillenPerRonde: 4,
   kansOpVijf: 0.15,        // heel soms een verschil meer
   margeTabletCm: 1.5,      // tikmarge rond een verschil

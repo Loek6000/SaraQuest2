@@ -144,6 +144,7 @@ async function speel() {
   $('melding').textContent = staat.ronde.klaar ? 'Alles gevonden!' : '';
   ververs();
   pasMaat();
+  if (staat.ronde.klaar) straksVerder();
   if (hint) requestAnimationFrame(beweeg);
 }
 
@@ -165,7 +166,6 @@ function ververs() {
   const over = Math.max(CONFIG.hintsPerSpel - staat.hintsGebruikt, 0);
   $('hints-over').textContent = over;
   $('hint').hidden = r.klaar;
-  $('verder').hidden = !r.klaar;
 }
 
 /* ---------- tikken ---------- */
@@ -215,6 +215,19 @@ function klaar() {
   staat.sterren += sterren;
   $('melding').textContent = (record ? 'Nieuw record! ' : 'Alles gevonden! ') + '★'.repeat(sterren);
   toontje([523, 659, 784, 1047]);
+  straksVerder();
+}
+
+// Na een afgeronde puzzel vanzelf naar de volgende. Niet als ze intussen op Stoppen drukte
+// of als het spel afgelopen is (dan komt het eindscherm).
+function straksVerder() {
+  const r = staat.ronde;
+  setTimeout(() => {
+    if (staat.ronde !== r || $('spelscherm').hidden || op()) return;
+    staat.volgende++;
+    staat.ronde = null;
+    speel();
+  }, CONFIG.doorNaMs);
 }
 
 function einde() {
@@ -262,11 +275,6 @@ $('stoppen').onclick = () => {
   if (staat.ronde && staat.ronde.klaar) { staat.volgende++; staat.ronde = null; }
   bewaar();
   start();
-};
-$('verder').onclick = () => {
-  staat.volgende++;
-  staat.ronde = null;
-  speel();
 };
 $('hint').onclick = () => {
   const r = staat.ronde;
