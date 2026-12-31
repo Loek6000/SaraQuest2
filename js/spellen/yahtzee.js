@@ -57,15 +57,14 @@ const Yahtzee = {
   bonus(spel) { return this.bovenSom(spel) >= 63 ? 35 : 0; },
   totaal(spel) { return spel.vakken.reduce((a, b) => a + (b || 0), 0) + this.bonus(spel) + spel.extra; },
 
-  // Een klein duwtje: elke steen die rolt valt soms op het oog dat ze vasthoudt (houdt ze niets vast, dan op een
-  // gezamenlijk oog). Zo komt Yahtzee ongeveer twee keer zo vaak voor als met eerlijke stenen.
-  DUWTJE: .07,
+  // Een duwtje: houdt ze alleen dezelfde ogen vast (bijv. twee vijven), dan valt elke rollende steen wat vaker op
+  // dat oog. Houdt ze niets vast, dan op een gezamenlijk oog. Bij verschillende ogen (een straat) geen duwtje.
+  DUWTJE: .15,
   worpVan(spel) {
     const los = () => 1 + Math.floor(Math.random() * 6);
     const vast = spel.stenen.filter((s, i) => spel.vast[i]);
-    const aantal = oog => vast.filter(s => s === oog).length;
-    const doel = vast.length ? vast.reduce((a, b) => aantal(b) > aantal(a) ? b : a) : los();
-    return spel.stenen.map((s, i) => spel.vast[i] ? s : Math.random() < this.DUWTJE ? doel : los());
+    const doel = !vast.length ? los() : vast.every(s => s === vast[0]) ? vast[0] : 0;
+    return spel.stenen.map((s, i) => spel.vast[i] ? s : doel && Math.random() < this.DUWTJE ? doel : los());
   },
 
   gooi() {
