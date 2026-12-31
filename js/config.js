@@ -3,10 +3,9 @@ const CONFIG = {
   complimenten: ['Goed gedaan, {naam}!', 'Super, {naam}!', 'Heel goed, {naam}!', 'Knap hoor, {naam}!',
     'Geweldig, {naam}!', 'Fantastisch, {naam}!', 'Top, {naam}!', 'Wat goed van jou, {naam}!',
     'Prachtig, {naam}!', 'Bravo, {naam}!', 'Je bent een kei, {naam}!', 'Mooi zo, {naam}!'],
-  versie: '5.14',
-  naamInTekeningen: 'Yvonne',   // staat vast in de plaatjes; de speler heeft een eigen naam voor de score
+  versie: '5.15',
   kleinsteVerschil: 22,           // zo groot moet een verschil op het scherm minstens zijn (in schermpunten)
-  bijgewerkt: '31 december 2026 om 11:04',            // bij elke update ophogen, ook in versie.json
+  bijgewerkt: '31 december 2026 om 11:24',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)

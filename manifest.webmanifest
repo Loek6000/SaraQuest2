@@ -3,6 +3,7 @@
   "short_name": "SaraQuest",
   "start_url": "./",
   "display": "fullscreen",
+  "display_override": ["fullscreen"],
   "orientation": "portrait",
   "background_color": "#8a0030",
   "theme_color": "#8a0030",

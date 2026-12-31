@@ -9,7 +9,7 @@ const Verschillen = {
       img.src = map + src + '?v=' + CONFIG.versie;
     });
     const punten = await fetch(map + 'punten.json?v=' + CONFIG.versie).then(r => r.json());
-    const namen = ['origineel.webp', ...new Set(punten.onderdelen.map(o => o.bron).filter(Boolean))];
+    const namen = ['origineel.webp', ...new Set(punten.onderdelen.map(o => o.bron).concat((punten.namen || []).map(n => n.schoon)).filter(Boolean))];
     const beelden = {};
     await Promise.all([Naam.laad(), ...namen.map(async n => { beelden[n] = await beeld(n); })]);
     return { id, beelden, punten };
@@ -85,10 +85,25 @@ const Verschillen = {
     for (const canvas of [boven, onder]) {
       const c = canvas.getContext('2d');
       c.drawImage(plaat.beelden['origineel.webp'], 0, 0);
+      // Waar een naam in de tekening zelf stond: eerst schoonmaken, straks komt die van de speler erop.
+      for (const n of plaat.punten.namen || []) {
+        if (!n.schoon) continue;
+        this.uitsnede(c, plaat.beelden[n.schoon], n.veelhoek);
+        for (const v of n.voor || []) this.uitsnede(c, plaat.beelden['origineel.webp'], this.vorm(plaat, v));
+      }
       if (canvas === onder) {
         for (const naam of ronde.weg) {
           const d = this.deel(plaat, naam);
           if (!d.ontwerp) c.drawImage(this.stukje(plaat, d), 0, 0);
+        }
+      }
+      for (const n of plaat.punten.namen || []) {
+        if (canvas === boven || !ronde.weg.includes(n.uit)) Naam.teken(c, n, speler);
+      }
+      // Een kat die vóór de naam zit, blijft ervoor.
+      for (const n of plaat.punten.namen || []) {
+        for (const v of n.voor || []) {
+          if (canvas === boven || !ronde.weg.includes(v)) this.uitsnede(c, plaat.beelden['origineel.webp'], this.vorm(plaat, v));
         }
       }
       // Het bordje met de naam van de speler; onder ontbreekt het als dat een verschil is.
@@ -102,6 +117,18 @@ const Verschillen = {
         this.pijl(c, d, fase || 0);
       }
     }
+  },
+
+  // Iets wat voor een naam zit: de naam van een onderdeel, of zelf al een veelhoek.
+  vorm(plaat, v) { return typeof v === 'string' ? this.deel(plaat, v).veelhoek : v; },
+
+  // Alleen het stuk binnen de veelhoek van een ander plaatje overnemen.
+  uitsnede(c, beeld, veelhoek) {
+    c.save();
+    this.pad(c, veelhoek);
+    c.clip();
+    c.drawImage(beeld, 0, 0);
+    c.restore();
   },
 
   // Cirkel om een klein verschil, omlijning om een groot vlak.

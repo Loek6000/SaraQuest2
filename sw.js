@@ -12,7 +12,8 @@ async function tekeningen() {
   const { illustraties } = await lees('illustraties/manifest.json');
   const per = await Promise.all(illustraties.map(async id => {
     const map = 'illustraties/' + id + '/';
-    const platen = (await lees(map + 'punten.json')).onderdelen.map(o => o.bron).filter(Boolean);
+    const punten = await lees(map + 'punten.json');
+    const platen = punten.onderdelen.map(o => o.bron).concat((punten.namen || []).map(n => n.schoon)).filter(Boolean);
     return ['punten.json', 'origineel.webp', ...new Set(platen)].map(b => map + b);
   }));
   return per.flat();

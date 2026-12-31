@@ -493,3 +493,7 @@ button.yz-regel.streep strong { text-decoration: line-through 2px; }
 #stand-melding { text-align: center; margin-top: 16px; font-size: 19px; }
 #stand-terug { flex: none; min-height: 62px; font-size: 24px; margin: 8px 4px 0; }
 #stand-knop { min-height: 56px; font-size: 22px; width: 100%; margin-top: 10px; }
+
+/* Donker tot in de randen: anders kleurt de telefoon de strook bij de camera wit. */
+:root { color-scheme: dark; }
+html, ::backdrop { background-color: #4a0019; }

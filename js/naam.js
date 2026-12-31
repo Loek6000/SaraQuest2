@@ -24,7 +24,7 @@ const Naam = {
       this.klaar[sleutel] = los;
     }
     c.save();
-    if (!['wolk', 'graffiti', 'strandbal', 'luchtballon', 'opschrift', 'neon', 'mat'].includes(d.ontwerp)) {   // niet op de lucht of plat op straat
+    if (!['wolk', 'graffiti', 'gravure', 'strandbal', 'luchtballon', 'opschrift', 'neon', 'mat'].includes(d.ontwerp)) {   // niet op de lucht of plat op straat
       c.shadowColor = 'rgba(30, 14, 8, .55)';
       c.shadowBlur = 6; c.shadowOffsetX = 2; c.shadowOffsetY = 4;
     }
@@ -105,6 +105,24 @@ const Naam = {
   },
 
   ontwerpen: {
+    // Gouden letters aan een ringetje, voor aan een ketting.
+    hanger(g, b, h, naam) {
+      g.beginPath(); g.ellipse(b / 2, h * .16, 5, h * .14, 0, 0, Math.PI * 2);
+      g.lineWidth = 4; g.strokeStyle = '#a8842f'; g.stroke();
+      this.tekst(g, naam, b / 2, h * .63, b * .96, h * .66, ['#ffe6a3', '#f3cf74'], '#6e4f14', .17);
+    },
+
+    // Een gouden naamplaatje met de naam erin gegraveerd.
+    gravure(g, b, h, naam) {
+      const goud = g.createRadialGradient(b * .4, h * .3, 4, b / 2, h / 2, b * .6);
+      goud.addColorStop(0, '#fff0ae'); goud.addColorStop(.6, '#f6c84c'); goud.addColorStop(1, '#dc9f2a');
+      g.beginPath(); g.roundRect(3, 3, b - 6, h - 6, h * .42);
+      g.fillStyle = goud; g.fill();
+      g.lineWidth = 3; g.strokeStyle = '#a86c18'; g.stroke();
+      for (const x of [11, b - 11]) this.ovaal(g, x, h / 2, 3, 3, '#fffdf2');
+      this.tekst(g, naam, b / 2, h / 2 + 3, b * .76, h * .76, ['#7a3f0c'], '#ffe9a8', .1);
+    },
+
     // Gouden plaatje dat aan een bestaand kettinkje hangt.
     plaatje(g, b, h, naam) {
       this.ovaal(g, b / 2, h / 2, b / 2 - 1, h / 2 - 1, '#744a14');
