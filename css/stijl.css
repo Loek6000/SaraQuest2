@@ -479,3 +479,4 @@ button.yz-regel.streep strong { text-decoration: line-through 2px; }
   font: bold 28px/40px system-ui, sans-serif; color: #fff; text-align: center; }
 .kaart.goed::after { content: '✔'; background: #12a33c; }
 .kaart.mis::after { content: '✕'; background: #c4101f; }
+#instelscherm #installeer { flex: none; font-size: 20px; min-height: 56px; margin: 0 4px 8px; }

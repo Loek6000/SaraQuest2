@@ -3,10 +3,10 @@ const CONFIG = {
   complimenten: ['Goed gedaan, {naam}!', 'Super, {naam}!', 'Heel goed, {naam}!', 'Knap hoor, {naam}!',
     'Geweldig, {naam}!', 'Fantastisch, {naam}!', 'Top, {naam}!', 'Wat goed van jou, {naam}!',
     'Prachtig, {naam}!', 'Bravo, {naam}!', 'Je bent een kei, {naam}!', 'Mooi zo, {naam}!'],
-  versie: '5.8',
+  versie: '5.10',
   naamInTekeningen: 'Yvonne',   // staat vast in de plaatjes; de speler heeft een eigen naam voor de score
   kleinsteVerschil: 22,           // zo groot moet een verschil op het scherm minstens zijn (in schermpunten)
-  bijgewerkt: '31 december 2026 om 10:50',            // bij elke update ophogen, ook in versie.json
+  bijgewerkt: '31 december 2026 om 10:53',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)
@@ -30,12 +30,14 @@ const CONFIG = {
   // Twintig kleine stapjes: eerst steeds minder vaak zomaar wat, dan steeds een zet verder kijken.
   damNiveaus: [[1, 1], [.85, 1], [.72, 1], [.6, 1], [.5, 1], [.4, 1], [.45, 2], [.35, 2], [.27, 2], [.2, 2],
     [.25, 3], [.18, 3], [.12, 3], [.12, 4], [.07, 4], [.05, 5], [0, 5], [0, 6], [0, 7], [0, 8]],
-  // Boter, kaas en eieren, twintig niveaus: [bordmaat, kans dat de telefoon een winnende zet ziet, kans dat hij
+  // Boter, kaas en eieren, dertig niveaus: [bordmaat, kans dat de telefoon een winnende zet ziet, kans dat hij
   // jou tegenhoudt, kans dat hij verder zomaar wat doet, hoeveel zetten hij vooruit kijkt].
-  boterNiveaus: [[3, .2, 0, 1, 1], [3, .4, .15, 1, 1], [3, .6, .3, 1, 1], [3, .8, .45, 1, 1], [3, 1, .6, .9, 1],
-    [3, 1, .7, .7, 2], [3, 1, .75, .6, 2], [4, .5, .1, 1, 1], [4, .7, .2, 1, 1], [4, .9, .3, .9, 1], [4, 1, .4, .8, 1],
+  boterNiveaus: [[3, .1, 0, 1, 1], [3, .25, .05, 1, 1], [3, .4, .15, 1, 1], [3, .6, .3, 1, 1], [3, .8, .45, 1, 1],
+    [3, 1, .6, .9, 1], [3, 1, .7, .7, 2], [3, 1, .8, .6, 2],
+    [4, .5, .1, 1, 1], [4, .7, .2, 1, 1], [4, .9, .3, .9, 1], [4, 1, .4, .8, 1], [4, 1, .6, .6, 2], [4, 1, .8, .4, 2], [4, 1, .9, .3, 2],
     [5, .8, .4, .7, 1], [5, 1, .55, .55, 1], [5, 1, .7, .45, 1], [5, 1, .8, .35, 1], [5, 1, .85, .25, 2], [5, 1, .95, .15, 2],
-    [5, 1, 1, .08, 3], [5, 1, 1, .03, 3], [5, 1, 1, 0, 4]],
+    [5, 1, 1, .08, 3], [5, 1, 1, .03, 3],
+    [6, 1, 1, .2, 2], [6, 1, 1, .1, 2], [6, 1, 1, .05, 3], [6, 1, 1, .02, 3], [6, 1, 1, 0, 3], [6, 1, 1, 0, 4], [6, 1, 1, 0, 6]],
   puntenBoter: 100,         // winnen; per niveau komt er 25 bij
   puntenDammen: 500,        // winnen; per niveau komt er 100 bij
   margeTabletCm: 1.5,      // tikmarge rond een verschil

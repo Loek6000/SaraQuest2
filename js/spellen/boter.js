@@ -1,5 +1,5 @@
 // Boter, kaas en eieren. Zij heeft het kruisje, de telefoon het rondje; om en om mag een van beide beginnen.
-// De eerste niveaus op 3 bij 3 (drie op een rij), daarna 4 bij 4 en 5 bij 5 (vier op een rij).
+// De eerste niveaus op 3 bij 3 (drie op een rij), daarna 4 bij 4, 5 bij 5 en 6 bij 6 (vier op een rij).
 const Boter = {
   timer: null,
   bezig: false,
@@ -59,8 +59,19 @@ const Boter = {
     return som;
   },
 
+  // Op de grote borden alleen vakken naast een teken, en die bij het midden eerst: dat scheelt veel rekenen.
+  zinnig(bord) {
+    const vrij = this.vrij(bord), maat = Math.sqrt(bord.length), mid = (maat - 1) / 2;
+    if (maat < 5) return vrij;
+    const afstand = i => Math.abs((i % maat) - mid) + Math.abs(Math.floor(i / maat) - mid);
+    const buur = i => bord.some((w, j) => w && Math.abs((i % maat) - (j % maat)) <= 1 && Math.abs(Math.floor(i / maat) - Math.floor(j / maat)) <= 1);
+    const dicht = vrij.filter(buur);
+    return (dicht.length ? dicht : vrij).sort((x, y) => afstand(x) - afstand(y));
+  },
+
   zoek(bord, diep, wie, a, b) {
-    const zetten = this.vrij(bord);
+    if (performance.now() > this.stopOm) throw 'tijd';
+    const zetten = this.zinnig(bord);
     if (!zetten.length) return 0;
     if (!diep) return this.waarde(bord);
     let beste = wie === 2 ? -Infinity : Infinity;
@@ -89,12 +100,24 @@ const Boter = {
     if (direct !== undefined && Math.random() < winKans) return direct;
     if (blok !== undefined && Math.random() < blokKans) return blok;
     if (Math.random() < toevalKans) return toeval(zetten);
-    let beste = -Infinity, keus = [];
-    for (const i of zetten) {
-      bord[i] = 2;
-      const w = this.winst(bord, 2) ? Infinity : this.zoek(bord, diep, 1, -Infinity, Infinity);
-      bord[i] = 0;
-      if (w > beste) { beste = w; keus = [i]; } else if (w === beste) keus.push(i);
+    // Steeds een zet verder vooruit, zolang de tijd het toelaat; een afgebroken ronde telt niet.
+    this.stopOm = performance.now() + 1500;
+    let keus = zetten;
+    for (let d = 1; d <= diep; d++) {
+      const kopie = bord.slice();
+      try {
+        let beste = -Infinity, nu = [];
+        for (const i of this.zinnig(kopie)) {
+          kopie[i] = 2;
+          const w = this.winst(kopie, 2) ? Infinity : this.zoek(kopie, d, 1, -Infinity, Infinity);
+          kopie[i] = 0;
+          if (w > beste) { beste = w; nu = [i]; } else if (w === beste) nu.push(i);
+        }
+        keus = nu;
+      } catch (e) {
+        if (e !== 'tijd') throw e;
+        break;
+      }
     }
     return toeval(keus);
   },
