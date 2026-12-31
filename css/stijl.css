@@ -479,3 +479,17 @@ button.yz-regel.streep strong { text-decoration: line-through 2px; }
 .kaart.goed::after { content: '✔'; background: #12a33c; }
 .kaart.mis::after { content: '✕'; background: #c4101f; }
 #instelscherm #installeer { flex: none; font-size: 20px; min-height: 56px; margin: 0 4px 8px; }
+
+/* De gezamenlijke ranglijst. */
+#standscherm h1 { flex: none; margin: 1vh 8px; font-size: 30px; }
+#stand-spellen { flex: none; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+#stand-spellen button { flex: 1 1 auto; min-height: 40px; min-width: 0; padding: 0 10px; font-size: 16px; border-radius: 12px; }
+#stand-spellen button.gekozen { background: #a3134a; color: #fff6f8; box-shadow: inset 0 0 0 3px #ffe08a; }
+#stand-vak { flex: 1; min-height: 0; overflow-y: auto; }
+#stand-tabel { width: 100%; border-collapse: collapse; font-size: min(17px, 4.4vw); }
+#stand-tabel th, #stand-tabel td { padding: 8px 4px; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, .3); }
+#stand-tabel th:first-child, #stand-tabel td:first-child { text-align: left; overflow-wrap: anywhere; }
+#stand-tabel tr.ik { background: rgba(255, 224, 138, .3); }
+#stand-melding { text-align: center; margin-top: 16px; font-size: 19px; }
+#stand-terug { flex: none; min-height: 62px; font-size: 24px; margin: 8px 4px 0; }
+#stand-knop { min-height: 56px; font-size: 22px; width: 100%; margin-top: 10px; }

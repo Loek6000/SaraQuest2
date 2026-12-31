@@ -271,6 +271,7 @@ const Geheugen = (() => {
 
   return {
     speel,
+    level: () => levelNr + 1,
     stop() { verlaat(); start(); }
   };
 })();

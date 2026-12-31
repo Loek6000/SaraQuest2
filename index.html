@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#8a0030">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SaraQuest">
+<link rel="apple-touch-icon" href="iconen/icoon-192.png">
 <title>SaraQuest</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-192.png">
-<link rel="stylesheet" href="css/stijl.css?v=5.12">
+<link rel="stylesheet" href="css/stijl.css?v=5.14">
 </head>
 <body>
 
@@ -35,6 +39,7 @@
     <button id="kamertje" class="groot">🏨 Kamertje verhuren</button>
   </div>
   <div class="knoppen geen"><button id="nieuwe-versie" class="groot stil nieuwe-versie" hidden>Nieuwe versie</button></div>
+  <button id="stand-knop" class="stil">🏆 Ranglijst</button>
   <div id="voet"><button id="stem" class="stil"></button><button id="opties" class="stil">⚙ Instellingen</button></div>
   <p id="versie"></p>
   <button id="test-knop" class="stil" hidden>Plaatjes bekijken (test)</button>
@@ -175,6 +180,13 @@
   <button id="gh-stoppen" class="stil">🏠 Menu</button>
 </section>
 
+<section id="standscherm" class="scherm" hidden>
+  <h1>Ranglijst</h1>
+  <div id="stand-spellen"></div>
+  <div id="stand-vak"><table id="stand-tabel"></table><p id="stand-melding" aria-live="polite"></p></div>
+  <button id="stand-terug" class="groot">🏠 Hoofdmenu</button>
+</section>
+
 <section id="instelscherm" class="scherm" hidden>
   <h1>Instellingen</h1>
   <div id="instellingen"></div>
@@ -222,25 +234,26 @@
   </div>
 </div>
 
-<script src="js/config.js?v=5.12"></script>
-<script src="js/opslag.js?v=5.12"></script>
-<script src="js/naam.js?v=5.12"></script>
-<script src="js/spellen/verschillen.js?v=5.12"></script>
-<script src="js/spraak.js?v=5.12"></script>
-<script src="js/hartje.js?v=5.12"></script>
-<script src="js/app.js?v=5.12"></script>
-<script src="js/spellen/luisteren.js?v=5.12"></script>
-<script src="js/spellen/sommen.js?v=5.12"></script>
-<script src="js/spellen/vormen.js?v=5.12"></script>
-<script src="js/spellen/vierop.js?v=5.12"></script>
-<script src="js/spellen/dammen.js?v=5.12"></script>
-<script src="js/spellen/boter.js?v=5.12"></script>
-<script src="js/spellen/yahtzee.js?v=5.12"></script>
-<script src="js/spellen/kamertje.js?v=5.12"></script>
-<script src="js/spellen/geheugen.js?v=5.12"></script>
-<script src="js/scorebord.js?v=5.12"></script>
-<script src="js/instellingen.js?v=5.12"></script>
-<script src="js/volscherm.js?v=5.12"></script>
-<script src="js/menu.js?v=5.12"></script>
+<script src="js/config.js?v=5.14"></script>
+<script src="js/opslag.js?v=5.14"></script>
+<script src="js/naam.js?v=5.14"></script>
+<script src="js/spellen/verschillen.js?v=5.14"></script>
+<script src="js/spraak.js?v=5.14"></script>
+<script src="js/hartje.js?v=5.14"></script>
+<script src="js/app.js?v=5.14"></script>
+<script src="js/spellen/luisteren.js?v=5.14"></script>
+<script src="js/spellen/sommen.js?v=5.14"></script>
+<script src="js/spellen/vormen.js?v=5.14"></script>
+<script src="js/spellen/vierop.js?v=5.14"></script>
+<script src="js/spellen/dammen.js?v=5.14"></script>
+<script src="js/spellen/boter.js?v=5.14"></script>
+<script src="js/spellen/yahtzee.js?v=5.14"></script>
+<script src="js/spellen/kamertje.js?v=5.14"></script>
+<script src="js/spellen/geheugen.js?v=5.14"></script>
+<script src="js/scorebord.js?v=5.14"></script>
+<script src="js/instellingen.js?v=5.14"></script>
+<script src="js/ranglijst.js?v=5.14"></script>
+<script src="js/volscherm.js?v=5.14"></script>
+<script src="js/menu.js?v=5.14"></script>
 </body>
 </html>

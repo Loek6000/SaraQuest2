@@ -133,7 +133,7 @@ const VanVoren = {
     this.vraag('Alles helemaal opnieuw?', 'Elk spel begint weer bij het begin. De ranglijsten blijven.', () => {
       inRanglijst();
       Yahtzee.rondAf();
-      this.zet(Opslag.eigen().filter(k => !['ranglijst', 'ranglijsten', 'records', 'yahtzeeBeste'].includes(k)));
+      this.zet(Opslag.eigen().filter(k => !['ranglijst', 'ranglijsten', 'records', 'yahtzeeBeste', 'stats', 'gedeeld'].includes(k)));
       plaat = null;
       bewaar();
       start();

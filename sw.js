@@ -3,7 +3,7 @@ const KAST = 'saraquest';
 const BESTANDEN = ['./', 'index.html', 'css/stijl.css', 'js/config.js', 'js/opslag.js', 'js/app.js', 'js/hartje.js', 'js/spraak.js',
   'js/naam.js', 'js/spellen/verschillen.js', 'js/spellen/luisteren.js', 'js/spellen/sommen.js', 'js/spellen/vormen.js', 'js/spellen/vierop.js', 'js/spellen/dammen.js', 'js/spellen/boter.js', 'js/spellen/yahtzee.js', 'js/spellen/kamertje.js', 'js/spellen/geheugen.js',
   'plaatjes/geheugen/1-amsterdam.webp', 'plaatjes/geheugen/2-pc.webp', 'plaatjes/geheugen/3-ps4-ps5-xbox.webp',
-  'plaatjes/geheugen/4-ps1-ps2-ps3.webp', 'plaatjes/geheugen/5-arcade.webp', 'js/instellingen.js', 'js/menu.js', 'js/volscherm.js', 'js/scorebord.js', 'plaatjes/vormen.json', 'plaatjes/lijst.json', 'plaatjes/telzinnen.json', 'lettertype/Chewy-Regular.ttf', 'manifest.webmanifest',
+  'plaatjes/geheugen/4-ps1-ps2-ps3.webp', 'plaatjes/geheugen/5-arcade.webp', 'js/instellingen.js', 'js/menu.js', 'js/ranglijst.js', 'js/volscherm.js', 'js/scorebord.js', 'plaatjes/vormen.json', 'plaatjes/lijst.json', 'plaatjes/telzinnen.json', 'lettertype/Chewy-Regular.ttf', 'manifest.webmanifest',
   'iconen/icoon-192.png', 'iconen/icoon-512.png', 'illustraties/manifest.json', 'geluid/lijst.json'];
 
 // De plaatjes van elke tekening: wat punten.json noemt.

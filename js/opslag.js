@@ -10,6 +10,9 @@ const Opslag = {
       ranglijsten: {},    // per spel de beste keren
       ranglijst: [],      // de oude gezamenlijke lijst; niet meer in beeld
       volgende: 0,        // plek in de reeks illustraties
+      stats: {},          // per spel voor de gezamenlijke ranglijst: score, niveau, keer, seconden
+      gedeeld: {},        // wat daarvan al verstuurd is
+      toestel: '',        // onzichtbaar nummer: twee mensen met dezelfde naam blijven zo apart
       teVersturen: [],    // Yahtzee-scores die nog naar het gedeelde bord moeten
       stem: true,         // woorden en complimenten hardop
       gezien: [],         // wat al eens voorgeschoteld is; nieuw gaat voor
@@ -33,7 +36,7 @@ const Opslag = {
     };
   },
   // Wat van één speler is; de stem geldt voor iedereen.
-  eigen() { return Object.keys(this.standaard()).filter(k => !['naam', 'spelers', 'stem', 'teVersturen'].includes(k)); },
+  eigen() { return Object.keys(this.standaard()).filter(k => !['naam', 'spelers', 'stem', 'teVersturen', 'toestel'].includes(k)); },
   spelers(staat) { return [staat.naam, ...Object.keys(staat.spelers)].filter(Boolean); },
   wissel(staat, naam) {
     const gelijk = n => n.toLowerCase() === naam.toLowerCase();
