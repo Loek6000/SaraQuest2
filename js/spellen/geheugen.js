@@ -181,7 +181,7 @@ const Geheugen = (() => {
   function begin() {
     if (fase !== 'klaar') return;
     geluidKlaar();
-    if (nieuwSpel) { levelNr = 0; staat.score = 0; nieuwSpel = false; }
+    if (nieuwSpel) { levelNr = staat.geheugenNiveau; staat.score = 0; nieuwSpel = false; }
     reeks = []; kans = true;
     while (reeks.length < LEVELS[levelNr].start - 1) kleurErbij();
     startknop('');
@@ -249,7 +249,7 @@ const Geheugen = (() => {
   function speel() {
     zoekUpdate();
     verlaat();
-    levelNr = 0; reeks = [];
+    levelNr = staat.geheugenNiveau; reeks = [];
     toon('geheugenscherm');
     indeling();
     teken();

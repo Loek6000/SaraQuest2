@@ -97,6 +97,7 @@ const Luisteren = {
       const knop = document.createElement('button');
       knop.className = 'kaart' + (nu.doelen.indexOf(n) >= 0 && nu.doelen.indexOf(n) < nu.stap ? ' goed' : '');
       knop.dataset.naam = n;
+      if (nu.achter && nu.achter[n]) knop.style.setProperty('--achter', nu.achter[n]);
       const img = document.createElement('img');
       img.src = this.adres(n);
       img.alt = '';
@@ -131,7 +132,7 @@ const Luisteren = {
 
   ververs() {
     const r = staat[this.sleutels.ronde];
-    const vraag = { volgorde: 'Eerst, en dan', gebruik: 'Welke is het?', zelfde: 'Zoek dezelfde', 'zelfde-kleur': 'Zoek dezelfde' }[r.soort] || 'Waar is het?';
+    const vraag = r.nu && r.nu.voorbeeld ? 'Zoek dezelfde' : { volgorde: 'Eerst, en dan', gebruik: 'Welke is het?', zelfde: 'Zoek dezelfde', 'zelfde-kleur': 'Zoek dezelfde' }[r.soort] || 'Waar is het?';
     $('woord').textContent = staat.stem || !r.nu ? vraag : r.nu.tekst;
     $('luister-score').textContent = 'Score ' + staat.score;
     $('luister-beurten').textContent = '✔'.repeat(r.beurt) + '○'.repeat(Math.max(CONFIG.beurtenPerRonde - r.beurt, 0));

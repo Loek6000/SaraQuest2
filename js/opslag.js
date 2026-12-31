@@ -24,6 +24,7 @@ const Opslag = {
       boter: null, boterNiveau: 0, boterReeks: 0, boterBegin: 1,
       yahtzee: null, yahtzeeBeste: 0,
       kamer: null, kamerNiveau: 0, kamerReeks: 0, kamerBegin: 1,
+      geheugenNiveau: 0,  // level waarop het geheugenspel begint
       geheugenTijd: 'level', // bedenktijd per druk: 'level', seconden, of 0 voor onbeperkt
       verschillen: 4, vanzelf: true,
       gebruikt: {},       // per illustratie: eerder gekozen combinaties

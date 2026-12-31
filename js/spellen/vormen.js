@@ -16,7 +16,10 @@ const Vormen = Object.assign(Object.create(Luisteren), {
     return this.zak[soort].pop().replace('{x}', x);
   },
 
-  // Een kaart heet bijvoorbeeld "ster-rood" of "ster-rood-klein"; het plaatje wordt hier getekend.
+  // Achtergronden om haar op het verkeerde been te zetten; het figuur zelf is waar het om gaat.
+  ACHTER: ['#fff6f8', '#2b2140', '#bfe3ff', '#ffd0e4', '#ff9f45', '#8d93a1', '#6b3f8f'],
+
+  // Een kaart heet bijvoorbeeld "ster-rood", "ster-rood-klein" of "maan-geel-d90" (gedraaid); het plaatje wordt hier getekend.
   adres(id) {
     const [vorm, kleur, maat] = id.split('-');
     const [licht, donker] = { rood: ['#ff5a54', '#c01420'], blauw: ['#5fb4f0', '#1c4fa8'],
@@ -36,12 +39,38 @@ const Vormen = Object.assign(Object.create(Luisteren), {
     const schaal = maat === 'klein' ? .52 : 1;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><linearGradient id="a" x1="0" y1="0" x2="1" y2="1">` +
       `<stop offset="0" stop-color="${licht}"/><stop offset="1" stop-color="${donker}"/></linearGradient>` +
-      `<g transform="translate(100 100) scale(${schaal}) translate(-100 -100)" fill="url(#a)" stroke="#3a2418" ` +
+      `<g transform="translate(100 100) rotate(${maat && maat[0] === 'd' ? maat.slice(1) : 0}) scale(${schaal}) translate(-100 -100)" fill="url(#a)" stroke="#3a2418" ` +
       `stroke-width="${6 / schaal}" stroke-linejoin="round">${pad}</g></svg>`;
     return 'data:image/svg+xml,' + encodeURIComponent(svg);
   },
 
+  // Elke kaart een eigen kleur erachter.
+  achtergronden(kaarten) {
+    const zak = [];
+    return Object.fromEntries(kaarten.map(k => {
+      if (!zak.length) zak.push(...this.schud(this.ACHTER));
+      return [k, zak.pop()];
+    }));
+  },
+
+  // Zoek hetzelfde maantje: de andere maantjes zijn gedraaid of hebben een andere kleur.
+  maanBeurt(r) {
+    const kleuren = this.schud(Object.keys(this.data.kleuren));
+    const standen = this.schud(['', '-d90', '-d180', '-d270']);
+    const doel = 'maan-' + kleuren[0] + standen[0];
+    const kaarten = [doel, ...standen.slice(1).map(s => 'maan-' + kleuren[0] + s)];
+    for (const s of this.schud(kleuren.slice(1).flatMap(k => standen.map(d => 'maan-' + k + d)))) {
+      if (kaarten.length >= r.aantal) break;
+      kaarten.push(s);
+    }
+    const zin = this.vraag('zelfde', '');
+    const liggen = this.schud(kaarten.slice(0, r.aantal));
+    if (!liggen.includes(doel)) liggen[0] = doel;
+    return { kaarten: this.schud(liggen), doelen: [doel], zinnen: [zin], tekst: zin, voorbeeld: doel, achter: this.achtergronden(liggen) };
+  },
+
   maakBeurt(r) {
+    if (r.soort !== 'maat' && Math.random() < .35) return this.maanBeurt(r);
     const vormen = this.data.vormen.map(v => v[0]), kleuren = Object.keys(this.data.kleuren);
     const nieuweVorm = () => this.schud(vormen.filter(v => !r.gehad.some(g => g.startsWith(v + '-'))))[0] || this.schud(vormen)[0];
     const doelVorm = nieuweVorm(), anders = this.schud(vormen.filter(v => v !== doelVorm));
@@ -83,7 +112,8 @@ const Vormen = Object.assign(Object.create(Luisteren), {
       zin = this.vraag(groot ? 'maat' : 'kleur', naam);
       tekst = zin;
     }
-    return { kaarten: this.schud(kaarten), doelen: [doel], zinnen: [zin], tekst, voorbeeld };
+    return { kaarten: this.schud(kaarten), doelen: [doel], zinnen: [zin], tekst, voorbeeld,
+      achter: voorbeeld ? this.achtergronden(kaarten) : null };
   }
 });
 $('vormen').onclick = () => Vormen.speel();

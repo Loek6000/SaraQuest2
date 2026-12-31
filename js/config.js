@@ -3,10 +3,10 @@ const CONFIG = {
   complimenten: ['Goed gedaan, {naam}!', 'Super, {naam}!', 'Heel goed, {naam}!', 'Knap hoor, {naam}!',
     'Geweldig, {naam}!', 'Fantastisch, {naam}!', 'Top, {naam}!', 'Wat goed van jou, {naam}!',
     'Prachtig, {naam}!', 'Bravo, {naam}!', 'Je bent een kei, {naam}!', 'Mooi zo, {naam}!'],
-  versie: '5.7',
+  versie: '5.8',
   naamInTekeningen: 'Yvonne',   // staat vast in de plaatjes; de speler heeft een eigen naam voor de score
   kleinsteVerschil: 22,           // zo groot moet een verschil op het scherm minstens zijn (in schermpunten)
-  bijgewerkt: '31 december 2026 om 10:48',            // bij elke update ophogen, ook in versie.json
+  bijgewerkt: '31 december 2026 om 10:50',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)
@@ -45,7 +45,7 @@ const CONFIG = {
   luisterNiveaus: [['naam', 6], ['naam', 8], ['naam', 9], ['lijkt', 8], ['kleur', 8], ['gebruik', 8], ['volgorde', 8], ['volgorde', 9]],
   beurtenPerRonde: 6,
   // Vormen, per niveau: wat voor vraag en hoeveel kaarten.
-  vormNiveaus: [['zelfde', 4], ['zelfde-kleur', 6], ['naam', 6], ['naam', 8], ['kleur', 9], ['maat', 12]],
+  vormNiveaus: [['zelfde', 6], ['zelfde-kleur', 8], ['naam', 8], ['naam', 9], ['kleur', 9], ['maat', 12]],
   // Sommen, per niveau: [soorten, grootste getal bij erbij en eraf, aantal antwoorden, met plaatjes].
   somNiveaus: [[['tel'], 5, 3, true], [['tel'], 10, 3, true], [['plus'], 5, 3, true], [['plus'], 10, 3, true], [['min'], 10, 3, true],
     [['plus', 'min'], 20, 4, false], [['plus', 'min'], 50, 4, false], [['plus', 'min', 'keer'], 100, 4, false],

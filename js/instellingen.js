@@ -4,12 +4,22 @@ const Instellingen = {
 
   // Per regel: naam, mogelijke waarden, hoe de waarde heet, en wat er opnieuw begint als hij verandert.
   regels() {
+    // Een niveau-regel per spel; Yahtzee is geluk en heeft er geen.
+    const niveau = (naam, lijst, sleutel, ronde, woord = 'niveau') =>
+      [naam, lijst.map((_, i) => i), v => woord + ' ' + (v + 1) + ' van ' + lijst.length, sleutel, ronde];
     return [
+      niveau('Geheugen', Array(10).fill(0), 'geheugenNiveau', 'geheugen', 'level'),
       ['Geheugen: bedenktijd', ['level', 10, 15, 20, 30, 60, 0],
         v => v === 'level' ? 'per level' : v ? v + ' seconden' : 'onbeperkt', 'geheugenTijd', 'geheugen'],
-      ['Sommen', CONFIG.somNiveaus.map((_, i) => i), v => 'niveau ' + (v + 1), 'somNiveau', 'som'],
       ['Verschillen zoeken', [3, 4, 5, 6], v => v + ' verschillen', 'verschillen', 'ronde'],
-      ['Aantal vormen', this.AANTALLEN, v => v ? v + ' figuren' : 'volgt niveau', 'vormAantal', 'vorm']
+      niveau('Luisteren', CONFIG.luisterNiveaus, 'niveau', 'luister'),
+      niveau('Sommen', CONFIG.somNiveaus, 'somNiveau', 'som'),
+      niveau('Vormen', CONFIG.vormNiveaus, 'vormNiveau', 'vorm'),
+      ['Aantal vormen', this.AANTALLEN, v => v ? v + ' figuren' : 'volgt niveau', 'vormAantal', 'vorm'],
+      niveau('4 op een rij', CONFIG.vierNiveaus, 'vierNiveau', 'vier'),
+      niveau('Dammen', CONFIG.damNiveaus, 'damNiveau', 'dam'),
+      niveau('Boter, kaas en eieren', CONFIG.boterNiveaus, 'boterNiveau', 'boter'),
+      niveau('Kamertje verhuren', CONFIG.kamerNiveaus, 'kamerNiveau', 'kamer')
     ];
   },
 

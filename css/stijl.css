@@ -470,7 +470,7 @@ button.yz-regel.streep strong { text-decoration: line-through 2px; }
 #eindscherm .ranglijst { margin-bottom: 8px; }
 
 /* Luisteren en vormen: wat ze aantikte is in één oogopslag te zien. */
-.kaart { position: relative; }
+.kaart { position: relative; background: var(--achter, #fff6f8); }
 .kaart.goed, .kaart.mis { border-width: 8px; }
 .kaart.goed { border-color: #12a33c; background: #b9f5c6; }
 .kaart.mis { opacity: 1; border-color: #c4101f; background: #f4b8bd; }
