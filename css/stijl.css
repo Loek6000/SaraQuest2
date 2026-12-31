@@ -422,3 +422,16 @@ button.yz-regel.vol, button.yz-regel.streep { background: #ecdccb; }
 .gh-stip.vol { fill: #ffd75e; }
 #gh-bord #gh-tijd { fill: #c9d6de; font-weight: normal; }
 #gh-stoppen { align-self: center; font-size: 22px; min-height: 54px; padding: 0 28px; }
+
+/* 4 op een rij: een hoger bord en een lage, blauwe balk. */
+#vier-veld { width: min(100cqw, 92cqh); height: min(100cqh - 14px, 160cqw); display: flex; }
+#vier-bord { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+.kolom span { flex: 1; min-height: 0; justify-content: space-evenly; gap: 2px; }
+.kolom u::after { display: none; }
+.kolom u.hier::after { display: block; }
+#vier-kaart { padding: 5px 10px; row-gap: 3px; color: #fff; background: linear-gradient(180deg, #2b7fd9, #17509c); border: 2px solid #7fc0ff; }
+#vier-kaart .wie i { width: 30px; height: 30px; }
+#vier-stand { font-size: 24px; line-height: 1.1; }
+#vier-niveau { display: block; color: #cfe6ff; }
+#vier-midden-stand small { color: #cfe6ff; }
+#vier-melding { font-size: min(18px, 4.8vw); }

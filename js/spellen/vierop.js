@@ -132,7 +132,7 @@ const VierOp = {
     }));
     $('vier-naam').textContent = staat.naam;
     $('vier-stand').textContent = staat.vierGewonnen + ' - ' + staat.vierVerloren;
-    $('vier-score').textContent = '🏆 ' + staat.score;
+    $('vier-score').textContent = 'Punten: ' + staat.score;
     $('vier-niveau').textContent = 'Niveau ' + (staat.vierNiveau + 1);
   },
 
@@ -202,7 +202,7 @@ const VierOp = {
         this.meld('Niveau ' + (staat.vierNiveau + 1) + '. Jij mag!');
       }, CONFIG.doorNaMs + 1700);
     } else {
-      this.meld(rij ? 'De telefoon heeft vier' : 'Gelijkspel!');
+      this.meld(rij ? 'De vijand heeft vier op een rij' : 'Gelijkspel!');
     }
     return true;
   },

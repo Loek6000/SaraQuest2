@@ -57,6 +57,8 @@ function openSpel(id) {
 function uitslag(titel, reden, nieuw) {
   const lijst = staat.ranglijsten[staat.spel] || [];
   const plek = lijst.indexOf(nieuw);
+  $('terug-spel').hidden = true;
+  $('opnieuw').hidden = false;
   $('eind-titel').textContent = titel;
   $('eind-spel').textContent = SPELLEN[staat.spel].naam;
   $('eind-reden').textContent = reden;
@@ -69,12 +71,26 @@ function uitslag(titel, reden, nieuw) {
   if (staat.spel === 'yahtzee') Scorebord.toon(Yahtzee.gedeeld);
 }
 
-// Na "Stoppen". Niets gehaald en nog geen ranglijst: dan gewoon de beginpagina.
+// Na "Stoppen" of "Menu". Deze keer niets gehaald: dan gewoon de beginpagina.
 function naSpel() {
-  inRanglijst();
+  const nieuw = inRanglijst();
   bewaar();
   // Yahtzee altijd: daar staan ook de scores van anderen.
-  if (staat.spel === 'yahtzee' || (staat.ranglijsten[staat.spel] || []).length) uitslag('Goed gespeeld!', '', dezeKeer);
+  if (staat.spel === 'yahtzee') return uitslag('Goed gespeeld!', '', dezeKeer);
+  if (!nieuw) return;
+  uitslag('Goed gespeeld!', '', nieuw);
+  // Per ongeluk op Menu? Terug naar de partij, met de punten. Geheugen begint altijd van voren.
+  if (staat.spel === 'geheugen') return;
+  $('terug-spel').hidden = false;
+  $('opnieuw').hidden = true;
+  $('terug-spel').onclick = () => {
+    const lijst = staat.ranglijsten[staat.spel], plek = lijst.indexOf(nieuw);
+    if (plek >= 0) lijst.splice(plek, 1);
+    staat.score = nieuw.score;
+    dezeKeer = null;
+    bewaar();
+    SPELLEN[staat.spel].speel();
+  };
 }
 
 /* ---------- helemaal opnieuw ---------- */
@@ -131,6 +147,7 @@ for (const id of ['stoppen', 'luister-stoppen', 'som-stoppen', 'vier-stoppen', '
   $(id).onclick = e => { stop(e); naSpel(); };
 }
 for (const scherm of new Set(Object.values(SPELLEN).map(s => s.scherm))) {
+  if (scherm === 'vierscherm') continue;       // daar volstaat "Opnieuw"
   const knop = document.createElement('button');
   knop.className = 'stil van-voren';
   knop.textContent = '⏮ Begin';
