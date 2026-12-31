@@ -3,10 +3,10 @@ const CONFIG = {
   complimenten: ['Goed gedaan, {naam}!', 'Super, {naam}!', 'Heel goed, {naam}!', 'Knap hoor, {naam}!',
     'Geweldig, {naam}!', 'Fantastisch, {naam}!', 'Top, {naam}!', 'Wat goed van jou, {naam}!',
     'Prachtig, {naam}!', 'Bravo, {naam}!', 'Je bent een kei, {naam}!', 'Mooi zo, {naam}!'],
-  versie: '5.5',
+  versie: '5.7',
   naamInTekeningen: 'Yvonne',   // staat vast in de plaatjes; de speler heeft een eigen naam voor de score
   kleinsteVerschil: 22,           // zo groot moet een verschil op het scherm minstens zijn (in schermpunten)
-  bijgewerkt: '31 december 2026 om 10:45',            // bij elke update ophogen, ook in versie.json
+  bijgewerkt: '31 december 2026 om 10:48',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)
@@ -42,7 +42,7 @@ const CONFIG = {
   margeTelefoonCm: 0.8,
   pixelsPerCm: 60,         // CSS-pixels per centimeter op tablet en Pixel
   // Luisterspel, per niveau: wat voor vraag en hoeveel plaatjes.
-  luisterNiveaus: [['naam', 4], ['naam', 5], ['naam', 6], ['naam', 8], ['lijkt', 6], ['kleur', 6], ['gebruik', 6], ['volgorde', 6]],
+  luisterNiveaus: [['naam', 6], ['naam', 8], ['naam', 9], ['lijkt', 8], ['kleur', 8], ['gebruik', 8], ['volgorde', 8], ['volgorde', 9]],
   beurtenPerRonde: 6,
   // Vormen, per niveau: wat voor vraag en hoeveel kaarten.
   vormNiveaus: [['zelfde', 4], ['zelfde-kleur', 6], ['naam', 6], ['naam', 8], ['kleur', 9], ['maat', 12]],

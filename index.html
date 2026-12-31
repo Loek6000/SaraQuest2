@@ -7,7 +7,7 @@
 <title>SaraQuest</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-192.png">
-<link rel="stylesheet" href="css/stijl.css?v=5.5">
+<link rel="stylesheet" href="css/stijl.css?v=5.7">
 </head>
 <body>
 
@@ -34,7 +34,7 @@
     <button id="yahtzee" class="groot">🎲 Yahtzee</button>
     <button id="kamertje" class="groot">🏨 Kamertje verhuren</button>
   </div>
-  <div class="knoppen geen"><button id="nieuwe-versie" class="groot stil nieuwe-versie" hidden>Nieuwe versie</button></div>
+  <div class="knoppen geen"><button id="installeer" class="groot stil" hidden>📲 Als app installeren</button><button id="nieuwe-versie" class="groot stil nieuwe-versie" hidden>Nieuwe versie</button></div>
   <div id="voet"><button id="stem" class="stil"></button><button id="opties" class="stil">⚙ Instellingen</button></div>
   <p id="versie"></p>
   <button id="test-knop" class="stil" hidden>Plaatjes bekijken (test)</button>
@@ -66,7 +66,7 @@
     <div class="regel"><span id="credits" aria-label="credits"></span><span id="melding" aria-live="polite"></span></div>
     <div class="knoppen">
       <button id="hint" class="rond">?<small id="hints-over"></small></button>
-      <button id="stoppen" class="groot stil">Stoppen</button>
+      <button id="stoppen" class="groot stil">🏠 Menu</button>
     </div>
   </div>
 </section>
@@ -82,7 +82,7 @@
   <div class="knoppen">
     <button id="luister-hint" class="rond">?<small id="luister-hints-over"></small></button>
     <button id="nog-eens" class="groot nog"><span aria-hidden="true">🔊</span>Nog eens</button>
-    <button id="luister-stoppen" class="groot stil">Stoppen</button>
+    <button id="luister-stoppen" class="groot stil">🏠 Menu</button>
   </div>
 </section>
 
@@ -96,7 +96,7 @@
   <div class="regel"><span id="som-credits" aria-label="credits"></span><span id="som-melding" aria-live="polite"></span></div>
   <div class="knoppen">
     <button id="som-hint" class="rond">?<small id="som-hints-over"></small></button>
-    <button id="som-stoppen" class="groot stil">Stoppen</button>
+    <button id="som-stoppen" class="groot stil">🏠 Menu</button>
   </div>
 </section>
 
@@ -111,7 +111,7 @@
     <div id="vier-melding" aria-live="polite"></div>
   </div>
   <div id="vier-voet">
-    <button id="vier-stoppen">☰ Menu</button>
+    <button id="vier-stoppen">🏠 Menu</button>
     <button id="vier-opnieuw">↻ Opnieuw</button>
     <span id="vier-score"></span>
   </div>
@@ -126,7 +126,7 @@
   <div class="knoppen">
     <button id="dam-terug" class="groot stil">↩ Terug</button>
     <button id="dam-opnieuw" class="groot stil">↻ Opnieuw</button>
-    <button id="dam-stoppen" class="groot stil">Stoppen</button>
+    <button id="dam-stoppen" class="groot stil">🏠 Menu</button>
   </div>
 </section>
 
@@ -139,7 +139,7 @@
   <div class="regel"><span id="boter-score"></span><span id="boter-niveau"></span></div>
   <div class="knoppen">
     <button id="boter-opnieuw" class="groot">↻ Opnieuw</button>
-    <button id="boter-stoppen" class="groot stil">Stoppen</button>
+    <button id="boter-stoppen" class="groot stil">🏠 Menu</button>
   </div>
 </section>
 
@@ -152,7 +152,7 @@
   <div class="regel"><span id="kamer-score"></span><span id="kamer-niveau"></span></div>
   <div class="knoppen">
     <button id="kamer-opnieuw" class="groot">↻ Opnieuw</button>
-    <button id="kamer-stoppen" class="groot stil">Stoppen</button>
+    <button id="kamer-stoppen" class="groot stil">🏠 Menu</button>
   </div>
 </section>
 
@@ -165,14 +165,14 @@
   <div id="yz-voet">
     <button id="yz-terug">↩ Terug</button>
     <strong id="yz-totaal"></strong>
-    <button id="yz-stoppen">Stoppen</button>
+    <button id="yz-stoppen">🏠 Menu</button>
   </div>
 </section>
 
 <section id="geheugenscherm" class="scherm" hidden>
   <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
   <svg id="gh-bord" viewBox="0 0 864 1152"></svg>
-  <button id="gh-stoppen" class="stil">Stoppen</button>
+  <button id="gh-stoppen" class="stil">🏠 Menu</button>
 </section>
 
 <section id="instelscherm" class="scherm" hidden>
@@ -192,7 +192,7 @@
   <p id="eind-score" class="reus"></p>
   <p id="eind-plek"></p>
   <ol class="ranglijst"></ol>
-  <div class="knoppen"><button id="terug-spel" class="groot" hidden>← Terug</button><button id="opnieuw" class="groot">↻ Nog een keer</button><button id="naar-spellen" class="groot stil">Spellen</button></div>
+  <div id="eind-knoppen"><button id="naar-spellen" class="groot">🏠 Hoofdmenu</button><button id="terug-spel" class="groot stil" hidden>← Terug</button><button id="opnieuw" class="groot stil">↻ Nog een keer</button></div>
   <button id="eind-begin" class="stil">⏮ Helemaal opnieuw</button>
 </section>
 
@@ -221,25 +221,25 @@
   </div>
 </div>
 
-<script src="js/config.js?v=5.5"></script>
-<script src="js/opslag.js?v=5.5"></script>
-<script src="js/naam.js?v=5.5"></script>
-<script src="js/spellen/verschillen.js?v=5.5"></script>
-<script src="js/spraak.js?v=5.5"></script>
-<script src="js/hartje.js?v=5.5"></script>
-<script src="js/app.js?v=5.5"></script>
-<script src="js/spellen/luisteren.js?v=5.5"></script>
-<script src="js/spellen/sommen.js?v=5.5"></script>
-<script src="js/spellen/vormen.js?v=5.5"></script>
-<script src="js/spellen/vierop.js?v=5.5"></script>
-<script src="js/spellen/dammen.js?v=5.5"></script>
-<script src="js/spellen/boter.js?v=5.5"></script>
-<script src="js/spellen/yahtzee.js?v=5.5"></script>
-<script src="js/spellen/kamertje.js?v=5.5"></script>
-<script src="js/spellen/geheugen.js?v=5.5"></script>
-<script src="js/scorebord.js?v=5.5"></script>
-<script src="js/instellingen.js?v=5.5"></script>
-<script src="js/volscherm.js?v=5.5"></script>
-<script src="js/menu.js?v=5.5"></script>
+<script src="js/config.js?v=5.7"></script>
+<script src="js/opslag.js?v=5.7"></script>
+<script src="js/naam.js?v=5.7"></script>
+<script src="js/spellen/verschillen.js?v=5.7"></script>
+<script src="js/spraak.js?v=5.7"></script>
+<script src="js/hartje.js?v=5.7"></script>
+<script src="js/app.js?v=5.7"></script>
+<script src="js/spellen/luisteren.js?v=5.7"></script>
+<script src="js/spellen/sommen.js?v=5.7"></script>
+<script src="js/spellen/vormen.js?v=5.7"></script>
+<script src="js/spellen/vierop.js?v=5.7"></script>
+<script src="js/spellen/dammen.js?v=5.7"></script>
+<script src="js/spellen/boter.js?v=5.7"></script>
+<script src="js/spellen/yahtzee.js?v=5.7"></script>
+<script src="js/spellen/kamertje.js?v=5.7"></script>
+<script src="js/spellen/geheugen.js?v=5.7"></script>
+<script src="js/scorebord.js?v=5.7"></script>
+<script src="js/instellingen.js?v=5.7"></script>
+<script src="js/volscherm.js?v=5.7"></script>
+<script src="js/menu.js?v=5.7"></script>
 </body>
 </html>

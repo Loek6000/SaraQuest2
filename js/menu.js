@@ -73,8 +73,8 @@ function uitslag(titel, reden, nieuw) {
 function naSpel() {
   const nieuw = inRanglijst();
   bewaar();
-  // Yahtzee altijd: daar staan ook de scores van anderen.
-  if (staat.spel === 'yahtzee') return uitslag('Goed gespeeld!', '', dezeKeer);
+  // Bij Yahtzee staat een vol briefje al in de ranglijst: dan de scores van iedereen.
+  if (staat.spel === 'yahtzee') { if (dezeKeer) uitslag('Goed gespeeld!', '', dezeKeer); return; }
   if (!nieuw) return;
   uitslag('Goed gespeeld!', '', nieuw);
   // Per ongeluk op Menu? Terug naar de partij, met de punten. Geheugen begint altijd van voren.
