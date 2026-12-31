@@ -1,0 +1,123 @@
+{
+ "breedte": 1152,
+ "hoogte": 1016,
+ "vast": "onder.webp",
+ "stil": [
+  [
+   645,
+   553,
+   688,
+   599
+  ]
+ ],
+ "onderdelen": [
+  {
+   "naam": "hanger",
+   "woord": "het poppetje",
+   "x": 738,
+   "y": 3,
+   "b": 138,
+   "h": 173,
+   "veelhoek": [
+    [
+     738,
+     3
+    ],
+    [
+     876,
+     3
+    ],
+    [
+     876,
+     176
+    ],
+    [
+     738,
+     176
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "haarband",
+   "woord": "de haarband",
+   "x": 336,
+   "y": 172,
+   "b": 335,
+   "h": 176,
+   "veelhoek": [
+    [
+     336,
+     172
+    ],
+    [
+     671,
+     172
+    ],
+    [
+     671,
+     348
+    ],
+    [
+     336,
+     348
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "beer",
+   "woord": "de beer",
+   "x": 77,
+   "y": 709,
+   "b": 213,
+   "h": 185,
+   "veelhoek": [
+    [
+     77,
+     709
+    ],
+    [
+     290,
+     709
+    ],
+    [
+     290,
+     894
+    ],
+    [
+     77,
+     894
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "drinken",
+   "woord": "het pakje drinken",
+   "x": 44,
+   "y": 881,
+   "b": 217,
+   "h": 135,
+   "veelhoek": [
+    [
+     44,
+     881
+    ],
+    [
+     261,
+     881
+    ],
+    [
+     261,
+     1016
+    ],
+    [
+     44,
+     1016
+    ]
+   ],
+   "bron": "onder.webp"
+  }
+ ]
+}

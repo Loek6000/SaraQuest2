@@ -1,0 +1,96 @@
+{
+ "breedte": 1152,
+ "hoogte": 1016,
+ "vast": "onder.webp",
+ "stil": [
+  [
+   638,
+   599,
+   678,
+   648
+  ]
+ ],
+ "onderdelen": [
+  {
+   "naam": "schilderij",
+   "woord": "het schilderij",
+   "x": 392,
+   "y": 44,
+   "b": 263,
+   "h": 210,
+   "veelhoek": [
+    [
+     392,
+     44
+    ],
+    [
+     655,
+     44
+    ],
+    [
+     655,
+     254
+    ],
+    [
+     392,
+     254
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "radio",
+   "woord": "de radio",
+   "x": 967,
+   "y": 205,
+   "b": 183,
+   "h": 197,
+   "veelhoek": [
+    [
+     967,
+     205
+    ],
+    [
+     1150,
+     205
+    ],
+    [
+     1150,
+     402
+    ],
+    [
+     967,
+     402
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "theepot",
+   "woord": "de theepot",
+   "x": 11,
+   "y": 783,
+   "b": 201,
+   "h": 180,
+   "veelhoek": [
+    [
+     11,
+     783
+    ],
+    [
+     212,
+     783
+    ],
+    [
+     212,
+     963
+    ],
+    [
+     11,
+     963
+    ]
+   ],
+   "bron": "onder.webp"
+  }
+ ]
+}
