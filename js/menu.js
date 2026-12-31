@@ -5,6 +5,8 @@
 // teruggaat naar het begin, en welke uitleg daarbij hoort.
 const NIVEAU1 = 'Je begint weer bij niveau 1.';
 const SPELLEN = {
+  geheugen: { naam: 'Geheugen', scherm: 'geheugenscherm', speel: () => Geheugen.speel(),
+    sleutels: [], uitleg: 'Je begint weer bij level 1.' },
   spelen: { naam: 'Zoek de verschillen', scherm: 'spelscherm', speel: () => { plaat = null; speel(); },
     sleutels: ['ronde', 'volgende', 'gezien', 'gebruikt', 'verschillen'], uitleg: 'Je begint weer bij het eerste plaatje.' },
   luisteren: { naam: 'Luisteren', scherm: 'luisterscherm', speel: () => Luisteren.speel(),
@@ -124,7 +126,7 @@ const VanVoren = {
 };
 
 for (const [id, s] of Object.entries(SPELLEN)) $(id).onclick = () => openSpel(id);
-for (const id of ['stoppen', 'luister-stoppen', 'som-stoppen', 'vier-stoppen', 'dam-stoppen', 'bingo-stoppen', 'boter-stoppen', 'kamer-stoppen', 'yz-stoppen']) {
+for (const id of ['stoppen', 'luister-stoppen', 'som-stoppen', 'vier-stoppen', 'dam-stoppen', 'bingo-stoppen', 'boter-stoppen', 'kamer-stoppen', 'yz-stoppen', 'gh-stoppen']) {
   const stop = $(id).onclick;
   $(id).onclick = e => { stop(e); naSpel(); };
 }

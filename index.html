@@ -7,7 +7,7 @@
 <title>SaraQuest</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-192.png">
-<link rel="stylesheet" href="css/stijl.css?v=5.0">
+<link rel="stylesheet" href="css/stijl.css?v=5.1">
 </head>
 <body>
 
@@ -23,6 +23,7 @@
 <section id="startscherm" class="scherm" hidden>
   <h1 id="groet"></h1>
   <div class="spellen">
+    <button id="geheugen" class="groot breed">🧠 Geheugen</button>
     <button id="spelen" class="groot">🔍 Zoek de verschillen</button>
     <button id="luisteren" class="groot">👂 Luisteren</button>
     <button id="sommen" class="groot">🔢 Sommen</button>
@@ -184,6 +185,12 @@
   </div>
 </section>
 
+<section id="geheugenscherm" class="scherm" hidden>
+  <button class="stil nieuwe-versie nieuwe-versie-spel" hidden>Nieuwe versie</button>
+  <svg id="gh-bord" viewBox="0 0 864 1152"></svg>
+  <button id="gh-stoppen" class="stil">Stoppen</button>
+</section>
+
 <section id="instelscherm" class="scherm" hidden>
   <h1>Instellingen</h1>
   <div id="instellingen"></div>
@@ -231,24 +238,25 @@
   </div>
 </div>
 
-<script src="js/config.js?v=5.0"></script>
-<script src="js/opslag.js?v=5.0"></script>
-<script src="js/naam.js?v=5.0"></script>
-<script src="js/spellen/verschillen.js?v=5.0"></script>
-<script src="js/spraak.js?v=5.0"></script>
-<script src="js/hartje.js?v=5.0"></script>
-<script src="js/app.js?v=5.0"></script>
-<script src="js/spellen/luisteren.js?v=5.0"></script>
-<script src="js/spellen/sommen.js?v=5.0"></script>
-<script src="js/spellen/vormen.js?v=5.0"></script>
-<script src="js/spellen/vierop.js?v=5.0"></script>
-<script src="js/spellen/dammen.js?v=5.0"></script>
-<script src="js/spellen/bingo.js?v=5.0"></script>
-<script src="js/spellen/boter.js?v=5.0"></script>
-<script src="js/spellen/yahtzee.js?v=5.0"></script>
-<script src="js/spellen/kamertje.js?v=5.0"></script>
-<script src="js/scorebord.js?v=5.0"></script>
-<script src="js/instellingen.js?v=5.0"></script>
-<script src="js/menu.js?v=5.0"></script>
+<script src="js/config.js?v=5.1"></script>
+<script src="js/opslag.js?v=5.1"></script>
+<script src="js/naam.js?v=5.1"></script>
+<script src="js/spellen/verschillen.js?v=5.1"></script>
+<script src="js/spraak.js?v=5.1"></script>
+<script src="js/hartje.js?v=5.1"></script>
+<script src="js/app.js?v=5.1"></script>
+<script src="js/spellen/luisteren.js?v=5.1"></script>
+<script src="js/spellen/sommen.js?v=5.1"></script>
+<script src="js/spellen/vormen.js?v=5.1"></script>
+<script src="js/spellen/vierop.js?v=5.1"></script>
+<script src="js/spellen/dammen.js?v=5.1"></script>
+<script src="js/spellen/bingo.js?v=5.1"></script>
+<script src="js/spellen/boter.js?v=5.1"></script>
+<script src="js/spellen/yahtzee.js?v=5.1"></script>
+<script src="js/spellen/kamertje.js?v=5.1"></script>
+<script src="js/spellen/geheugen.js?v=5.1"></script>
+<script src="js/scorebord.js?v=5.1"></script>
+<script src="js/instellingen.js?v=5.1"></script>
+<script src="js/menu.js?v=5.1"></script>
 </body>
 </html>

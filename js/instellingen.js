@@ -6,6 +6,8 @@ const Instellingen = {
   regels() {
     const stappen = lijst => lijst.map((_, i) => i);
     return [
+      ['Geheugen: bedenktijd', ['level', 10, 15, 20, 30, 60, 0],
+        v => v === 'level' ? 'per level' : v ? v + ' seconden' : 'onbeperkt', 'geheugenTijd', 'geheugen'],
       ['Verschillen zoeken', [3, 4, 5, 6], v => v + ' verschillen', 'verschillen', 'ronde'],
       ['Luisteren', stappen(CONFIG.luisterNiveaus), v => 'niveau ' + (v + 1), 'niveau', 'luister'],
       ['Sommen', stappen(CONFIG.somNiveaus), v => 'niveau ' + (v + 1), 'somNiveau', 'som'],
