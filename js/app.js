@@ -1,6 +1,8 @@
 const $ = id => document.getElementById(id);
 const boven = $('boven'), onder = $('onder');
 let staat = Opslag.laad();
+staat.stem = true;               // bij het openen staat de stem altijd aan
+staat.vanzelf = true;            // niveaus gaan vanzelf omhoog; kiezen kan niet
 let illustraties = [], plaat = null, hint = null, laatsteTik = 0, laatsteX = 0, laatsteY = 0, klokStart = 0;
 let test = null;                 // testmodus: door de tekeningen bladeren zonder te spelen
 

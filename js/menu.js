@@ -147,7 +147,7 @@ for (const id of ['stoppen', 'luister-stoppen', 'som-stoppen', 'vier-stoppen', '
   $(id).onclick = e => { stop(e); naSpel(); };
 }
 for (const scherm of new Set(Object.values(SPELLEN).map(s => s.scherm))) {
-  if (scherm === 'vierscherm') continue;       // daar volstaat "Opnieuw"
+  if (scherm === 'vierscherm' || scherm === 'spelscherm') continue;   // daar niet nodig
   const knop = document.createElement('button');
   knop.className = 'stil van-voren';
   knop.textContent = '⏮ Begin';

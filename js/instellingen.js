@@ -1,23 +1,14 @@
-// Instellingen: per spel zelf de moeilijkheid kiezen, en van speler wisselen.
+// Instellingen: een paar keuzes per spel, en van speler wisselen. Niveaus gaan vanzelf.
 const Instellingen = {
   AANTALLEN: [0, 4, 5, 6, 7, 8, 9, 10, 12],
 
   // Per regel: naam, mogelijke waarden, hoe de waarde heet, en wat er opnieuw begint als hij verandert.
   regels() {
-    const stappen = lijst => lijst.map((_, i) => i);
     return [
       ['Geheugen: bedenktijd', ['level', 10, 15, 20, 30, 60, 0],
         v => v === 'level' ? 'per level' : v ? v + ' seconden' : 'onbeperkt', 'geheugenTijd', 'geheugen'],
       ['Verschillen zoeken', [3, 4, 5, 6], v => v + ' verschillen', 'verschillen', 'ronde'],
-      ['Luisteren', stappen(CONFIG.luisterNiveaus), v => 'niveau ' + (v + 1), 'niveau', 'luister'],
-      ['Sommen', stappen(CONFIG.somNiveaus), v => 'niveau ' + (v + 1), 'somNiveau', 'som'],
-      ['Vormen', stappen(CONFIG.vormNiveaus), v => 'niveau ' + (v + 1), 'vormNiveau', 'vorm'],
-      ['Aantal vormen', this.AANTALLEN, v => v ? v + ' figuren' : 'volgt niveau', 'vormAantal', 'vorm'],
-      ['4 op een rij', stappen(CONFIG.vierNiveaus), v => 'niveau ' + (v + 1), 'vierNiveau', 'vier'],
-      ['Dammen', stappen(CONFIG.damNiveaus), v => 'niveau ' + (v + 1), 'damNiveau', 'dam'],
-      ['Bingo', stappen(CONFIG.bingoNiveaus), v => 'niveau ' + (v + 1), 'bingoNiveau', 'bingo'],
-      ['Boter, kaas en eieren', stappen(CONFIG.boterNiveaus), v => 'niveau ' + (v + 1), 'boterNiveau', 'boter'],
-      ['Kamertje verhuren', stappen(CONFIG.kamerNiveaus), v => 'niveau ' + (v + 1), 'kamerNiveau', 'kamer']
+      ['Aantal vormen', this.AANTALLEN, v => v ? v + ' figuren' : 'volgt niveau', 'vormAantal', 'vorm']
     ];
   },
 
@@ -51,9 +42,7 @@ const Instellingen = {
       return rij;
     });
     $('instellingen').replaceChildren(...rijen);
-    $('vanzelf').textContent = 'Vanzelf moeilijker: ' + (staat.vanzelf ? 'aan' : 'uit');
   }
 };
 $('opties').onclick = () => Instellingen.open();
-$('vanzelf').onclick = () => { staat.vanzelf = !staat.vanzelf; bewaar(); Instellingen.teken(); };
 $('instel-klaar').onclick = start;

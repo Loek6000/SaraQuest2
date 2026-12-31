@@ -435,3 +435,21 @@ button.yz-regel.vol, button.yz-regel.streep { background: #ecdccb; }
 #vier-niveau { display: block; color: #cfe6ff; }
 #vier-midden-stand small { color: #cfe6ff; }
 #vier-melding { font-size: min(18px, 4.8vw); }
+
+/* Zoek de verschillen: een lage strook onderaan, zodat de plaatjes zo groot mogelijk zijn. */
+#spelscherm { padding-left: 0; padding-right: 0; padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+#nog { font-size: 19px; padding: 0 8px 2px; }
+#tekeningen { gap: 4px; }
+#strook { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "hint boven stop" "hint onder stop";
+  align-items: center; column-gap: 14px; padding: 4px 8px 0; }
+#strook .regel { min-height: 26px; margin: 0; gap: 6px; min-width: 0; }
+#strook .regel:nth-child(1) { grid-area: boven; }
+#strook .regel:nth-child(2) { grid-area: onder; }
+#strook .knoppen { display: contents; }
+#score { font-size: 22px; white-space: nowrap; }
+#gevonden { font-size: 22px; letter-spacing: 1px; }
+#credits { font-size: 14px; letter-spacing: 0; white-space: nowrap; }
+#melding { font-size: 15px; min-width: 0; text-overflow: ellipsis; }
+#hint { grid-area: hint; min-width: 54px; min-height: 54px; width: 54px; height: 54px; font-size: 30px; margin: 0; }
+#hint small { min-width: 28px; height: 28px; line-height: 24px; font-size: 17px; right: -9px; top: -7px; border-width: 2px; }
+#stoppen { grid-area: stop; min-height: 46px; font-size: 18px; padding: 0 12px; border-radius: 14px; }
