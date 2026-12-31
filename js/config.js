@@ -3,9 +3,9 @@ const CONFIG = {
   complimenten: ['Goed gedaan, {naam}!', 'Super, {naam}!', 'Heel goed, {naam}!', 'Knap hoor, {naam}!',
     'Geweldig, {naam}!', 'Fantastisch, {naam}!', 'Top, {naam}!', 'Wat goed van jou, {naam}!',
     'Prachtig, {naam}!', 'Bravo, {naam}!', 'Je bent een kei, {naam}!', 'Mooi zo, {naam}!'],
-  versie: '5.17',
+  versie: '5.18',
   kleinsteVerschil: 22,           // zo groot moet een verschil op het scherm minstens zijn (in schermpunten)
-  bijgewerkt: '31 december 2026 om 12:11',            // bij elke update ophogen, ook in versie.json
+  bijgewerkt: '31 december 2026 om 15:16',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)
@@ -55,6 +55,7 @@ const CONFIG = {
   somTafels: { 7: [10, 5], 8: [25, 10], 9: [300, 12] },
   hintsPerSpel: 10,         // op = spel afgelopen; na Opnieuw weer vol
   ranglijstLengte: 10,     // tot 30
+  puntenPerHint: 50,        // Zoek de verschillen: dit gaat er per hint af (niet onder nul)
   puntenPerVerschil: 100,
   snel: [[5, 100], [10, 60], [20, 30]] // [binnen zoveel seconden, extra punten]
 };

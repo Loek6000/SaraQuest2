@@ -392,6 +392,9 @@ $('hint').onclick = () => {
   Spraak.zeg(Verschillen.deel(plaat, hint).woord, true);
   staat.hintsGebruikt++;
   r.hints++;
+  const af = Math.min(staat.score, CONFIG.puntenPerHint);
+  staat.score -= af;
+  $('melding').textContent = af ? 'Hint: −' + af : '';
   bewaar();
   ververs();
   requestAnimationFrame(beweeg);
