@@ -1,0 +1,170 @@
+{
+ "breedte": 1152,
+ "hoogte": 1016,
+ "vast": "onder.webp",
+ "stil": [],
+ "onderdelen": [
+  {
+   "naam": "ballon",
+   "woord": "de luchtballon",
+   "x": 655,
+   "y": 25,
+   "b": 262,
+   "h": 387,
+   "veelhoek": [
+    [
+     655,
+     25
+    ],
+    [
+     917,
+     25
+    ],
+    [
+     917,
+     412
+    ],
+    [
+     655,
+     412
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "vogels",
+   "woord": "de vogels",
+   "x": 208,
+   "y": 271,
+   "b": 112,
+   "h": 64,
+   "veelhoek": [
+    [
+     208,
+     271
+    ],
+    [
+     320,
+     271
+    ],
+    [
+     320,
+     335
+    ],
+    [
+     208,
+     335
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "bus",
+   "woord": "de groene bus",
+   "x": 546,
+   "y": 523,
+   "b": 220,
+   "h": 125,
+   "veelhoek": [
+    [
+     546,
+     523
+    ],
+    [
+     766,
+     523
+    ],
+    [
+     766,
+     648
+    ],
+    [
+     546,
+     648
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "boot",
+   "woord": "de boot",
+   "x": 8,
+   "y": 779,
+   "b": 479,
+   "h": 197,
+   "veelhoek": [
+    [
+     8,
+     779
+    ],
+    [
+     487,
+     779
+    ],
+    [
+     487,
+     976
+    ],
+    [
+     8,
+     976
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "kiosk",
+   "woord": "de krantenkiosk",
+   "x": 788,
+   "y": 632,
+   "b": 264,
+   "h": 328,
+   "veelhoek": [
+    [
+     788,
+     632
+    ],
+    [
+     1052,
+     632
+    ],
+    [
+     1052,
+     960
+    ],
+    [
+     788,
+     960
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "stoeltjes",
+   "woord": "de stoelen",
+   "x": 1016,
+   "y": 862,
+   "b": 134,
+   "h": 154,
+   "veelhoek": [
+    [
+     1016,
+     862
+    ],
+    [
+     1150,
+     862
+    ],
+    [
+     1150,
+     1016
+    ],
+    [
+     1016,
+     1016
+    ]
+   ],
+   "bron": "onder.webp"
+  }
+ ]
+}

@@ -131,8 +131,9 @@ function zoekUpdate() {
 function pasMaat() {
   const vak = $('tekeningen');
   if (!vak.clientHeight) return;
-  const b = Math.floor(Math.min(vak.clientWidth, (vak.clientHeight - 8) / 2 * 4 / 3));
-  for (const c of [boven, onder]) { c.style.width = b + 'px'; c.style.height = Math.floor(b * 3 / 4) + 'px'; }
+  const vorm = boven.width / boven.height;
+  const b = Math.floor(Math.min(vak.clientWidth, (vak.clientHeight - 8) / 2 * vorm));
+  for (const c of [boven, onder]) { c.style.width = b + 'px'; c.style.height = Math.floor(b / vorm) + 'px'; }
 }
 new ResizeObserver(pasMaat).observe($('tekeningen'));
 
@@ -151,12 +152,14 @@ async function speel() {
   if (!staat.gezien.includes(id)) staat.gezien.push(id);
   if (!plaat || plaat.id !== id) plaat = await Verschillen.laad(id);
   // Een bewaarde ronde met een onderdeel dat niet meer bestaat, begint opnieuw.
-  if (staat.ronde && (staat.ronde.weg.length > staat.verschillen + 1 ||
+  if (staat.ronde && ((!plaat.punten.vast && staat.ronde.weg.length > staat.verschillen + 1) ||
       !staat.ronde.weg.every(n => Verschillen.deel(plaat, n)))) staat.ronde = null;
   if (!staat.ronde) {
     const eerder = staat.gebruikt[id] || [];
     const aantal = staat.verschillen + (Math.random() < CONFIG.kansOpEenExtra ? 1 : 0);
-    const weg = Verschillen.kies(plaat.punten.onderdelen, eerder, aantal, plaat.punten.breedte);
+    // Bij een kant-en-klaar paar zoek je alles wat erin verschilt.
+    const weg = plaat.punten.vast ? plaat.punten.onderdelen.map(o => o.naam)
+      : Verschillen.kies(plaat.punten.onderdelen, eerder, aantal, plaat.punten.breedte);
     staat.gebruikt[id] = eerder.concat([weg]).slice(-30);
     staat.ronde = { id, aantal: illustraties.length, weg, gevonden: [], tijd: 0, sinds: 0, fouten: 0, hints: 0, klaar: false };
     bewaar();
@@ -288,7 +291,7 @@ async function toonTest(nr, alles) {
   const id = illustraties[(nr + illustraties.length) % illustraties.length];
   plaat = await Verschillen.laad(id);
   const delen = plaat.punten.onderdelen;
-  const weg = alles ? delen.map(d => d.naam) : Verschillen.kies(delen, [], staat.verschillen);
+  const weg = alles || plaat.punten.vast ? delen.map(d => d.naam) : Verschillen.kies(delen, [], staat.verschillen);
   test = { nr: illustraties.indexOf(id), alles: !!alles };
   toon('spelscherm');
   $('strook').hidden = true;

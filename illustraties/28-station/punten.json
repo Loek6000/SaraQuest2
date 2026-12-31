@@ -1,0 +1,116 @@
+{
+ "breedte": 1152,
+ "hoogte": 1016,
+ "vast": "onder.webp",
+ "stil": [],
+ "onderdelen": [
+  {
+   "naam": "trein",
+   "woord": "de gele trein",
+   "x": 97,
+   "y": 509,
+   "b": 298,
+   "h": 74,
+   "veelhoek": [
+    [
+     97,
+     509
+    ],
+    [
+     395,
+     509
+    ],
+    [
+     395,
+     583
+    ],
+    [
+     97,
+     583
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "tram",
+   "woord": "de blauwe tram",
+   "x": 738,
+   "y": 546,
+   "b": 245,
+   "h": 178,
+   "veelhoek": [
+    [
+     738,
+     546
+    ],
+    [
+     983,
+     546
+    ],
+    [
+     983,
+     724
+    ],
+    [
+     738,
+     724
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "boot",
+   "woord": "de rondvaartboot",
+   "x": 144,
+   "y": 753,
+   "b": 422,
+   "h": 161,
+   "veelhoek": [
+    [
+     144,
+     753
+    ],
+    [
+     566,
+     753
+    ],
+    [
+     566,
+     914
+    ],
+    [
+     144,
+     914
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "klok",
+   "woord": "de klok",
+   "x": 990,
+   "y": 459,
+   "b": 128,
+   "h": 521,
+   "veelhoek": [
+    [
+     990,
+     459
+    ],
+    [
+     1118,
+     459
+    ],
+    [
+     1118,
+     980
+    ],
+    [
+     990,
+     980
+    ]
+   ],
+   "bron": "onder.webp"
+  }
+ ]
+}

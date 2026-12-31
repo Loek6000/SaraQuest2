@@ -1,0 +1,150 @@
+{
+ "breedte": 1152,
+ "hoogte": 1016,
+ "vast": "onder.webp",
+ "stil": [
+  [
+   865,
+   225,
+   939,
+   323
+  ]
+ ],
+ "onderdelen": [
+  {
+   "naam": "fiets",
+   "woord": "de rode fiets",
+   "x": 11,
+   "y": 373,
+   "b": 283,
+   "h": 192,
+   "veelhoek": [
+    [
+     11,
+     373
+    ],
+    [
+     294,
+     373
+    ],
+    [
+     294,
+     565
+    ],
+    [
+     11,
+     565
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "ijskar",
+   "woord": "de ijskar",
+   "x": 886,
+   "y": 153,
+   "b": 261,
+   "h": 403,
+   "veelhoek": [
+    [
+     886,
+     153
+    ],
+    [
+     1147,
+     153
+    ],
+    [
+     1147,
+     556
+    ],
+    [
+     886,
+     556
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "zonnescherm",
+   "woord": "het zonnescherm",
+   "x": 484,
+   "y": 107,
+   "b": 407,
+   "h": 157,
+   "veelhoek": [
+    [
+     484,
+     107
+    ],
+    [
+     891,
+     107
+    ],
+    [
+     891,
+     264
+    ],
+    [
+     484,
+     264
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "haar",
+   "woord": "het haar",
+   "x": 824,
+   "y": 561,
+   "b": 225,
+   "h": 378,
+   "veelhoek": [
+    [
+     824,
+     561
+    ],
+    [
+     1049,
+     561
+    ],
+    [
+     1049,
+     939
+    ],
+    [
+     824,
+     939
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "bloembakken",
+   "woord": "de bloembakken",
+   "x": 615,
+   "y": 20,
+   "b": 266,
+   "h": 90,
+   "veelhoek": [
+    [
+     615,
+     20
+    ],
+    [
+     881,
+     20
+    ],
+    [
+     881,
+     110
+    ],
+    [
+     615,
+     110
+    ]
+   ],
+   "bron": "onder.webp"
+  }
+ ]
+}

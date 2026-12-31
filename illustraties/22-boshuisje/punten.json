@@ -1,0 +1,150 @@
+{
+ "breedte": 1152,
+ "hoogte": 906,
+ "vast": "onder.webp",
+ "stil": [
+  [
+   320,
+   661,
+   372,
+   704
+  ]
+ ],
+ "onderdelen": [
+  {
+   "naam": "vogel",
+   "woord": "de blauwe vogel",
+   "x": 61,
+   "y": 367,
+   "b": 245,
+   "h": 233,
+   "veelhoek": [
+    [
+     61,
+     367
+    ],
+    [
+     306,
+     367
+    ],
+    [
+     306,
+     600
+    ],
+    [
+     61,
+     600
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "lantaarn",
+   "woord": "de lantaarn",
+   "x": 362,
+   "y": 112,
+   "b": 96,
+   "h": 191,
+   "veelhoek": [
+    [
+     362,
+     112
+    ],
+    [
+     458,
+     112
+    ],
+    [
+     458,
+     303
+    ],
+    [
+     362,
+     303
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "draakje",
+   "woord": "het draakje",
+   "x": 854,
+   "y": 522,
+   "b": 165,
+   "h": 151,
+   "veelhoek": [
+    [
+     854,
+     522
+    ],
+    [
+     1019,
+     522
+    ],
+    [
+     1019,
+     673
+    ],
+    [
+     854,
+     673
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "paddenstoelen",
+   "woord": "de paddenstoelen",
+   "x": 609,
+   "y": 701,
+   "b": 150,
+   "h": 148,
+   "veelhoek": [
+    [
+     609,
+     701
+    ],
+    [
+     759,
+     701
+    ],
+    [
+     759,
+     849
+    ],
+    [
+     609,
+     849
+    ]
+   ],
+   "bron": "onder.webp"
+  },
+  {
+   "naam": "pad",
+   "woord": "het stenen pad",
+   "x": 332,
+   "y": 687,
+   "b": 277,
+   "h": 216,
+   "veelhoek": [
+    [
+     332,
+     687
+    ],
+    [
+     609,
+     687
+    ],
+    [
+     609,
+     903
+    ],
+    [
+     332,
+     903
+    ]
+   ],
+   "bron": "onder.webp"
+  }
+ ]
+}

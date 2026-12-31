@@ -83,6 +83,11 @@ const Verschillen = {
 
   teken(plaat, ronde, boven, onder, speler, hint, fase) {
     for (const canvas of [boven, onder]) {
+      // Niet elke tekening heeft dezelfde vorm.
+      if (canvas.width !== plaat.punten.breedte || canvas.height !== plaat.punten.hoogte) {
+        canvas.width = plaat.punten.breedte;
+        canvas.height = plaat.punten.hoogte;
+      }
       const c = canvas.getContext('2d');
       c.drawImage(plaat.beelden['origineel.webp'], 0, 0);
       // Waar een naam in de tekening zelf stond: eerst schoonmaken, straks komt die van de speler erop.
@@ -91,7 +96,9 @@ const Verschillen = {
         this.uitsnede(c, plaat.beelden[n.schoon], n.veelhoek);
         for (const v of n.voor || []) this.uitsnede(c, plaat.beelden['origineel.webp'], this.vorm(plaat, v));
       }
-      if (canvas === onder) {
+      // Een kant-en-klaar paar (vast): het onderste plaatje komt er in zijn geheel te staan.
+      if (canvas === onder && plaat.punten.vast) c.drawImage(plaat.beelden[plaat.punten.vast], 0, 0);
+      else if (canvas === onder) {
         for (const naam of ronde.weg) {
           const d = this.deel(plaat, naam);
           if (!d.ontwerp) c.drawImage(this.stukje(plaat, d), 0, 0);
@@ -190,6 +197,8 @@ const Verschillen = {
       if (!beste || maat < beste.maat) beste = { naam, maat };
     }
     if (beste) return { naam: beste.naam };
-    return oud ? { niets: true } : { mis: true };
+    // Kleine dingetjes die wel anders zijn maar niet meetellen, kosten geen kans.
+    const stil = (plaat.punten.stil || []).some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
+    return oud || stil ? { niets: true } : { mis: true };
   }
 };
