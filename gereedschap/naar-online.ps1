@@ -9,7 +9,7 @@ git -C $root archive --format=zip -o $zip HEAD . ':(exclude)gereedschap' ':(excl
 if ($LASTEXITCODE -ne 0) { throw 'Inpakken mislukt.' }
 Get-ChildItem $tmp -Force | Where-Object Name -ne '.git' | Remove-Item -Recurse -Force
 Expand-Archive $zip $tmp -Force
-New-Item -ItemType File (Join-Path $tmp '.nojekyll') | Out-Null
+if (-not (Test-Path (Join-Path $tmp '.nojekyll'))) { New-Item -ItemType File (Join-Path $tmp '.nojekyll') | Out-Null }
 git -C $tmp config user.name 'Loek6000'
 git -C $tmp config user.email '136860256+Loek6000@users.noreply.github.com'
 git -C $tmp add -A
