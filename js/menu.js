@@ -11,7 +11,7 @@ const SPELLEN = {
     sleutels: ['ronde', 'volgende', 'gezien', 'gebruikt', 'verschillen'], uitleg: 'Je begint weer bij het eerste plaatje.' },
   luisteren: { naam: 'Luisteren', scherm: 'luisterscherm', speel: () => Luisteren.speel(),
     sleutels: ['luister', 'niveau', 'reeks', 'gehoord'], uitleg: NIVEAU1 },
-  sommen: { naam: 'Sommen', scherm: 'somscherm', speel: () => { Sommen.begonnen = 0; Sommen.speel(); },
+  sommen: { naam: 'Sommen', scherm: 'somscherm', speel: () => Sommen.speel(),
     sleutels: ['som', 'somNiveau', 'somReeks'], uitleg: NIVEAU1 },
   vormen: { naam: 'Vormen', scherm: 'luisterscherm', speel: () => Vormen.speel(),
     sleutels: ['vorm', 'vormNiveau', 'vormReeks', 'vormAantal'], uitleg: NIVEAU1 },
@@ -147,7 +147,7 @@ for (const id of ['stoppen', 'luister-stoppen', 'som-stoppen', 'vier-stoppen', '
   $(id).onclick = e => { stop(e); naSpel(); };
 }
 for (const scherm of new Set(Object.values(SPELLEN).map(s => s.scherm))) {
-  if (scherm === 'vierscherm' || scherm === 'spelscherm') continue;   // daar niet nodig
+  if (scherm === 'vierscherm' || scherm === 'spelscherm' || scherm === 'somscherm') continue;   // daar niet nodig
   const knop = document.createElement('button');
   knop.className = 'stil van-voren';
   knop.textContent = '⏮ Begin';

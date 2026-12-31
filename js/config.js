@@ -3,10 +3,10 @@ const CONFIG = {
   complimenten: ['Goed gedaan, {naam}!', 'Super, {naam}!', 'Heel goed, {naam}!', 'Knap hoor, {naam}!',
     'Geweldig, {naam}!', 'Fantastisch, {naam}!', 'Top, {naam}!', 'Wat goed van jou, {naam}!',
     'Prachtig, {naam}!', 'Bravo, {naam}!', 'Je bent een kei, {naam}!', 'Mooi zo, {naam}!'],
-  versie: '5.3',
+  versie: '5.4',
   naamInTekeningen: 'Yvonne',   // staat vast in de plaatjes; de speler heeft een eigen naam voor de score
   kleinsteVerschil: 22,           // zo groot moet een verschil op het scherm minstens zijn (in schermpunten)
-  bijgewerkt: '31 december 2026 om 10:41',            // bij elke update ophogen, ook in versie.json
+  bijgewerkt: '31 december 2026 om 10:44',            // bij elke update ophogen, ook in versie.json
   credits: 10,
   doorNaMs: 3200,           // zo lang duurt het hartje na een opgeloste puzzel
   tikRustMs: 80,            // korter na elkaar telt niet (twee vingers tegelijk)
@@ -53,9 +53,12 @@ const CONFIG = {
   beurtenPerRonde: 6,
   // Vormen, per niveau: wat voor vraag en hoeveel kaarten.
   vormNiveaus: [['zelfde', 4], ['zelfde-kleur', 6], ['naam', 6], ['naam', 8], ['kleur', 9], ['maat', 12]],
-  // Sommen, per niveau: soort, grootste getal, aantal antwoorden, met plaatjes.
-  somNiveaus: [['tel', 5, 3, true], ['tel', 10, 3, true], ['plus', 5, 3, true], ['plus', 10, 3, true],
-    ['min', 10, 3, true], ['beide', 10, 4, false]],
+  // Sommen, per niveau: [soorten, grootste getal bij erbij en eraf, aantal antwoorden, met plaatjes].
+  somNiveaus: [[['tel'], 5, 3, true], [['tel'], 10, 3, true], [['plus'], 5, 3, true], [['plus'], 10, 3, true], [['min'], 10, 3, true],
+    [['plus', 'min'], 20, 4, false], [['plus', 'min'], 50, 4, false], [['plus', 'min', 'keer'], 100, 4, false],
+    [['plus', 'min', 'keer', 'deel'], 500, 4, false], [['plus', 'min', 'keer', 'deel'], 5000, 4, false]],
+  // Keer en delen, per niveau (vanaf niveau 8): [grootste eerste getal, grootste tweede getal].
+  somTafels: { 7: [10, 5], 8: [25, 10], 9: [300, 12] },
   hintsPerSpel: 10,         // op = spel afgelopen; na Opnieuw weer vol
   ranglijstLengte: 10,     // tot 30
   puntenPerVerschil: 100,

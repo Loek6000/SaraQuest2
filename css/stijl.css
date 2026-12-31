@@ -453,3 +453,26 @@ button.yz-regel.vol, button.yz-regel.streep { background: #ecdccb; }
 #hint { grid-area: hint; min-width: 54px; min-height: 54px; width: 54px; height: 54px; font-size: 30px; margin: 0; }
 #hint small { min-width: 28px; height: 28px; line-height: 24px; font-size: 17px; right: -9px; top: -7px; border-width: 2px; }
 #stoppen { grid-area: stop; min-height: 46px; font-size: 18px; padding: 0 12px; border-radius: 14px; }
+
+/* Sommen: grote plaatjes, lage strook. */
+#somscherm { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+#som-vraag { font-size: min(64px, 12vw); white-space: nowrap; padding: 14px 4px 4px; }
+#som-plaatjes { container-type: size; }
+#som-plaatjes .groep figure { width: min(31vw, 27cqh, 190px); }
+#som-plaatjes.veel .groep figure { width: min(23vw, 19cqh, 130px); }
+#som-antwoorden { gap: 8px; }
+.antwoord { min-height: 76px; font-size: min(44px, 9.5vw); padding: 0 2px; }
+#somscherm > .regel { min-height: 26px; margin: 0; padding: 0 8px; }
+#som-score { font-size: 22px; }
+#som-niveau { font-size: 17px; color: #ffd0e0; }
+#som-beurten { font-size: 18px; letter-spacing: 1px; }
+#som-credits { font-size: 14px; letter-spacing: 0; white-space: nowrap; }
+#som-melding { font-size: 16px; }
+#somscherm .knoppen { margin-top: 2px; align-items: center; justify-content: space-between; }
+#somscherm #som-hint { min-width: 54px; min-height: 54px; width: 54px; height: 54px; font-size: 30px; }
+#som-hint small { min-width: 28px; height: 28px; line-height: 24px; font-size: 17px; right: -9px; top: -7px; border-width: 2px; }
+#somscherm #som-stoppen { flex: none; min-height: 46px; font-size: 18px; padding: 0 18px; border-radius: 14px; }
+.antwoord { font-size: min(44px, 8vw); }
+/* Zonder plaatjes staat de som in het midden. */
+#somscherm #som-plaatjes:empty { flex: 0; }
+#somscherm:has(#som-plaatjes:empty) #som-vraag { margin: auto 0; }

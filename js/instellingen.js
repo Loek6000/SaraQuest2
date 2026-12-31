@@ -7,6 +7,7 @@ const Instellingen = {
     return [
       ['Geheugen: bedenktijd', ['level', 10, 15, 20, 30, 60, 0],
         v => v === 'level' ? 'per level' : v ? v + ' seconden' : 'onbeperkt', 'geheugenTijd', 'geheugen'],
+      ['Sommen', CONFIG.somNiveaus.map((_, i) => i), v => 'niveau ' + (v + 1), 'somNiveau', 'som'],
       ['Verschillen zoeken', [3, 4, 5, 6], v => v + ' verschillen', 'verschillen', 'ronde'],
       ['Aantal vormen', this.AANTALLEN, v => v ? v + ' figuren' : 'volgt niveau', 'vormAantal', 'vorm']
     ];

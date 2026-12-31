@@ -1,23 +1,10 @@
-// Simpele sommen: tellen, erbij en eraf, met plaatjes die je kunt tellen.
+// Sommen in tien niveaus: 1 t/m 5 tellen, erbij en eraf met plaatjes; daarna zonder plaatjes, steeds groter,
+// met keer en delen. Zonder stem en zonder praatjes: alleen de som.
 const Sommen = {
-  WOORD: ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien'],
   DINGEN: ['appel', 'banaan', 'bal', 'tomaat', 'beker', 'sleutel', 'boek'],
+  TEKEN: { plus: '+', min: '−', keer: '×', deel: '÷' },
   begonnen: 0,
   wacht: false,
-  zinnen: null,          // uit plaatjes/telzinnen.json
-  zak: [],               // vraagvormen die nog niet geweest zijn
-
-  laad() {
-    return fetch('plaatjes/telzinnen.json?v=' + CONFIG.versie).then(r => r.json()).then(z => { this.zinnen = z; });
-  },
-
-  // Telkens anders vragen: pas als alle vormen geweest zijn, beginnen ze opnieuw.
-  telvraag(ding) {
-    if (!this.zak.length) {
-      this.zak = this.zinnen.met.concat(this.zinnen.los).map(z => [Math.random(), z]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
-    }
-    return this.zak.pop().replace('{x}', this.zinnen.meervoud[ding]);
-  },
 
   niveau() { return Math.min(staat.somNiveau, CONFIG.somNiveaus.length - 1); },
   kies(a) { return a[Math.floor(Math.random() * a.length)]; },
@@ -35,27 +22,31 @@ const Sommen = {
 
   // Eén som volgens het niveau, met het goede antwoord en een paar andere om uit te kiezen.
   maakSom(r) {
-    const [soort, grens, keuzes, metPlaatjes] = CONFIG.somNiveaus[r.stand];
-    let a, b, teken, uit;
+    const [soorten, grens, keuzes, metPlaatjes] = CONFIG.somNiveaus[r.stand];
+    let teken, a, b, uit;
     for (let poging = 0; poging < 30; poging++) {
-      teken = soort === 'beide' ? this.kies(['plus', 'min']) : soort;
+      teken = this.kies(soorten);
       if (teken === 'tel') { a = this.tussen(1, grens); b = 0; uit = a; }
-      else if (teken === 'plus') { uit = this.tussen(2, grens); a = this.tussen(1, uit - 1); b = uit - a; }
-      else { a = this.tussen(2, grens); b = this.tussen(1, a - 1); uit = a - b; }
+      else if (teken === 'plus') { uit = this.tussen(Math.max(2, Math.ceil(grens / 3)), grens); a = this.tussen(1, uit - 1); b = uit - a; }
+      else if (teken === 'min') { a = this.tussen(Math.max(2, Math.ceil(grens / 3)), grens); b = this.tussen(1, a - 1); uit = a - b; }
+      else {
+        const [groot, klein] = CONFIG.somTafels[r.stand];
+        const x = this.tussen(2, groot), y = this.tussen(2, klein);
+        if (teken === 'keer') { a = x; b = y; uit = x * y; }
+        else { a = x * y; b = y; uit = x; }
+      }
       if (!r.gehad.includes(teken + a + '-' + b)) break;
     }
+    // Andere antwoorden dicht in de buurt, zodat rekenen echt nodig is.
+    const missers = uit <= 20 ? [-3, -2, -1, 1, 2, 3] : [-100, -10, -2, -1, 1, 2, 10, 100].concat(teken === 'keer' ? [-a, a, -b, b] : []);
     const antwoorden = [uit];
     while (antwoorden.length < keuzes) {
-      // Antwoorden in de buurt, zodat tellen echt nodig is.
-      const x = this.tussen(Math.max(uit - 3, 1), Math.max(uit + 3, keuzes + 1));
-      if (x <= 10 && !antwoorden.includes(x)) antwoorden.push(x);
+      const x = uit + this.kies(missers) * (antwoorden.length > 6 ? 2 : 1);
+      if (x > 0 && !antwoorden.includes(x)) antwoorden.push(x);
+      else if (uit < 3) antwoorden.push(...[1, 2, 3, 4, 5].filter(n => !antwoorden.includes(n)).slice(0, 1));
     }
-    const ding = this.kies(this.DINGEN);
-    return { teken, a, b, uit, antwoorden: antwoorden.sort((x, y) => x - y), ding, metPlaatjes, mis: [],
-      vraag: teken === 'tel' ? this.telvraag(ding) : null };
+    return { teken, a, b, uit, antwoorden: antwoorden.sort((x, y) => x - y), ding: this.kies(this.DINGEN), metPlaatjes, mis: [] };
   },
-
-  zin(s) { return s.teken === 'tel' ? s.vraag || 'Tel ze eens.' : `${this.WOORD[s.a]} ${s.teken} ${this.WOORD[s.b]}`; },
 
   beurt() {
     const r = staat.som;
@@ -73,10 +64,10 @@ const Sommen = {
     $('som-melding').textContent = '';
     this.teken();
     this.ververs();
-    setTimeout(() => this.noem(), 350);
+    this.begonnen = performance.now();
   },
 
-  // De plaatjes om te tellen. Bij eraf zijn er een paar doorgestreept; een hint zet er nummers bij.
+  // De plaatjes om te tellen (niveau 1 t/m 5). Bij eraf zijn er een paar doorgestreept; een hint zet er nummers bij.
   teken() {
     const r = staat.som, s = r.nu;
     const groep = (aantal, weg = 0, vanaf = 0) => {
@@ -98,7 +89,7 @@ const Sommen = {
     const veld = $('som-plaatjes');
     veld.replaceChildren();
     veld.classList.toggle('veel', (s.teken === 'min' ? s.a : s.a + s.b) > 6);   // weinig dingen: groot
-    if (!s.metPlaatjes && !r.hint) return;
+    if (!s.metPlaatjes) return;
     if (s.teken === 'min') veld.append(groep(s.a, s.b));
     else {
       veld.append(groep(s.a));
@@ -106,16 +97,10 @@ const Sommen = {
     }
   },
 
-  noem() {
-    const r = staat.som;
-    if (!r || !r.nu || $('somscherm').hidden) return;
-    Spraak.zeg(this.zin(r.nu), true);
-    this.begonnen = this.begonnen || performance.now();
-  },
-
   ververs() {
     const r = staat.som, s = r.nu;
-    $('som-vraag').textContent = !s ? '' : s.teken === 'tel' ? s.vraag || 'Tel ze eens.' : `${s.a} ${s.teken === 'plus' ? '+' : '−'} ${s.b} =`;
+    $('som-vraag').textContent = !s || s.teken === 'tel' ? '' : `${s.a} ${this.TEKEN[s.teken]} ${s.b} =`;
+    $('som-niveau').textContent = 'Niveau ' + (r.stand + 1);
     $('som-score').textContent = 'Score ' + staat.score;
     $('som-beurten').textContent = '✔'.repeat(r.beurt) + '○'.repeat(Math.max(CONFIG.beurtenPerRonde - r.beurt, 0));
     $('som-credits').textContent = '●'.repeat(staat.credits) + '○'.repeat(Math.max(CONFIG.credits - staat.credits, 0));
@@ -131,7 +116,7 @@ const Sommen = {
       r.fouten++;
       r.nu.mis.push(n);
       knop.classList.add('mis');
-      $('som-melding').textContent = 'Tel nog eens';
+      $('som-melding').textContent = 'Nog eens proberen';
       toontje([220]);
       bewaar();
       this.ververs();
@@ -142,14 +127,12 @@ const Sommen = {
     const snel = CONFIG.snel.find(s => performance.now() - this.begonnen <= s[0] * 1000);
     const punten = CONFIG.puntenPerVerschil + (snel ? snel[1] : 0);
     staat.score += punten;
-    this.begonnen = 0;
     const s = r.nu;
     r.gehad.push(s.teken + s.a + '-' + s.b);
     r.beurt++;
     r.hint = false;
     r.nu = null;
     knop.classList.add('goed');
-    Spraak.zeg(this.WOORD[n], true);
     $('som-melding').textContent = 'Goed! +' + punten;
     uitbarsting(e.clientX, e.clientY);
     toontje([660, 880]);
@@ -183,19 +166,23 @@ const Sommen = {
     }, CONFIG.doorNaMs);
   },
 
+  // Met plaatjes: er komen nummers bij. Zonder plaatjes: twee verkeerde antwoorden vallen af.
   hint() {
     const r = staat.som;
     if (!r || !r.nu || this.wacht || r.hint || staat.hintsGebruikt >= CONFIG.hintsPerSpel) return;
     r.hint = true;
     r.hints++;
     staat.hintsGebruikt++;
+    if (!r.nu.metPlaatjes) {
+      const fout = r.nu.antwoorden.filter(n => n !== r.nu.uit && !r.nu.mis.includes(n));
+      r.nu.mis.push(...fout.slice(0, 2));
+      [...$('som-antwoorden').children].forEach((k, i) => k.classList.toggle('mis', r.nu.mis.includes(r.nu.antwoorden[i])));
+    }
     bewaar();
     this.teken();
     this.ververs();
-    this.noem();
   }
 };
 $('sommen').onclick = () => Sommen.speel();
-$('som-nog-eens').onclick = () => Sommen.noem();
 $('som-hint').onclick = () => Sommen.hint();
 $('som-stoppen').onclick = () => { Hartje.weg(); start(); };

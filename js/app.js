@@ -405,6 +405,6 @@ for (let i = 0; i < 28; i++) {
 
 addEventListener('DOMContentLoaded', () => fetch('illustraties/manifest.json?v=' + CONFIG.versie).then(r => r.json()).then(m => {
   illustraties = m.illustraties;   // volgorde van toevoegen: nieuwe komen achteraan
-  return Promise.all([Luisteren.laad(), Sommen.laad(), Vormen.laad()]).then(start).then(meldBijgewerkt);
+  return Promise.all([Luisteren.laad(), Vormen.laad()]).then(start).then(meldBijgewerkt);
 }));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
