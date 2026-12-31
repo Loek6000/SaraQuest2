@@ -102,7 +102,7 @@ const Sommen = {
     $('som-vraag').textContent = !s || s.teken === 'tel' ? '' : `${s.a} ${this.TEKEN[s.teken]} ${s.b} =`;
     $('som-niveau').textContent = 'Niveau ' + (r.stand + 1);
     $('som-score').textContent = 'Score ' + staat.score;
-    $('som-beurten').textContent = '✔'.repeat(r.beurt) + '○'.repeat(Math.max(CONFIG.beurtenPerRonde - r.beurt, 0));
+    toonNog($('som-beurten'), Math.max(CONFIG.beurtenPerRonde - r.beurt, 0));
     $('som-credits').textContent = '●'.repeat(staat.credits) + '○'.repeat(Math.max(CONFIG.credits - staat.credits, 0));
     $('som-hints-over').textContent = Math.max(CONFIG.hintsPerSpel - staat.hintsGebruikt, 0);
   },
@@ -139,7 +139,7 @@ const Sommen = {
     vierScore(snel ? snel[1] : 0, $('som-score'));
     bewaar();
     $('som-score').textContent = 'Score ' + staat.score;
-    $('som-beurten').textContent = '✔'.repeat(r.beurt) + '○'.repeat(Math.max(CONFIG.beurtenPerRonde - r.beurt, 0));
+    toonNog($('som-beurten'), Math.max(CONFIG.beurtenPerRonde - r.beurt, 0));
     if (r.beurt >= CONFIG.beurtenPerRonde) return this.klaar();
     setTimeout(() => {
       if (staat.som !== r || $('somscherm').hidden) return;

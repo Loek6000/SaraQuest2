@@ -1,0 +1,10 @@
+[
+  {"naam": "lamp", "woord": "de lamp", "soort": "weg", "groot": true, "groei": 5, "veelhoek": [[108, 212], [196, 212], [220, 300], [188, 312], [192, 390], [126, 392], [118, 312], [84, 298]], "keer": 2, "zijde": 384},
+  {"naam": "plant", "woord": "de plant", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[0, 228], [82, 228], [82, 392], [0, 392]]},
+  {"naam": "lijstjes", "woord": "de foto", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[574, 80], [642, 80], [642, 178], [574, 178]]},
+  {"naam": "foto", "woord": "de foto", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[642, 108], [722, 108], [722, 190], [642, 190]]},
+  {"naam": "hangplant", "woord": "de plant", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[1045, 0], [1080, 0], [1132, 110], [1108, 180], [1075, 214], [1040, 200], [1030, 140], [985, 120], [1000, 90], [1055, 85]]},
+  {"naam": "portret", "woord": "de foto", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[8, 22], [82, 22], [82, 100], [8, 100]]},
+  {"naam": "koekje", "woord": "het koekje", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[168, 826], [362, 826], [362, 864], [168, 864]]},
+  {"naam": "potje", "woord": "het plantje", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[944, 806], [1050, 806], [1050, 864], [944, 864]]}
+]

@@ -118,6 +118,10 @@ const Verschillen = {
         if (d.ontwerp && (canvas === boven || !ronde.weg.includes(d.naam))) Naam.teken(c, d, speler);
       }
       for (const naam of ronde.gevonden) this.rand(c, this.deel(plaat, naam), '#3ddc62');
+      for (const i of ronde.extra || []) {
+        const [a, b, x, y] = plaat.punten.stil[i];
+        this.rand(c, { x: a, y: b, b: x - a, h: y - b }, '#3ddc62');
+      }
       if (hint) {
         const d = this.deel(plaat, hint);
         this.rand(c, d, '#ffcc33', [26, 18]);
@@ -198,7 +202,10 @@ const Verschillen = {
     }
     if (beste) return { naam: beste.naam };
     // Kleine dingetjes die wel anders zijn maar niet meetellen, kosten geen kans.
-    const stil = (plaat.punten.stil || []).some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
-    return oud || stil ? { niets: true } : { mis: true };
+    // Wat ook anders is maar niet hoeft: goed gerekend als extra vondst, één keer.
+    const extra = (plaat.punten.stil || []).findIndex(([a, b, c, d]) =>
+      x >= a - marge / 2 && x <= c + marge / 2 && y >= b - marge / 2 && y <= d + marge / 2);
+    if (extra >= 0 && !(ronde.extra || []).includes(extra)) return { extra };
+    return oud || extra >= 0 ? { niets: true } : { mis: true };
   }
 };

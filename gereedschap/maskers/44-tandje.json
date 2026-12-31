@@ -1,0 +1,9 @@
+[
+  {"naam": "lamp", "woord": "de lamp", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[676, 118], [728, 118], [746, 192], [722, 196], [722, 236], [702, 236], [700, 196], [662, 192]]},
+  {"naam": "schilderij", "woord": "het schilderij", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[788, 66], [864, 66], [864, 214], [788, 214]]},
+  {"naam": "plant-raam", "woord": "de plant", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[138, 196], [204, 196], [204, 274], [138, 274]]},
+  {"naam": "plant-tafel", "woord": "de plant", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[132, 302], [198, 302], [198, 400], [132, 400]]},
+  {"naam": "foto", "woord": "de foto", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[90, 344], [148, 344], [148, 406], [90, 406]]},
+  {"naam": "lampje", "woord": "de lamp", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[0, 178], [52, 178], [52, 326], [0, 326]]},
+  {"naam": "zakje", "woord": "het zakje", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[776, 510], [834, 512], [860, 550], [858, 600], [786, 600], [778, 548]]}
+]

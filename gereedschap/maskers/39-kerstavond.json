@@ -1,0 +1,8 @@
+[
+  {"naam": "ster", "woord": "de ster", "soort": "weg", "groot": true, "groei": 6, "ellips": [496, 16, 564, 84]},
+  {"naam": "kaarsen", "woord": "de kaarsen", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[0, 588], [72, 588], [72, 682], [0, 682]]},
+  {"naam": "lamp", "woord": "de lamp", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[796, 570], [842, 570], [870, 672], [846, 696], [850, 745], [858, 765], [786, 765], [794, 740], [798, 696], [762, 672]]},
+  {"naam": "cadeau", "woord": "het cadeau", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[706, 570], [762, 570], [762, 642], [706, 642]]},
+  {"naam": "boeken", "woord": "de boeken", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[18, 736], [80, 736], [80, 800], [18, 800]]},
+  {"naam": "houten-bord", "woord": "het bord", "soort": "naam", "ontwerp": "houten-bord", "groot": true, "veelhoek": [[700, 255], [862, 255], [862, 335], [700, 335]]}
+]

@@ -1,0 +1,8 @@
+[
+  {"naam": "fiets", "woord": "de fiets", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[720, 700], [796, 696], [804, 720], [846, 742], [850, 796], [820, 816], [708, 816], [702, 764], [726, 740]], "zijde": 384},
+  {"naam": "schoorsteen", "woord": "de schoorsteen", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[626, 88], [686, 88], [686, 168], [626, 168]]},
+  {"naam": "hangmand", "woord": "de bloemen", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[86, 550], [138, 550], [138, 610], [86, 610]]},
+  {"naam": "potten", "woord": "de bloempot", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[28, 712], [115, 712], [112, 772], [40, 772]]},
+  {"naam": "trappot", "woord": "de bloempot", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[204, 730], [284, 730], [284, 784], [204, 784]]},
+  {"naam": "houten-bord", "woord": "het bord", "soort": "naam", "ontwerp": "houten-bord", "groot": true, "veelhoek": [[355, 30], [500, 30], [500, 105], [355, 105]]}
+]

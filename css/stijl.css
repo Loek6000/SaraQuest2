@@ -497,3 +497,12 @@ button.yz-regel.streep strong { text-decoration: line-through 2px; }
 /* Donker tot in de randen: anders kleurt de telefoon de strook bij de camera wit. */
 :root { color-scheme: dark; }
 html, ::backdrop { background-color: #4a0019; }
+
+/* Hoeveel er nog te gaan zijn: duidelijk in beeld, het getal klopt, de laatste is rood. */
+#spelscherm #nog { align-self: center; font-size: 26px; padding: 4px 8px; }
+#luister-beurten, #som-beurten { font-size: 24px; letter-spacing: 0; color: #ffe08a; font-weight: bold; }
+.teller { display: inline-block; min-width: 1.6em; height: 1.6em; line-height: 1.6em; margin: 0 4px; padding: 0 4px;
+  border-radius: 1em; text-align: center; font-size: 1.25em; color: #3a1030; background: #ffd21f;
+  animation: klop .9s ease-in-out infinite; }
+.teller.laatste { color: #fff; background: #e0121f; box-shadow: 0 0 14px 4px #ff5a4a; animation-duration: .6s; }
+@keyframes klop { 50% { transform: scale(1.22); } }

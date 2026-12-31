@@ -14,6 +14,11 @@ const op = () => !!RONDE[staat.spel] && (staat.credits <= 0 ||
   (staat.hintsGebruikt >= CONFIG.hintsPerSpel && !(staat[RONDE[staat.spel]] && staat[RONDE[staat.spel]].hint)));
 const vandaag = () => new Date().toLocaleDateString('nl-NL');
 
+// Hoeveel er nog te gaan zijn: een groot getal dat klopt, en rood bij de laatste.
+function toonNog(el, n, erachter = '') {
+  el.innerHTML = n ? `Nog <b class="teller${n === 1 ? ' laatste' : ''}">${n}</b>${erachter}` : 'Klaar!';
+}
+
 function toon(scherm) {
   for (const s of document.querySelectorAll('.scherm')) s.hidden = s.id !== scherm;
   $('lava').hidden = ['spelscherm', 'luisterscherm', 'somscherm', 'vierscherm', 'damscherm', 'boterscherm', 'kamerscherm', 'yahtzeescherm', 'geheugenscherm'].includes(scherm); // tijdens het spelen een rustige achtergrond
@@ -186,7 +191,7 @@ function ververs() {
   Verschillen.teken(plaat, r, boven, onder, staat.naam, hint);
   $('score').textContent = 'Score ' + staat.score;
   const nog = r.weg.length - r.gevonden.length;
-  $('nog').textContent = nog ? 'Nog ' + nog + ' te vinden' : 'Klaar!';
+  toonNog($('nog'), nog, ' te vinden');
   $('gevonden').textContent = '✔'.repeat(r.gevonden.length) + '○'.repeat(r.weg.length - r.gevonden.length);
   $('credits').textContent = '●'.repeat(staat.credits) + '○'.repeat(Math.max(CONFIG.credits - staat.credits, 0));
   const over = Math.max(CONFIG.hintsPerSpel - staat.hintsGebruikt, 0);
@@ -226,6 +231,13 @@ function tik(e) {
     toontje([660, 880]);
     vierScore(snel ? snel[1] : 0);
     if (r.gevonden.length === r.weg.length) klaar();
+  } else if (uit.extra !== undefined) {
+    staat.score += CONFIG.puntenPerVerschil;
+    (r.extra = r.extra || []).push(uit.extra);
+    $('melding').textContent = 'Extra! +' + CONFIG.puntenPerVerschil;
+    uitbarsting(e.clientX, e.clientY);
+    toontje([660, 880]);
+    vierScore(0);
   } else if (uit.mis) {
     staat.credits--;
     r.fouten++;

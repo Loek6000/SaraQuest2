@@ -1,0 +1,7 @@
+[
+  {"naam": "bankje", "woord": "het bankje", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[978, 320], [1082, 322], [1090, 400], [1000, 402], [975, 370]]},
+  {"naam": "rozen", "woord": "de rozen", "soort": "weg", "groot": true, "groei": 6, "ellips": [0, 242, 118, 390]},
+  {"naam": "houten-bord", "woord": "het bord", "soort": "naam", "ontwerp": "houten-bord", "groot": true, "veelhoek": [[440, 8], [590, 8], [590, 80], [440, 80]]},
+  {"naam": "vlinder", "woord": "de vlinder", "soort": "erbij", "ontwerp": "vlinder", "groot": true, "veelhoek": [[850, 80], [970, 80], [970, 170], [850, 170]]},
+  {"naam": "ballon", "woord": "de ballon", "soort": "erbij", "ontwerp": "ballon", "groot": true, "veelhoek": [[60, 70], [170, 70], [170, 220], [60, 220]]}
+]

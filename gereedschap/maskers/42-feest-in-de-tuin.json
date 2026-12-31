@@ -1,0 +1,8 @@
+[
+  {"naam": "bloempot", "woord": "de bloempot", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[0, 576], [100, 580], [104, 660], [84, 778], [0, 778]]},
+  {"naam": "hortensia", "woord": "de bloemen", "soort": "weg", "groot": true, "groei": 6, "ellips": [986, 346, 1152, 506]},
+  {"naam": "lavendel", "woord": "de bloemen", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[0, 466], [100, 466], [100, 574], [0, 574]]},
+  {"naam": "rozen", "woord": "de rozen", "soort": "weg", "groot": true, "groei": 6, "ellips": [856, 318, 998, 398]},
+  {"naam": "hartje", "woord": "het hartje", "soort": "naam", "ontwerp": "hartje", "groot": true, "veelhoek": [[530, 90], [640, 90], [640, 180], [530, 180]]},
+  {"naam": "vlinder", "woord": "de vlinder", "soort": "erbij", "ontwerp": "vlinder", "groot": true, "veelhoek": [[690, 150], [790, 150], [790, 230], [690, 230]]}
+]

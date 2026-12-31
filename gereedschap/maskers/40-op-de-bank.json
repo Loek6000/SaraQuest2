@@ -1,0 +1,9 @@
+[
+  {"naam": "lamp", "woord": "de lamp", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[470, 142], [534, 142], [562, 232], [530, 240], [528, 300], [490, 300], [490, 238], [444, 232]]},
+  {"naam": "schilderijtje", "woord": "het schilderij", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[132, 124], [185, 124], [185, 198], [132, 198]]},
+  {"naam": "plant", "woord": "de plant", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[134, 246], [232, 246], [232, 378], [134, 378]]},
+  {"naam": "foto", "woord": "de foto", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[912, 296], [984, 296], [984, 374], [912, 374]]},
+  {"naam": "fotootje", "woord": "de foto", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[304, 50], [364, 50], [364, 116], [304, 116]]},
+  {"naam": "plant-rechts", "woord": "de plant", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[1036, 236], [1152, 236], [1152, 444], [1036, 444]]},
+  {"naam": "hartje", "woord": "het hartje", "soort": "naam", "ontwerp": "hartje", "groot": true, "veelhoek": [[452, 30], [562, 30], [562, 120], [452, 120]]}
+]

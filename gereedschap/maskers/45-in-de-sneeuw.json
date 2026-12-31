@@ -1,0 +1,7 @@
+[
+  {"naam": "lantaarn", "woord": "de lantaarn", "soort": "weg", "groot": true, "groei": 10, "veelhoek": [[288, 46], [310, 46], [322, 100], [308, 112], [308, 128], [320, 132], [306, 140], [314, 300], [292, 300], [292, 140], [278, 132], [292, 126], [292, 112], [276, 100]]},
+  {"naam": "lantaarn-rechts", "woord": "de lantaarn", "soort": "weg", "groot": true, "groei": 14, "veelhoek": [[1070, 28], [1112, 72], [1100, 115], [1085, 130], [1100, 145], [1080, 155], [1072, 320], [1070, 398], [1038, 398], [1048, 320], [1056, 155], [1040, 145], [1060, 128], [1046, 110], [1044, 70]], "keer": 2},
+  {"naam": "hek", "woord": "het hek", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[238, 230], [372, 196], [376, 262], [322, 290], [240, 292]]},
+  {"naam": "houten-bord", "woord": "het bord", "soort": "naam", "ontwerp": "houten-bord", "groot": true, "veelhoek": [[420, 115], [570, 115], [570, 190], [420, 190]]},
+  {"naam": "vlinder", "woord": "de vlinder", "soort": "erbij", "ontwerp": "vlinder", "groot": true, "veelhoek": [[640, 100], [740, 100], [740, 175], [640, 175]]}
+]

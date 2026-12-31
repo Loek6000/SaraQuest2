@@ -1,0 +1,7 @@
+[
+  {"naam": "lamp", "woord": "de lamp", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[0, 52], [58, 52], [84, 188], [18, 192], [16, 312], [0, 312]]},
+  {"naam": "schilderij", "woord": "het schilderij", "soort": "weg", "groot": true, "groei": 14, "veelhoek": [[336, 20], [466, 20], [466, 140], [336, 140]], "keer": 2, "zijde": 420},
+  {"naam": "tekening", "woord": "het schilderij", "soort": "weg", "groot": true, "groei": 14, "veelhoek": [[474, 0], [604, 0], [604, 114], [474, 114]], "keer": 2, "zijde": 420},
+  {"naam": "plant", "woord": "de plant", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[576, 74], [716, 74], [716, 250], [576, 250]]},
+  {"naam": "houten-bord", "woord": "het bord", "soort": "naam", "ontwerp": "houten-bord", "groot": true, "veelhoek": [[140, 28], [310, 28], [310, 108], [140, 108]]}
+]

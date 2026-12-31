@@ -1,0 +1,9 @@
+[
+  {"naam": "lantaarn", "woord": "de lantaarn", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[170, 100], [270, 100], [272, 190], [236, 205], [232, 430], [244, 480], [196, 480], [208, 430], [210, 205], [168, 188]]},
+  {"naam": "glas", "woord": "het glas", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[974, 714], [1074, 714], [1074, 844], [974, 844]]},
+  {"naam": "lantaarntje", "woord": "de lamp", "soort": "weg", "groot": true, "groei": 6, "veelhoek": [[1054, 190], [1094, 190], [1094, 258], [1054, 258]]},
+  {"naam": "houten-bord", "woord": "het bord", "soort": "naam", "ontwerp": "houten-bord", "groot": true, "veelhoek": [[380, 135], [520, 135], [520, 200], [380, 200]]},
+  {"naam": "bloembak", "woord": "de bloemen", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[1026, 396], [1108, 396], [1108, 520], [1026, 520]]},
+  {"naam": "hangbloem", "woord": "de bloemen", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[1044, 258], [1100, 258], [1100, 310], [1044, 310]]},
+  {"naam": "raambak", "woord": "de bloemen", "soort": "weg", "groot": true, "groei": 8, "veelhoek": [[958, 30], [1052, 30], [1052, 96], [958, 96]]}
+]

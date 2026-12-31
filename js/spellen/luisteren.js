@@ -135,7 +135,7 @@ const Luisteren = {
     const vraag = r.nu && r.nu.voorbeeld ? 'Zoek dezelfde' : { volgorde: 'Eerst, en dan', gebruik: 'Welke is het?', zelfde: 'Zoek dezelfde', 'zelfde-kleur': 'Zoek dezelfde' }[r.soort] || 'Waar is het?';
     $('woord').textContent = staat.stem || !r.nu ? vraag : r.nu.tekst;
     $('luister-score').textContent = 'Score ' + staat.score;
-    $('luister-beurten').textContent = '✔'.repeat(r.beurt) + '○'.repeat(Math.max(CONFIG.beurtenPerRonde - r.beurt, 0));
+    toonNog($('luister-beurten'), Math.max(CONFIG.beurtenPerRonde - r.beurt, 0));
     $('luister-credits').textContent = '●'.repeat(staat.credits) + '○'.repeat(Math.max(CONFIG.credits - staat.credits, 0));
     $('luister-hints-over').textContent = Math.max(CONFIG.hintsPerSpel - staat.hintsGebruikt, 0);
   },
@@ -199,7 +199,7 @@ const Luisteren = {
     else if (staat.vanzelf && r.fouten >= 4 && staat[this.sleutels.niveau] > 0) staat[this.sleutels.niveau]--;
     staat[this.sleutels.ronde] = null;
     bewaar();
-    $('luister-beurten').textContent = '✔'.repeat(CONFIG.beurtenPerRonde);
+    toonNog($('luister-beurten'), 0);
     $('luister-melding').textContent = 'Allemaal gevonden!' + meer;
     toontje([523, 659, 784, 1047]);
     Hartje.toon(CONFIG.doorNaMs, Spraak.compliment().replace('{naam}', staat.naam), $('kaarten'));
