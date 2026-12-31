@@ -112,6 +112,18 @@ const Yahtzee = {
     this.teken();
   },
 
+  // Halverwege opnieuw beginnen: de punten van dit briefje blijven, net als bij een vol briefje.
+  rondAf() {
+    const spel = staat.yahtzee;
+    if (!spel || spel.klaar || this.totaal(spel) <= 0) return;
+    const totaal = this.totaal(spel);
+    spel.klaar = true;
+    staat.yahtzeeBeste = Math.max(staat.yahtzeeBeste, totaal);
+    const lijst = (staat.ranglijsten.yahtzee || []).concat({ score: totaal, datum: vandaag() }).sort((a, b) => b.score - a.score);
+    staat.ranglijsten.yahtzee = lijst.slice(0, CONFIG.ranglijstLengte);
+    this.gedeeld = Scorebord.zetKlaar(totaal);
+  },
+
   klaar() {
     const spel = staat.yahtzee, totaal = this.totaal(spel);
     spel.klaar = true;

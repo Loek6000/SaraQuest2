@@ -222,34 +222,7 @@ button, input, .ranglijst li.nieuw { text-shadow: none; }
 #dam-bord b.verdwijnt { opacity: 0; z-index: 0; animation: verdwijn .3s ease-out backwards; }
 @keyframes verdwijn { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.3); } }
 #dam-score { font-size: 28px; font-weight: bold; color: #ffe08a; }
-#boter-niveau, #bingo-niveau, #dam-niveau { font-size: 20px; color: #8fd18a; }
-
-/* Bingo. */
-#bingo-melding { flex: none; font-size: min(28px, 7vw); font-weight: bold; color: #ffe08a; padding: 34px 8px 4px; text-align: center; }
-#bingo-boven { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 6px 6px; }
-#bingo-bal { flex: none; width: min(30vw, 15vh); height: min(30vw, 15vh); min-height: 0; min-width: 0; padding: 0; background: transparent; border-radius: 50%; }
-#bingo-bal > b { display: flex; width: 100%; height: 100%; border-radius: 50%; }
-#bingo-bal > b:not(.bal) { border: 3px dashed rgba(255, 255, 255, .4); }
-#bingo-vorige { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; align-content: center; min-width: 0; }
-.bal { display: flex; align-items: center; justify-content: center; --kleur: #2f7de0;
-  background: radial-gradient(circle at 35% 28%, #fff9, transparent 28%), radial-gradient(circle at 50% 45%, var(--kleur) 60%, #0006 100%), var(--kleur); }
-.bal span { display: flex; align-items: center; justify-content: center; width: 62%; aspect-ratio: 1; border-radius: 50%;
-  background: #fff; color: #23121a; font-weight: bold; }
-.bal.kleur1 { --kleur: #e0283c; } .bal.kleur2 { --kleur: #8d8d94; } .bal.kleur3 { --kleur: #27a055; } .bal.kleur4 { --kleur: #e8a400; }
-#bingo-bal .bal span { font-size: min(11vw, 5.6vh); }
-#bingo-vorige .bal { width: min(12vw, 6vh); aspect-ratio: 1; border-radius: 50%; }
-#bingo-vorige .bal span { font-size: min(4.2vw, 2.1vh); width: 70%; }
-#bingo-bal .rolt { animation: rol .45s ease-out; }
-@keyframes rol { from { transform: translateX(120%) rotate(360deg); } }
-#bingo-midden { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
-#bingo-kaart { display: grid; grid-template-columns: repeat(var(--maat), 1fr); grid-template-rows: repeat(var(--maat), 1fr); gap: 5px;
-  width: min(96cqw, 100cqh); aspect-ratio: 1; padding: 8px; background: #fff1b8; border: 4px solid #c99a2e; border-radius: 16px; }
-#bingo-kaart button { min-width: 0; min-height: 0; padding: 0; border-radius: 12px; background: #fff; color: #5a0020;
-  font-weight: bold; font-size: calc(min(96cqw, 100cqh) / var(--maat) * .46); box-shadow: inset 0 0 0 2px #e5cf7e; touch-action: none; }
-#bingo-kaart button.af { background: radial-gradient(circle, #e8202c 0 44%, rgba(232, 32, 44, .65) 56%, #fff 60%); color: #fff; }
-#bingo-kaart button.wijs { box-shadow: inset 0 0 0 5px #2fcf5c; }
-#bingo-ander { flex: none; min-height: 24px; text-align: center; font-size: 19px; color: #ffd0e0; }
-#bingo-score { font-size: 28px; font-weight: bold; color: #ffe08a; }
+#boter-niveau, #dam-niveau { font-size: 20px; color: #8fd18a; }
 
 /* Boter, kaas en eieren. */
 #boter-melding { flex: none; font-size: min(32px, 8vw); font-weight: bold; color: #ffe08a; padding: 34px 8px 2px; text-align: center; }
@@ -476,3 +449,17 @@ button.yz-regel.vol, button.yz-regel.streep { background: #ecdccb; }
 /* Zonder plaatjes staat de som in het midden. */
 #somscherm #som-plaatjes:empty { flex: 0; }
 #somscherm:has(#som-plaatjes:empty) #som-vraag { margin: auto 0; }
+
+/* Yahtzee: wat je kunt aantikken ligt er bovenop, wat al ingevuld is staat donker. */
+#yz-stenen button b { box-shadow: inset 0 -4px 0 #cfc3bd, 0 6px 10px rgba(40, 0, 20, .65); }
+#yz-stenen .vast b { box-shadow: 0 0 0 4px #e09b00, 0 7px 12px rgba(40, 0, 20, .7); }
+#yz-gooi { box-shadow: 0 6px 12px rgba(40, 0, 20, .6); }
+button.yz-regel.kan, button.yz-regel.nul { box-shadow: 0 3px 6px rgba(70, 25, 0, .55), inset 0 0 0 2px #b9844f; }
+button.yz-regel.beste { box-shadow: 0 3px 8px rgba(0, 60, 20, .65), inset 0 0 0 3px #17823a; }
+button.yz-regel.vol, button.yz-regel.streep { background: #4b3155; color: #fff; box-shadow: inset 0 3px 6px rgba(0, 0, 0, .55); }
+button.yz-regel.streep { background: #5c1f2b; }
+button.yz-regel.vol small, button.yz-regel.streep small { color: #e8dcea; }
+.yz-regel.vol em { color: #ffe27a; }
+.yz-regel.streep em { color: #ff9aa4; }
+button.yz-regel.vol strong::before { content: '✔ '; color: #7ee36a; }
+button.yz-regel.streep strong { text-decoration: line-through 2px; }

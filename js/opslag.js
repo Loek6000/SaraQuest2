@@ -21,7 +21,6 @@ const Opslag = {
       vorm: null, vormNiveau: 0, vormReeks: 0, vormAantal: 0,
       vier: null, vierNiveau: 0, vierReeks: 0, vierGewonnen: 0, vierVerloren: 0,
       dam: null, damNiveau: 0, damReeks: 0,
-      bingo: null, bingoNiveau: 0, bingoReeks: 0,
       boter: null, boterNiveau: 0, boterReeks: 0, boterBegin: 1,
       yahtzee: null, yahtzeeBeste: 0,
       kamer: null, kamerNiveau: 0, kamerReeks: 0, kamerBegin: 1,

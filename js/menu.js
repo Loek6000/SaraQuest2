@@ -19,14 +19,12 @@ const SPELLEN = {
     sleutels: ['vier', 'vierNiveau', 'vierReeks', 'vierGewonnen', 'vierVerloren'], uitleg: 'Je begint weer bij niveau 1, met stand 0 - 0.' },
   dammen: { naam: 'Dammen', scherm: 'damscherm', speel: () => Dammen.speel(),
     sleutels: ['dam', 'damNiveau', 'damReeks'], uitleg: NIVEAU1 },
-  bingo: { naam: 'Bingo', scherm: 'bingoscherm', speel: () => Bingo.speel(),
-    sleutels: ['bingo', 'bingoNiveau', 'bingoReeks'], uitleg: NIVEAU1 },
   boter: { naam: 'Boter, kaas en eieren', scherm: 'boterscherm', speel: () => Boter.speel(),
     sleutels: ['boter', 'boterNiveau', 'boterReeks', 'boterBegin'], uitleg: NIVEAU1 },
   kamertje: { naam: 'Kamertje verhuren', scherm: 'kamerscherm', speel: () => Kamertje.speel(),
     sleutels: ['kamer', 'kamerNiveau', 'kamerReeks', 'kamerBegin'], uitleg: NIVEAU1 },
   yahtzee: { naam: 'Yahtzee', scherm: 'yahtzeescherm', speel: () => Yahtzee.speel(),
-    sleutels: ['yahtzee'], uitleg: 'Je krijgt een leeg scorebriefje.' }
+    sleutels: ['yahtzee'], uitleg: 'Je punten gaan in de ranglijst en je krijgt een leeg scorebriefje.' }
 };
 
 let dezeKeer = null;          // de regel die deze keer in de ranglijst kwam
@@ -123,6 +121,7 @@ const VanVoren = {
       Hartje.weg();
       klok();
       inRanglijst();                                   // de score van nu gaat niet verloren
+      if (staat.spel === 'yahtzee') Yahtzee.rondAf();
       this.zet(s.sleutels.concat('credits', 'hintsGebruikt'));
       dezeKeer = null;
       bewaar();
@@ -133,6 +132,7 @@ const VanVoren = {
   alles() {
     this.vraag('Alles helemaal opnieuw?', 'Elk spel begint weer bij het begin. De ranglijsten blijven.', () => {
       inRanglijst();
+      Yahtzee.rondAf();
       this.zet(Opslag.eigen().filter(k => !['ranglijst', 'ranglijsten', 'records', 'yahtzeeBeste'].includes(k)));
       plaat = null;
       bewaar();
@@ -142,7 +142,7 @@ const VanVoren = {
 };
 
 for (const [id, s] of Object.entries(SPELLEN)) $(id).onclick = () => openSpel(id);
-for (const id of ['stoppen', 'luister-stoppen', 'som-stoppen', 'vier-stoppen', 'dam-stoppen', 'bingo-stoppen', 'boter-stoppen', 'kamer-stoppen', 'yz-stoppen', 'gh-stoppen']) {
+for (const id of ['stoppen', 'luister-stoppen', 'som-stoppen', 'vier-stoppen', 'dam-stoppen', 'boter-stoppen', 'kamer-stoppen', 'yz-stoppen', 'gh-stoppen']) {
   const stop = $(id).onclick;
   $(id).onclick = e => { stop(e); naSpel(); };
 }

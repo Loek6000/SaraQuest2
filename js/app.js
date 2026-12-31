@@ -16,7 +16,7 @@ const vandaag = () => new Date().toLocaleDateString('nl-NL');
 
 function toon(scherm) {
   for (const s of document.querySelectorAll('.scherm')) s.hidden = s.id !== scherm;
-  $('lava').hidden = ['spelscherm', 'luisterscherm', 'somscherm', 'vierscherm', 'damscherm', 'bingoscherm', 'boterscherm', 'kamerscherm', 'yahtzeescherm', 'geheugenscherm'].includes(scherm); // tijdens het spelen een rustige achtergrond
+  $('lava').hidden = ['spelscherm', 'luisterscherm', 'somscherm', 'vierscherm', 'damscherm', 'boterscherm', 'kamerscherm', 'yahtzeescherm', 'geheugenscherm'].includes(scherm); // tijdens het spelen een rustige achtergrond
 }
 
 /* ---------- tijd telt alleen zolang het spel in beeld is ---------- */
